@@ -136,4 +136,23 @@ I continue to develop my practice in DevOps/SRE, CI/CD, and Linux operations.
 
 ---
 
+<!-- public-stats:start -->
+## 05 / Public portfolio in numbers
+
+**Projects: 6** · Primary repository language (GitHub): Python: 5 · TypeScript: 1.
+
+| Project | Primary language | Last push (UTC) |
+| --- | --- | --- |
+| [TESSERA](https://github.com/Sashido01/TESSERA) | Python | 2026-12-08 |
+| [YAPLIX](https://github.com/Sashido01/YAPLIX) | TypeScript | 2026-11-06 |
+| [tinvest-devkit](https://github.com/Sashido01/tinvest-devkit) | Python | 2026-11-30 |
+| [ScopeAnchor](https://github.com/Sashido01/ScopeAnchor) | Python | 2026-11-02 |
+| [FlowParity](https://github.com/Sashido01/FlowParity) | Python | 2026-11-02 |
+| [21%](https://github.com/Sashido01/21percent) | Python | 2026-12-08 |
+
+Source: public GitHub REST API, featured projects only. Refresh checked weekly. Push dates refer to repositories, not personal contributions; language is not a skill rating or share of code.
+<!-- public-stats:end -->
+
+---
+
 *Only public projects are featured in this portfolio. Implementation details, current status, and attribution are available in the corresponding repositories.*

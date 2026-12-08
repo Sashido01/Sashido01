@@ -25,6 +25,51 @@ jobs:
         run: python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Validate profile
         run: python3 -B scripts/check_profile.py
+      - name: Validate public statistics
+        run: python3 -B scripts/public_stats.py
       - name: Check public links
         if: github.event_name != 'pull_request'
         run: python3 -B scripts/check_profile.py --external
+
+  refresh-statistics:
+    needs: profile
+    if: github.repository == 'Sashido01/Sashido01' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    concurrency:
+      group: public-portfolio-statistics
+      cancel-in-progress: false
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+      - name: Refresh and validate
+        run: |
+          set -euo pipefail
+          python3 -B scripts/public_stats.py --refresh
+          python3 -B scripts/check_profile.py
+          git diff --check
+      - name: Publish only changed statistics
+        run: |
+          set -euo pipefail
+          if [[ -z "$(git status --porcelain)" ]]; then
+            echo "Statistics unchanged; no commit"
+            exit 0
+          fi
+          git add -- README.md README.en.md data/public-projects.json
+          git diff --exit-code
+          test -z "$(git ls-files --others --exclude-standard)"
+          test -n "$(git diff --cached --name-only)"
+          git diff --cached --name-only | while IFS= read -r path; do
+            case "$path" in
+              README.md|README.en.md|data/public-projects.json) ;;
+              *) exit 1 ;;
+            esac
+          done
+          git config --local user.name 'github-actions[bot]'
+          git config --local user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Обновлена статистика публичных проектов'
+          git push origin HEAD:refs/heads/main

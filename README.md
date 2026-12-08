@@ -136,4 +136,23 @@ graph TD
 
 ---
 
+<!-- public-stats:start -->
+## 05 / Публичное портфолио в цифрах
+
+**Проектов: 6** · Основной язык репозитория (GitHub): Python: 5 · TypeScript: 1.
+
+| Проект | Основной язык | Последний push (UTC) |
+| --- | --- | --- |
+| [TESSERA](https://github.com/Sashido01/TESSERA) | Python | 2026-12-08 |
+| [YAPLIX](https://github.com/Sashido01/YAPLIX) | TypeScript | 2026-11-06 |
+| [tinvest-devkit](https://github.com/Sashido01/tinvest-devkit) | Python | 2026-11-30 |
+| [ScopeAnchor](https://github.com/Sashido01/ScopeAnchor) | Python | 2026-11-02 |
+| [FlowParity](https://github.com/Sashido01/FlowParity) | Python | 2026-11-02 |
+| [21%](https://github.com/Sashido01/21percent) | Python | 2026-12-08 |
+
+Источник: публичный GitHub REST API, только проекты витрины. Обновление проверяется еженедельно. Дата push относится к репозиторию, а не к личному вкладу; язык не является оценкой навыка или долей кода.
+<!-- public-stats:end -->
+
+---
+
 *В портфолио представлены только публичные проекты. Подробности реализации, актуальный статус и сведения об авторстве находятся в соответствующих репозиториях.*
