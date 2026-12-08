@@ -88,16 +88,18 @@ An educational portal for School 21: lectures, financial calculators, learning c
 
 ---
 
-## 03 / Technology stack
+## 03 / Engineering competencies
 
-| Area | Technologies and tools |
+I consider technologies in the context of the problems they solve. The examples below are linked to public projects and their technical documentation.
+
+| Area | Practical application |
 | --- | --- |
-| Languages | Python · TypeScript · JavaScript · SQL · Bash |
-| Backend | Node.js · Hono · REST API · SQLite |
-| AI Engineering | Agent Skills · LLM APIs · tool-based automation |
-| Testing | pytest · Playwright · Node.js test runner |
-| Interactive applications | HTML5 · Canvas/WebGL · browser interfaces |
-| Engineering workflows | Git · GitHub Actions · Linux · CLI · reproducible builds |
+| **AI Engineering and automation**<br>Python · Agent Skills · LLM API | AI-agent skills, structured task definition, and controlled content generation. [TESSERA](https://github.com/Sashido01/TESSERA/blob/main/docs/AGENT_PILOT.md) · [ScopeAnchor](https://github.com/Sashido01/ScopeAnchor) · [YAPLIX](https://github.com/Sashido01/YAPLIX) |
+| **Backend and data storage**<br>TypeScript · Node.js · Hono · REST API · SQL · SQLite | Server APIs, generation pipelines, version storage and reopening saved versions. [YAPLIX architecture](https://github.com/Sashido01/YAPLIX/blob/main/docs/architecture.md) |
+| **Financial integrations**<br>Python · T-Invest SDK · Decimal | Typed models, exact arithmetic, account-scope validation, and read-only access. [tinvest-devkit](https://github.com/Sashido01/tinvest-devkit) |
+| **Testing and UX acceptance**<br>pytest · Playwright · Node.js | Sandboxed browser checks, regression tests, and documented acceptance criteria. [YAPLIX verification](https://github.com/Sashido01/YAPLIX/blob/main/docs/submission-verification.md) · [FlowParity](https://github.com/Sashido01/FlowParity) |
+| **Interactive applications**<br>JavaScript · HTML5 · Canvas/WebGL | Browser games, standalone HTML export, financial calculators, and learning scenarios. [YAPLIX](https://github.com/Sashido01/YAPLIX) · [21%](https://github.com/Sashido01/21percent/blob/main/docs/ECOSYSTEM.md) |
+| **Engineering workflows**<br>Git · GitHub Actions · Linux · Bash · CLI | Automated checks, microversioning, reproducible packaging, and installation workflows. [TESSERA build](https://github.com/Sashido01/TESSERA/blob/main/docs/TRUSTED_BUILD.md) · [YAPLIX](https://github.com/Sashido01/YAPLIX) |
 
 ## 04 / Engineering principles
 

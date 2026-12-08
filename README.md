@@ -88,16 +88,18 @@
 
 ---
 
-## 03 / Технологический стек
+## 03 / Инженерные компетенции
 
-| Направление | Технологии и инструменты |
+Технологии рассматриваю в контексте задач, которые они решают. Примеры ниже связаны с публичными проектами и их технической документацией.
+
+| Направление | Практическое применение |
 | --- | --- |
-| Языки | Python · TypeScript · JavaScript · SQL · Bash |
-| Серверная разработка | Node.js · Hono · REST API · SQLite |
-| AI Engineering | Agent Skills · LLM API · инструментальная автоматизация |
-| Тестирование | pytest · Playwright · тестовый раннер Node.js |
-| Интерактивные приложения | HTML5 · Canvas/WebGL · браузерные интерфейсы |
-| Инженерные процессы | Git · GitHub Actions · Linux · CLI · воспроизводимые сборки |
+| **AI Engineering и автоматизация**<br>Python · Agent Skills · LLM API | Навыки для AI-агентов, формализация задач и управляемая генерация контента. [TESSERA](https://github.com/Sashido01/TESSERA/blob/main/docs/AGENT_PILOT.md) · [ScopeAnchor](https://github.com/Sashido01/ScopeAnchor) · [YAPLIX](https://github.com/Sashido01/YAPLIX) |
+| **Backend и хранение данных**<br>TypeScript · Node.js · Hono · REST API · SQL · SQLite | Серверные API, конвейер генерации, хранение и повторное открытие версий. [Архитектура YAPLIX](https://github.com/Sashido01/YAPLIX/blob/main/docs/architecture.md) |
+| **Финансовые интеграции**<br>Python · T-Invest SDK · Decimal | Типизированные модели, точная арифметика, проверка области счёта и доступ только для чтения. [tinvest-devkit](https://github.com/Sashido01/tinvest-devkit) |
+| **Тестирование и UX-приёмка**<br>pytest · Playwright · Node.js | Изолированные браузерные проверки, регрессионные тесты и фиксация критериев приёмки. [Проверки YAPLIX](https://github.com/Sashido01/YAPLIX/blob/main/docs/submission-verification.md) · [FlowParity](https://github.com/Sashido01/FlowParity) |
+| **Интерактивные приложения**<br>JavaScript · HTML5 · Canvas/WebGL | Браузерные игры, автономный HTML-экспорт, финансовые калькуляторы и учебные сценарии. [YAPLIX](https://github.com/Sashido01/YAPLIX) · [21%](https://github.com/Sashido01/21percent/blob/main/docs/ECOSYSTEM.md) |
+| **Инженерные процессы**<br>Git · GitHub Actions · Linux · Bash · CLI | Автоматизированные проверки, микроверсионирование, воспроизводимая упаковка и сценарии установки. [Сборка TESSERA](https://github.com/Sashido01/TESSERA/blob/main/docs/TRUSTED_BUILD.md) · [YAPLIX](https://github.com/Sashido01/YAPLIX) |
 
 ## 04 / Инженерные принципы
 
