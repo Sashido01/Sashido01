@@ -1,6 +1,6 @@
 **Русский** · [English](PORTFOLIO.en.md)
 
-[Краткое портфолио](README.md)
+[Краткое портфолио](README.md) · [Активность](ACTIVITY.md) · [Кейсы](CASES.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg">

@@ -11,7 +11,7 @@ class ProfileTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         for directory in ("", "assets"):
-            for name in (("README", "PORTFOLIO", "AGENTS") if not directory else ("README",)):
+            for name in (("README", "PORTFOLIO", "AGENTS", "ACTIVITY", "CASES") if not directory else ("README",)):
                 self.write(f"{directory + '/' if directory else ''}{name}.md",
                            f"[English]({name}.en.md)\n\n# Русский\n")
                 self.write(f"{directory + '/' if directory else ''}{name}.en.md",
@@ -27,6 +27,8 @@ class ProfileTests(unittest.TestCase):
                 top = "Русский" if not name.endswith(".en.md") else "English"
                 target = name.replace("README", "PORTFOLIO") if name.startswith("README") else name.replace("PORTFOLIO", "README")
                 f.write(f"\n[Related]({target})\n")
+                suffix = ".en.md" if name.endswith(".en.md") else ".md"
+                f.write(f"\n[Activity](ACTIVITY{suffix}) · [Cases](CASES{suffix})\n")
                 f.write("\n" + " · ".join(
                     f"[Section {n}](#0{n}--section-{n})" for n in range(1, 6)
                 ) + "\n")
@@ -171,6 +173,12 @@ class ProfileTests(unittest.TestCase):
         with p.open("a", encoding="utf-8") as f:
             f.write("\n<picture></picture>" * 4)
         self.assertTrue(any("too many graphic blocks" in e for e in self.errors()))
+
+    def test_missing_activity_link(self):
+        p = self.root / "README.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("[Activity](ACTIVITY.md)", ""),
+                     encoding="utf-8")
+        self.assertTrue(any("missing activity or case studies link" in e for e in self.errors()))
 
 
 if __name__ == "__main__":

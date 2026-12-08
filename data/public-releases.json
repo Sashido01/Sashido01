@@ -1,0 +1,26 @@
+[
+  {
+    "project": "21percent",
+    "tag": "v0.1.0",
+    "published_at": "2026-12-03T10:06:01Z",
+    "prerelease": false
+  },
+  {
+    "project": "tinvest-devkit",
+    "tag": "v0.1.1",
+    "published_at": "2026-11-02T22:45:09Z",
+    "prerelease": false
+  },
+  {
+    "project": "FlowParity",
+    "tag": "v0.0.1",
+    "published_at": "2026-11-02T16:10:10Z",
+    "prerelease": true
+  },
+  {
+    "project": "YAPLIX",
+    "tag": "v0.0.1",
+    "published_at": "2026-10-29T19:08:28Z",
+    "prerelease": false
+  }
+]
