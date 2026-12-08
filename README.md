@@ -1,58 +1,58 @@
 # Sashido01
 
-**Software Developer · Python & TypeScript · Backend, Automation & AI-assisted Applications**
+**Русский** · [English](README.en.md)
 
-I build practical tools and applications, from HTML5 game-generation workflows to read-only financial API integrations. My focus is on **clear architecture, reproducible development, and verifiable results**—not just code that compiles.
+**Разработчик ПО · Python и TypeScript · Серверная разработка, автоматизация и приложения с ИИ**
 
-**What I work on:** backend services · developer tools · AI-assisted workflows · local-first applications
+Создаю практические инструменты и приложения: от генерации HTML5-игр до интеграций с финансовыми API в режиме чтения. В работе уделяю особое внимание **понятной архитектуре, воспроизводимости разработки и проверяемым результатам**, а не только успешной компиляции.
 
-## Selected projects
+**Направления:** серверные сервисы · инструменты разработчика · процессы с использованием ИИ · приложения с локальной обработкой данных
 
-### [YAPLIX — text ideas into HTML5 games](https://github.com/Sashido01/YAPLIX)
+## Избранные проекты
 
-A team project for the **2026 IT Sprint hackathon**. I am the **lead developer and integrator**, responsible for core backend and generation workflows, architecture, and integration.
+### [YAPLIX — HTML5-игры из текстовых идей](https://github.com/Sashido01/YAPLIX)
 
-- Builds self-contained HTML5 game candidates from text prompts, with editing and version history.
-- Validates generated content using static checks and sandboxed Chromium/Playwright.
-- Includes local SQLite storage, offline game export, and a QR-accessible LAN Arena with persistent results.
+Командный проект хакатона **«ИТ-спринт 2026»**. Я — **основной разработчик и интегратор**: отвечаю за серверную часть, процессы генерации, архитектуру и интеграцию изменений.
 
-**Stack:** TypeScript · Node.js · Hono · SQLite · Playwright · HTML5 Canvas/WebGL
+- Создаёт автономные HTML5-игры по текстовому запросу, поддерживает редактирование и историю версий.
+- Проверяет сгенерированный контент статическими проверками и в изолированном браузере Chromium с Playwright.
+- Использует локальное хранилище SQLite, автономный экспорт HTML и Арену в локальной сети с QR-доступом и сохранением результатов для совместимых игр.
 
-**Verification:** Core local workflows have been tested; live LLM generation and all target platforms are **not** claimed as fully verified. See the [verification report](https://github.com/Sashido01/YAPLIX/blob/main/docs/submission-verification.md) and [team contributions](https://github.com/Sashido01/YAPLIX/blob/main/AUTHORS.md).
+**Стек:** TypeScript · Node.js · Hono · SQLite · Playwright · HTML5 Canvas/WebGL
 
-### [tinvest-devkit — developer tools for T-Invest API](https://github.com/Sashido01/tinvest-devkit)
+**Проверки:** в документации проекта описаны проверки локальных сценариев и реальная генерация через Ollama Cloud на Ubuntu Lite. Полная проверка всех моделей, платформ и физических устройств не заявлена. См. [отчёт о проверках кандидата](https://github.com/Sashido01/YAPLIX/blob/main/docs/submission-verification.md) и [авторов и вклад команды](https://github.com/Sashido01/YAPLIX/blob/main/AUTHORS.md).
 
-A reusable Python toolkit for building applications with the T-Invest API while keeping the broker integration **strictly read-only**.
+### [tinvest-devkit — инструменты разработчика для T-Invest API](https://github.com/Sashido01/tinvest-devkit)
 
-- Exposes application-owned models for accounts, operations, positions, portfolios, and market data.
-- Preserves financial precision with `Decimal` and supports paginated data retrieval.
-- Provides CLI diagnostics (`doctor`), project scaffolding (`new`), automated tests, and setup documentation.
+Переиспользуемый инструментарий на Python для создания приложений с T-Invest API, обеспечивающий интеграцию с брокером **строго в режиме чтения**.
 
-**Stack:** Python 3.11+ · T-Invest SDK · pytest · CLI tooling
+- Предоставляет собственные модели данных приложения для счетов, операций, позиций, портфелей и рыночных данных.
+- Сохраняет точность финансовых значений с помощью `Decimal` и поддерживает постраничную загрузку данных.
+- Включает диагностику через CLI (`doctor`), создание структуры и окружения проекта (`new`), автоматизированные тесты и инструкции по настройке.
 
-## Technical toolkit
+**Стек:** Python 3.11+ · T-Invest SDK · pytest · CLI
 
-| Area | Tools and technologies |
+## Технический инструментарий
+
+| Область | Инструменты и технологии |
 | --- | --- |
-| Languages | Python, TypeScript, JavaScript, SQL, Bash |
-| Backend & data | Node.js, Hono, REST APIs, SQLite |
-| Testing | Playwright, pytest, Node.js test runner |
-| Development | Linux, Git, CLI tooling, reproducible setup |
-| Interactive applications | HTML5, Canvas/WebGL, browser-based interfaces |
+| Языки | Python, TypeScript, JavaScript, SQL, Bash |
+| Серверная разработка и данные | Node.js, Hono, REST API, SQLite |
+| Тестирование | Playwright, pytest, встроенный тестовый раннер Node.js |
+| Разработка | Linux, Git, CLI, воспроизводимая настройка окружения |
+| Интерактивные приложения | HTML5, Canvas/WebGL, браузерные интерфейсы |
 
-## Engineering approach
+## Инженерный подход
 
-- **Build for real use.** Usable workflows and maintainable systems over demos alone.
-- **Test the actual behavior.** Keep automated checks distinct from real-device and live-service verification.
-- **Respect data and permissions.** Prefer explicit boundaries, local processing, and read-only access where appropriate.
-- **Document limitations.** Explain what was tested, what remains unverified, and how to reproduce the result.
+- **Разработка для реального использования.** Рабочие сценарии и сопровождаемые системы важнее демонстраций сами по себе.
+- **Проверка фактического поведения.** Разделяю автоматизированные проверки, испытания на реальных устройствах и проверки внешних сервисов.
+- **Защита данных и соблюдение полномочий.** Предпочитаю явные границы доступа, локальную обработку и режим чтения там, где это уместно.
+- **Документирование ограничений.** Указываю, что проверено, что ещё не подтверждено и как воспроизвести результат.
 
-**Currently learning:** DevOps/SRE practices, CI/CD, Linux operations, and reliability engineering.
+**Сейчас изучаю:** практики DevOps/SRE, CI/CD, эксплуатацию Linux и обеспечение надёжности.
 
-## Коротко на русском
-
-Разрабатываю прикладные инструменты на Python и TypeScript: серверные приложения, интеграции API и решения с использованием ИИ. Особое внимание уделяю тестированию, воспроизводимым сборкам и безопасности данных. В профиле представлены только публичные проекты.
+В профиле представлены только публичные проекты.
 
 ---
 
-*For implementation details, current limitations, and attribution, see the linked project repositories.*
+*Подробности реализации, актуальные ограничения и сведения об авторстве находятся в репозиториях соответствующих проектов.*

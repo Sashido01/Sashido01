@@ -1,0 +1,26 @@
+# Profile maintenance rules
+
+[Русский](AGENTS.md) · **English**
+
+## Scope
+
+These rules apply only to the `Sashido01/Sashido01` repository. This is a public developer profile, not the source code of the featured projects. Do not change other repositories when working on the profile. Prefer working directly on GitHub; use a local copy only when justified.
+
+## Documentation
+
+- Russian is the primary and canonical language. English is a complete synchronized translation, preserving facts, limitations, and links.
+- The main profile file is [README.md](README.md); the English version is [README.en.md](README.en.md). For new human-readable documents, use paired `NAME.md` and `NAME.en.md` files in the same directory. Put reciprocal language links at the beginning of each version.
+- This applies to descriptions, instructions, architecture documents, roadmaps, changelogs, and reports if they are added to the repository. Do not duplicate machine-readable data, code, technical identifiers, or raw logs.
+- Update both language versions in the same change. In case of discrepancies, consult the Russian original and correct the translation. `AGENTS.md` is the canonical instruction file; `AGENTS.en.md` is a reference translation.
+
+## Content and verification
+
+- Publish only verified public information about projects, contributions, technologies, and checks. Compare claims against current primary sources; do not present documentation as a test you performed yourself.
+- Preserve verification boundaries, attribution, and links; do not disclose secrets, personal data, or private materials.
+- Before publishing, verify that all language pairs exist, reciprocal links work, sections are structurally and semantically equivalent, facts and terminology agree, and external links are valid. Formal checks do not replace semantic translation review.
+
+## Git and acceptance
+
+- Before writing, check the current branch, HEAD, permissions, and repository rules. Preserve existing changes and do not rewrite history.
+- Keep commit messages short, natural, and in Russian, reflecting the actual change. Review the message before and after writing it.
+- Save both versions in one consistent change. After publishing, reread the files at the exact published commit and check the language links. Do not claim unverified results as confirmed.
