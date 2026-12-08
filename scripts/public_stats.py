@@ -1,4 +1,4 @@
-"""Generate and validate the public project snapshot and bilingual README blocks."""
+"""Generate and validate the public project snapshot and bilingual full portfolio blocks."""
 import argparse
 import json
 import re
@@ -112,7 +112,7 @@ def snapshot_text(rows):
 
 def prepare(root, rows):
     updates = {SNAPSHOT: snapshot_text(rows)}
-    for path, ru in (("README.md", True), ("README.en.md", False)):
+    for path, ru in (("PORTFOLIO.md", True), ("PORTFOLIO.en.md", False)):
         text = (root / path).read_text(encoding="utf-8")
         updates[path] = replace_block(text, render(rows, ru))
     for name in updates:

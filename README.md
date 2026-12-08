@@ -8,157 +8,78 @@
 
 # Инженерное портфолио
 
-### Разработчик ПО · AI Engineering · Backend · Automation
+**Разработчик ПО · AI Engineering · Backend · Automation**
 
-Разрабатываю инженерные инструменты для AI-агентов, серверные приложения и интеграции с API. Основное направление — автоматизация сложных инженерных процессов с контролируемой архитектурой, безопасностью и воспроизводимыми результатами.
+Создаю инженерные инструменты для AI-агентов, надёжные серверные приложения и интеграции с API. Мой фокус — воспроизводимая разработка: от архитектуры и автоматизации до тестов и проверяемой поставки.
 
-**Мой подход — от задачи и архитектуры до работающего решения и проверяемого результата.**
+[Полное инженерное портфолио →](PORTFOLIO.md)
 
 **Навигация:** [Ключевые проекты](#01--ключевые-проекты) · [Другие проекты](#02--другие-публичные-проекты) · [Компетенции](#03--инженерные-компетенции) · [Инженерный подход](#04--инженерные-принципы) · [Статистика](#05--публичное-портфолио-в-цифрах)
 
 ---
 
-<table>
-  <tr>
-    <td width="50%"><a href="https://github.com/Sashido01/TESSERA"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tessera-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tessera-light.svg"><img src="assets/projects/tessera-dark.svg" alt="Репозиторий TESSERA" width="100%"></picture></a></td>
-    <td width="50%"><a href="https://github.com/Sashido01/YAPLIX"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/yaplix-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/yaplix-light.svg"><img src="assets/projects/yaplix-dark.svg" alt="Репозиторий YAPLIX" width="100%"></picture></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="https://github.com/Sashido01/tinvest-devkit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tinvest-devkit-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tinvest-devkit-light.svg"><img src="assets/projects/tinvest-devkit-dark.svg" alt="Репозиторий tinvest-devkit" width="100%"></picture></a></td>
-    <td width="50%"><a href="https://github.com/Sashido01/ScopeAnchor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/scopeanchor-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/scopeanchor-light.svg"><img src="assets/projects/scopeanchor-dark.svg" alt="Репозиторий ScopeAnchor" width="100%"></picture></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="https://github.com/Sashido01/FlowParity"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/flowparity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/flowparity-light.svg"><img src="assets/projects/flowparity-dark.svg" alt="Репозиторий FlowParity" width="100%"></picture></a></td>
-    <td width="50%"><a href="https://github.com/Sashido01/21percent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/21percent-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/21percent-light.svg"><img src="assets/projects/21percent-dark.svg" alt="Репозиторий 21%" width="100%"></picture></a></td>
-  </tr>
-</table>
-
-Выберите карточку, чтобы открыть репозиторий. Подробнее о проектах — ниже.
-
 ## 01 / Ключевые проекты
 
-### [TESSERA](https://github.com/Sashido01/TESSERA) — инженерная инфраструктура для AI-агентов
+### TESSERA — инфраструктура AI-агентов
 
-Библиотека независимых Agent Skills для управления жизненным циклом разработки: аудит, микроверсионирование, Git/CI и безопасная очистка проектов.
+<a href="https://github.com/Sashido01/TESSERA"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tessera-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tessera-light.svg"><img src="assets/projects/tessera-dark.svg" alt="Репозиторий TESSERA" width="360"></picture></a>
 
-- Переносимые инструкции, алгоритмические скрипты, автоматизированные проверки и независимое версионирование навыков.
-- В документации зафиксирована приёмка сценария TD17 в Windows Codex CLI; полная автоматическая активация навыков не подтверждена.
-- Для тега `v0.0.21` подтверждены сборка каталога, GitHub attestation и независимая проверка SHA-256. Это историческое доказательство поставки конкретной версии, а не заявление о готовности текущего релиза.
+Независимые Agent Skills для аудита, микроверсионирования, Git/CI и безопасной очистки проектов.
 
-`Python` · `Agent Skills` · `GitHub Actions` · `Git`
+**Результат:** принят сценарий TD17 в Windows Codex CLI; для `v0.0.21` подтверждены сборка, GitHub attestation и независимая проверка SHA-256. Полная автоматическая активация навыков не подтверждена.
 
-[Практическая приёмка](https://github.com/Sashido01/TESSERA/blob/main/docs/AGENT_PILOT.md) · [Воспроизводимая сборка](https://github.com/Sashido01/TESSERA/blob/main/docs/TRUSTED_BUILD.md)
+[Приёмка](https://github.com/Sashido01/TESSERA/blob/main/docs/AGENT_PILOT.md) · [Доказательства сборки](https://github.com/Sashido01/TESSERA/blob/main/docs/TRUSTED_BUILD.md)
 
-### [YAPLIX](https://github.com/Sashido01/YAPLIX) — генерация HTML5-игр с помощью ИИ
+`Python · Agent Skills · GitHub Actions`
 
-Командный проект хакатона «ИТ-спринт 2026». Моя роль — **основной разработчик и интегратор**: архитектура, серверная часть, генерация и интеграция изменений.
+### YAPLIX — генерация игр с ИИ
 
-- Создание и редактирование игр по текстовому запросу, история версий, автономный HTML-экспорт и локальная Арена для совместимых игр.
-- Документация подтверждает реальную генерацию игры через Ollama Cloud на Ubuntu Lite. Отдельная проверка кандидата на авторской игре подтвердила сохранение и повторное открытие версии в SQLite, целостность базы и экспорт исходных байтов HTML. Все модели и устройства не проверены.
+<a href="https://github.com/Sashido01/YAPLIX"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/yaplix-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/yaplix-light.svg"><img src="assets/projects/yaplix-dark.svg" alt="Репозиторий YAPLIX" width="360"></picture></a>
 
-`TypeScript` · `Node.js` · `Hono` · `SQLite` · `Playwright` · `Canvas/WebGL`
+Командный проект «ИТ-спринт 2026». Основной разработчик и интегратор: генерация HTML5-игр, серверная часть, хранение версий и автономный экспорт.
 
-[Отчёт о проверках кандидата](https://github.com/Sashido01/YAPLIX/blob/main/docs/submission-verification.md) · [Вклад команды](https://github.com/Sashido01/YAPLIX/blob/main/AUTHORS.md)
+**Результат:** документирована реальная генерация через Ollama Cloud на Ubuntu Lite; отдельный тест подтвердил сохранение версии в SQLite и точный HTML-экспорт. Все модели и устройства не проверены.
 
-### [tinvest-devkit](https://github.com/Sashido01/tinvest-devkit) — инструменты для финансовых API
+[Проверки кандидата](https://github.com/Sashido01/YAPLIX/blob/main/docs/submission-verification.md) · [Авторство](https://github.com/Sashido01/YAPLIX/blob/main/AUTHORS.md)
 
-Переиспользуемый Python-инструментарий для интеграции с T-Invest API **строго в режиме чтения**.
+`TypeScript · Node.js · SQLite · Playwright`
 
-- Собственные модели счетов, операций, позиций, портфелей и рыночных данных; точные вычисления с `Decimal`, контролируемая пагинация и проверка области счёта.
-- Диагностика окружения (`doctor`), создание проектов (`new`) и автоматизированные тесты без обязательного доступа к реальному брокерскому счёту.
-- CI для коммита `61ceddf` подтвердил модульные тесты, согласованность зависимостей и сборку wheel на Windows и Ubuntu (Python 3.11). Это не проверка реального брокерского счёта.
+### tinvest-devkit — финансовые API
 
-`Python 3.11+` · `T-Invest SDK` · `pytest` · `CLI`
+<a href="https://github.com/Sashido01/tinvest-devkit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tinvest-devkit-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tinvest-devkit-light.svg"><img src="assets/projects/tinvest-devkit-dark.svg" alt="Репозиторий tinvest-devkit" width="360"></picture></a>
 
-[Границы безопасности](https://github.com/Sashido01/tinvest-devkit/blob/main/docs/SECURITY.md) · [Результаты CI](https://github.com/Sashido01/tinvest-devkit/actions/runs/41541475722)
+Python-инструментарий T-Invest API в режиме чтения: точная арифметика, проверка области счёта, ограниченная пагинация и CLI.
+
+**Результат:** CI коммита `61ceddf` подтвердил модульные тесты и сборку wheel на Windows и Ubuntu (Python 3.11), без проверки реального брокерского счёта.
+
+[Границы безопасности](https://github.com/Sashido01/tinvest-devkit/blob/main/docs/SECURITY.md) · [CI](https://github.com/Sashido01/tinvest-devkit/actions/runs/41541475722)
+
+`Python · T-Invest SDK · Decimal · pytest`
 
 ---
 
 ## 02 / Другие публичные проекты
 
-### [ScopeAnchor](https://github.com/Sashido01/ScopeAnchor) — формализация инженерных задач
-
-Навык Codex и автономный Python CLI для определения цели, границ, критериев приёмки и условий остановки. Рекомендации по расходу вычислительных ресурсов носят консультативный характер.
-
-### [FlowParity](https://github.com/Sashido01/FlowParity) — функциональный анализ и UX-приёмка
-
-Навык Codex с автономным CLI для описания разрешённых пользовательских сценариев, фиксации доказательств и проверки критериев. Проверка структуры отчёта не заменяет реального тестирования приложения.
-
-### [21%](https://github.com/Sashido01/21percent) — цифровая экосистема финансового клуба
-
-Образовательный портал Школы 21: лекции, финансовые калькуляторы, учебные кейсы и сценарий виртуального портфеля. Часть модулей экосистемы находится в разработке.
-
-[Архитектура и статус модулей](https://github.com/Sashido01/21percent/blob/main/docs/ECOSYSTEM.md)
-
----
+- [ScopeAnchor](https://github.com/Sashido01/ScopeAnchor) — формализация целей, границ и критериев приёмки для Codex.
+- [FlowParity](https://github.com/Sashido01/FlowParity) — функциональный анализ и доказательная UX-приёмка; структурная проверка не заменяет тестирование приложения.
+- [21%](https://github.com/Sashido01/21percent) — образовательный портал финансового клуба Школы 21; часть модулей развивается.
 
 ## 03 / Инженерные компетенции
 
-Технологии рассматриваю в контексте задач, которые они решают. Примеры ниже связаны с публичными проектами и их технической документацией.
+**AI Engineering:** агентные навыки, управляемые LLM-процессы и автоматизация.
 
-| Направление | Практическое применение |
-| --- | --- |
-| **AI Engineering и автоматизация**<br>Python · Agent Skills · LLM API | Навыки для AI-агентов, формализация задач и управляемая генерация контента. [TESSERA](https://github.com/Sashido01/TESSERA/blob/main/docs/AGENT_PILOT.md) · [ScopeAnchor](https://github.com/Sashido01/ScopeAnchor) · [YAPLIX](https://github.com/Sashido01/YAPLIX) |
-| **Backend и хранение данных**<br>TypeScript · Node.js · Hono · REST API · SQL · SQLite | Серверные API, конвейер генерации, хранение и повторное открытие версий. [Архитектура YAPLIX](https://github.com/Sashido01/YAPLIX/blob/main/docs/architecture.md) |
-| **Финансовые интеграции**<br>Python · T-Invest SDK · Decimal | Типизированные модели, точная арифметика, проверка области счёта и доступ только для чтения. [tinvest-devkit](https://github.com/Sashido01/tinvest-devkit) |
-| **Тестирование и UX-приёмка**<br>pytest · Playwright · Node.js | Изолированные браузерные проверки, регрессионные тесты и фиксация критериев приёмки. [Проверки YAPLIX](https://github.com/Sashido01/YAPLIX/blob/main/docs/submission-verification.md) · [FlowParity](https://github.com/Sashido01/FlowParity) |
-| **Интерактивные приложения**<br>JavaScript · HTML5 · Canvas/WebGL | Браузерные игры, автономный HTML-экспорт, финансовые калькуляторы и учебные сценарии. [YAPLIX](https://github.com/Sashido01/YAPLIX) · [21%](https://github.com/Sashido01/21percent/blob/main/docs/ECOSYSTEM.md) |
-| **Инженерные процессы**<br>Git · GitHub Actions · Linux · Bash · CLI | Автоматизированные проверки, микроверсионирование, воспроизводимая упаковка и сценарии установки. [Сборка TESSERA](https://github.com/Sashido01/TESSERA/blob/main/docs/TRUSTED_BUILD.md) · [YAPLIX](https://github.com/Sashido01/YAPLIX) |
+**Backend:** Python, TypeScript, REST API, SQL, SQLite и финансовые интеграции.
+
+**Engineering Quality:** Git, CI/CD, тестирование, безопасность и воспроизводимые сборки.
 
 ## 04 / Инженерные принципы
 
-- **Архитектура.** Понятные границы компонентов, обоснованный выбор технологий, минимально необходимая сложность.
-- **Algorithm First.** Детерминированные инструменты и проверки для повторяемых операций; ИИ для исследования, проектирования и сложных задач.
-- **Доказательная разработка.** Фактические тесты, воспроизводимые результаты и явное разделение подтверждённого и непроверенного.
-- **Безопасность и надёжность.** Минимальные полномочия, защита данных, контролируемые изменения и документированные ограничения.
+Algorithm First: детерминированные инструменты для повторяемых операций, ИИ для исследования и сложных задач. Чёткие критерии, небольшие проверяемые шаги, минимальные полномочия и доказательная приёмка. Подробный процесс и карта компетенций — в полной версии.
 
-### Как я организую разработку
-
-```mermaid
-graph TD
-    A["Цель и критерии"]
-    B["Архитектура и план"]
-    C["Реализация малым шагом"]
-    D["Тесты и доказательства"]
-    E{"Критерии выполнены?"}
-    F["Приёмка и публикация"]
-    G["Диагностика и исправление"]
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-    E -->|Да| F
-    E -->|Нет| G
-    G --> C
-```
-
-Сначала определяю результат и критерии приёмки, затем выбираю архитектуру и разбиваю реализацию на небольшие проверяемые шаги. Если проверки выявляют дефект, возвращаюсь к диагностике и исправлению. При внешнем блокере сохраняю доказательства и условия возобновления; публикация возможна только после применимой приёмки.
-
-Практический пример методологии: [TESSERA — Repository Workflow](https://github.com/Sashido01/TESSERA/blob/main/skills/repository-workflow/SKILL.md).
-
-Развиваю практику DevOps/SRE, CI/CD и эксплуатации Linux.
-
----
-
-<!-- public-stats:start -->
 ## 05 / Публичное портфолио в цифрах
 
-**Проектов: 6** · Основной язык репозитория (GitHub): Python: 5 · TypeScript: 1.
+В витрине шесть публичных проектов. Снимок основных языков и дат push автоматически проверяется через GitHub Actions; это метаданные репозиториев, не оценка навыков.
 
-| Проект | Основной язык | Последний push (UTC) |
-| --- | --- | --- |
-| [TESSERA](https://github.com/Sashido01/TESSERA) | Python | 2026-12-08 |
-| [YAPLIX](https://github.com/Sashido01/YAPLIX) | TypeScript | 2026-11-06 |
-| [tinvest-devkit](https://github.com/Sashido01/tinvest-devkit) | Python | 2026-11-30 |
-| [ScopeAnchor](https://github.com/Sashido01/ScopeAnchor) | Python | 2026-11-02 |
-| [FlowParity](https://github.com/Sashido01/FlowParity) | Python | 2026-11-02 |
-| [21%](https://github.com/Sashido01/21percent) | Python | 2026-12-08 |
-
-Источник: публичный GitHub REST API, только проекты витрины. Обновление проверяется еженедельно. Дата push относится к репозиторию, а не к личному вкладу; язык не является оценкой навыка или долей кода.
-<!-- public-stats:end -->
-
----
+[Подробные проекты, доказательства, схема разработки и статистика →](PORTFOLIO.md)
 
 [К началу портфолио](#инженерное-портфолио)
-
-*В портфолио представлены только публичные проекты. Подробности реализации, актуальный статус и сведения об авторстве находятся в соответствующих репозиториях.*

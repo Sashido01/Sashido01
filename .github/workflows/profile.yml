@@ -59,13 +59,13 @@ jobs:
             echo "Statistics unchanged; no commit"
             exit 0
           fi
-          git add -- README.md README.en.md data/public-projects.json
+          git add -- PORTFOLIO.md PORTFOLIO.en.md data/public-projects.json
           git diff --exit-code
           test -z "$(git ls-files --others --exclude-standard)"
           test -n "$(git diff --cached --name-only)"
           git diff --cached --name-only | while IFS= read -r path; do
             case "$path" in
-              README.md|README.en.md|data/public-projects.json) ;;
+              PORTFOLIO.md|PORTFOLIO.en.md|data/public-projects.json) ;;
               *) exit 1 ;;
             esac
           done

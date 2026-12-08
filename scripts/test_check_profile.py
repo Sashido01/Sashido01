@@ -11,7 +11,7 @@ class ProfileTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         for directory in ("", "assets"):
-            for name in (("README", "AGENTS") if not directory else ("README",)):
+            for name in (("README", "PORTFOLIO", "AGENTS") if not directory else ("README",)):
                 self.write(f"{directory + '/' if directory else ''}{name}.md",
                            f"[English]({name}.en.md)\n\n# Русский\n")
                 self.write(f"{directory + '/' if directory else ''}{name}.en.md",
@@ -19,12 +19,14 @@ class ProfileTests(unittest.TestCase):
         for theme in ("dark", "light"):
             self.write(f"assets/test-{theme}.svg",
                        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><path d="M0 0"/></svg>')
-        for name in ("README.md", "README.en.md"):
+        for name in ("README.md", "README.en.md", "PORTFOLIO.md", "PORTFOLIO.en.md"):
             with (self.root / name).open("a", encoding="utf-8") as f:
                 f.write('<picture><source media="(prefers-color-scheme: dark)" srcset="assets/test-dark.svg">'
                         '<source media="(prefers-color-scheme: light)" srcset="assets/test-light.svg">'
                         '<img src="assets/test-dark.svg" alt="Test"></picture>\n')
-                top = "Русский" if name == "README.md" else "English"
+                top = "Русский" if not name.endswith(".en.md") else "English"
+                target = name.replace("README", "PORTFOLIO") if name.startswith("README") else name.replace("PORTFOLIO", "README")
+                f.write(f"\n[Related]({target})\n")
                 f.write("\n" + " · ".join(
                     f"[Section {n}](#0{n}--section-{n})" for n in range(1, 6)
                 ) + "\n")
@@ -127,6 +129,48 @@ class ProfileTests(unittest.TestCase):
         with p.open("a", encoding="utf-8") as f:
             f.write('\n<a name="portfolio-top"></a>\n')
         self.assertTrue(any("legacy navigation anchor" in e for e in self.errors()))
+
+    def test_overview_missing_detail(self):
+        p = self.root / "README.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("[Related](PORTFOLIO.md)", ""),
+                     encoding="utf-8")
+        self.assertTrue(any("missing full portfolio link" in e for e in self.errors()))
+
+    def test_detail_missing_overview(self):
+        p = self.root / "PORTFOLIO.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("[Related](README.md)", ""),
+                     encoding="utf-8")
+        self.assertTrue(any("missing overview return link" in e for e in self.errors()))
+
+    def test_detail_bad_navigation(self):
+        p = self.root / "PORTFOLIO.en.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("#03--section-3)", "#03--missing)"),
+                     encoding="utf-8")
+        self.assertTrue(any("missing navigation heading" in e for e in self.errors()))
+
+    def test_overview_heading_jump(self):
+        p = self.root / "README.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("# Русский\n", "# Русский\n\n### Skipped\n"),
+                     encoding="utf-8")
+        self.assertTrue(any("skipped heading level" in e for e in self.errors()))
+
+    def test_overview_long_form(self):
+        p = self.root / "README.md"
+        with p.open("a", encoding="utf-8") as f:
+            f.write("\n<!-- public-stats:start -->\n")
+        self.assertTrue(any("long-form content" in e for e in self.errors()))
+
+    def test_overview_word_budget(self):
+        p = self.root / "README.md"
+        with p.open("a", encoding="utf-8") as f:
+            f.write(" word" * 451)
+        self.assertTrue(any("450-word budget" in e for e in self.errors()))
+
+    def test_overview_graphic_limit(self):
+        p = self.root / "README.md"
+        with p.open("a", encoding="utf-8") as f:
+            f.write("\n<picture></picture>" * 4)
+        self.assertTrue(any("too many graphic blocks" in e for e in self.errors()))
 
 
 if __name__ == "__main__":

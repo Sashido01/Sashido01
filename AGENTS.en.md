@@ -10,6 +10,7 @@ These rules apply only to the `Sashido01/Sashido01` repository. This is a public
 
 - Russian is the primary and canonical language. English is a complete synchronized translation, preserving facts, limitations, and links.
 - The main profile file is [README.md](README.md); the English version is [README.en.md](README.en.md). For new human-readable documents, use paired `NAME.md` and `NAME.en.md` files in the same directory. Put reciprocal language links at the beginning of each version.
+- The compact overview highlights three flagship projects; detailed evidence, competency map, Mermaid and refreshed statistics live in [PORTFOLIO.md](PORTFOLIO.md) and [PORTFOLIO.en.md](PORTFOLIO.en.md). Do not duplicate long-form material on the landing page; validator budget: up to 450 words and at most four graphic blocks.
 - This applies to descriptions, instructions, architecture documents, roadmaps, changelogs, and reports if they are added to the repository. Do not duplicate machine-readable data, code, technical identifiers, or raw logs.
 - Update both language versions in the same change. In case of discrepancies, consult the Russian original and correct the translation. `AGENTS.md` is the canonical instruction file; `AGENTS.en.md` is a reference translation.
 
@@ -29,10 +30,10 @@ These rules apply only to the `Sashido01/Sashido01` repository. This is a public
 
 - `python3 -B scripts/check_profile.py` checks language pairs, structure, file links, Mermaid topology, and static SVGs. `python3 -B -m unittest discover -s scripts -p 'test_*.py' -v` runs validator tests.
 - GitHub Actions runs checks on push, PR and manually; external HTTP links are checked on main, manually and weekly. Allowed public URLs are HTTPS on github.com and docs.github.com without query/fragment; new link formats require explicit validator and test updates. A network failure means unverified availability, not proof of a broken link.
-- Navigation in both READMEs uses native GitHub Markdown heading fragments, without hidden HTML anchors. The validator checks five numbered sections, link order, and return to the portfolio heading in each language. External URL fragments and fragments in other files are not supported.
+- Navigation in the compact and detailed portfolio pages uses native GitHub Markdown heading fragments, without hidden HTML anchors. The validator checks five numbered sections, link order, and return to the portfolio heading in each language. External URL fragments and fragments in other files are not supported.
 - Automated checks do not replace semantic review, fact-checking, or visual acceptance.
 
 ## Public statistics
 
-- `data/public-projects.json` is the metadata snapshot of the six featured public projects; `scripts/public_stats.py` checks both generated README blocks. `--refresh` retrieves only public GitHub REST API metadata without a token and updates both blocks from one snapshot. Do not edit generated blocks manually.
-- Refresh on main pushes, manual runs and the weekly schedule; only trusted main after successful checks may publish changed data as `github-actions[bot]`. Writes are limited to the two READMEs and JSON, with no force push. Do not publish a new snapshot on API failure or create a commit when unchanged. Do not expose private repositories or interpret push dates or primary languages as personal contribution ratings.
+- `data/public-projects.json` is the metadata snapshot of the six featured public projects; `scripts/public_stats.py` checks both generated full portfolio blocks. `--refresh` retrieves only public GitHub REST API metadata without a token and updates both blocks from one snapshot. Do not edit generated blocks manually.
+- Refresh on main pushes, manual runs and the weekly schedule; only trusted main after successful checks may publish changed data as `github-actions[bot]`. Writes are limited to PORTFOLIO.md, PORTFOLIO.en.md and JSON, with no force push. Do not publish a new snapshot on API failure or create a commit when unchanged. Do not expose private repositories or interpret push dates or primary languages as personal contribution ratings.
