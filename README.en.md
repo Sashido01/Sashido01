@@ -2,57 +2,89 @@
 
 [Русский](README.md) · **English**
 
-**Software Developer · Python & TypeScript · Backend, Automation & AI-assisted Applications**
+### Software Developer · AI Engineering · Backend · Automation
 
-I build practical tools and applications, from HTML5 game generation to read-only financial API integrations. My focus is on **clear architecture, reproducible development, and verifiable results**, not just successful compilation.
+I design and build software systems, from AI-agent tooling and development automation to practical services and API integrations.
 
-**Areas of work:** backend services · developer tools · AI-assisted workflows · applications with local data processing
-
-## Selected projects
-
-### [YAPLIX — HTML5 games from text ideas](https://github.com/Sashido01/YAPLIX)
-
-A team project for the **2026 IT Sprint hackathon**. I am the **lead developer and integrator**, responsible for the backend, generation workflows, architecture, and integration of changes.
-
-- Creates self-contained HTML5 games from text prompts, with editing and version history.
-- Validates generated content using static checks and sandboxed Chromium with Playwright.
-- Uses local SQLite storage, standalone HTML export, and a LAN Arena with QR access and persistent results for compatible games.
-
-**Stack:** TypeScript · Node.js · Hono · SQLite · Playwright · HTML5 Canvas/WebGL
-
-**Verification:** project documentation describes local workflow checks and live generation through Ollama Cloud on Ubuntu Lite. Full verification of all models, platforms, and physical devices is not claimed. See the [candidate verification report](https://github.com/Sashido01/YAPLIX/blob/main/docs/submission-verification.md) and [authors and team contributions](https://github.com/Sashido01/YAPLIX/blob/main/AUTHORS.md).
-
-### [tinvest-devkit — developer tools for T-Invest API](https://github.com/Sashido01/tinvest-devkit)
-
-A reusable Python toolkit for building applications with the T-Invest API while keeping broker integration **strictly read-only**.
-
-- Provides application-owned data models for accounts, operations, positions, portfolios, and market data.
-- Preserves financial precision with `Decimal` and supports paginated data retrieval.
-- Includes CLI diagnostics (`doctor`), project scaffolding and environment setup (`new`), automated tests, and setup instructions.
-
-**Stack:** Python 3.11+ · T-Invest SDK · pytest · CLI
-
-## Technical toolkit
-
-| Area | Tools and technologies |
-| --- | --- |
-| Languages | Python, TypeScript, JavaScript, SQL, Bash |
-| Backend & data | Node.js, Hono, REST APIs, SQLite |
-| Testing | Playwright, pytest, built-in Node.js test runner |
-| Development | Linux, Git, CLI, reproducible environment setup |
-| Interactive applications | HTML5, Canvas/WebGL, browser-based interfaces |
-
-## Engineering approach
-
-- **Build for real use.** Working workflows and maintainable systems matter more than demos alone.
-- **Test actual behavior.** Distinguish automated checks, physical-device testing, and live-service verification.
-- **Protect data and respect permissions.** Prefer explicit access boundaries, local processing, and read-only access where appropriate.
-- **Document limitations.** Explain what has been tested, what remains unverified, and how to reproduce the result.
-
-**Currently learning:** DevOps/SRE practices, CI/CD, Linux operations, and reliability engineering.
-
-Only public projects are featured in this profile.
+**My approach — from the problem and architecture to a working solution and verifiable results.**
 
 ---
 
-*For implementation details, current limitations, and attribution, see the respective project repositories.*
+## 01 / Featured projects
+
+### [TESSERA](https://github.com/Sashido01/TESSERA) — engineering infrastructure for AI agents
+
+A library of independent Agent Skills for managing the development lifecycle: auditing, microversioning, Git/CI, and safe project cleanup.
+
+- Portable instructions, deterministic scripts, automated checks, and independent skill versioning.
+- The documentation records acceptance of a specific scenario in Windows Codex CLI; full automatic skill activation has not been verified.
+
+`Python` · `Agent Skills` · `GitHub Actions` · `Git`
+
+[Practical acceptance](https://github.com/Sashido01/TESSERA/blob/main/docs/AGENT_PILOT.md) · [Reproducible build](https://github.com/Sashido01/TESSERA/blob/main/docs/TRUSTED_BUILD.md)
+
+### [YAPLIX](https://github.com/Sashido01/YAPLIX) — AI-assisted HTML5 game generation
+
+A team project for the 2026 IT Sprint hackathon. My role is **lead developer and integrator**, responsible for architecture, backend, generation workflows, and integration.
+
+- Prompt-based game creation and editing, version history, standalone HTML export, and a LAN Arena for compatible games.
+- Static and sandboxed browser checks. Project documentation confirms live generation through Ollama Cloud on Ubuntu Lite; not all models and devices have been verified.
+
+`TypeScript` · `Node.js` · `Hono` · `SQLite` · `Playwright` · `Canvas/WebGL`
+
+[Candidate verification report](https://github.com/Sashido01/YAPLIX/blob/main/docs/submission-verification.md) · [Team contributions](https://github.com/Sashido01/YAPLIX/blob/main/AUTHORS.md)
+
+### [tinvest-devkit](https://github.com/Sashido01/tinvest-devkit) — financial API developer tooling
+
+Reusable Python tooling for integrating with the T-Invest API **strictly in read-only mode**.
+
+- Application-owned models for accounts, operations, positions, portfolios, and market data; exact arithmetic with `Decimal`, bounded pagination, and account-scope validation.
+- Environment diagnostics (`doctor`), project scaffolding (`new`), and automated tests that do not require access to a real brokerage account.
+
+`Python 3.11+` · `T-Invest SDK` · `pytest` · `CLI`
+
+[Security boundaries](https://github.com/Sashido01/tinvest-devkit/blob/main/docs/SECURITY.md)
+
+---
+
+## 02 / Other public projects
+
+### [ScopeAnchor](https://github.com/Sashido01/ScopeAnchor) — structured engineering tasks
+
+A Codex skill and offline Python CLI for defining goals, scope, acceptance criteria, and stop conditions. Guidance on compute resource use is advisory.
+
+### [FlowParity](https://github.com/Sashido01/FlowParity) — functional analysis and UX acceptance
+
+A Codex skill with an offline CLI for documenting permitted user journeys, recording evidence, and checking criteria. Structural report validation does not replace actual application testing.
+
+### [21%](https://github.com/Sashido01/21percent) — digital ecosystem for a finance club
+
+An educational portal for School 21: lectures, financial calculators, learning cases, and a virtual portfolio scenario. Some ecosystem modules remain under development.
+
+[Architecture and module status](https://github.com/Sashido01/21percent/blob/main/docs/ECOSYSTEM.md)
+
+---
+
+## 03 / Technology stack
+
+| Area | Technologies and tools |
+| --- | --- |
+| Languages | Python · TypeScript · JavaScript · SQL · Bash |
+| Backend | Node.js · Hono · REST API · SQLite |
+| AI Engineering | Agent Skills · LLM APIs · tool-based automation |
+| Testing | pytest · Playwright · Node.js test runner |
+| Interactive applications | HTML5 · Canvas/WebGL · browser interfaces |
+| Engineering workflows | Git · GitHub Actions · Linux · CLI · reproducible builds |
+
+## 04 / Engineering principles
+
+- **Architecture.** Clear component boundaries, justified technology choices, and minimal necessary complexity.
+- **Algorithm First.** Deterministic tools and checks for repeatable operations; AI for research, design, and complex tasks.
+- **Evidence-based development.** Actual tests, reproducible results, and clear separation between verified and unverified claims.
+- **Security and reliability.** Least privilege, data protection, controlled changes, and documented limitations.
+
+I continue to develop my practice in DevOps/SRE, CI/CD, and Linux operations.
+
+---
+
+*Only public projects are featured in this portfolio. Implementation details, current status, and attribution are available in the corresponding repositories.*
