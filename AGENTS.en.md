@@ -24,3 +24,9 @@ These rules apply only to the `Sashido01/Sashido01` repository. This is a public
 - Before writing, check the current branch, HEAD, permissions, and repository rules. Preserve existing changes and do not rewrite history.
 - Keep commit messages short, natural, and in Russian, reflecting the actual change. Review the message before and after writing it.
 - Save both versions in one consistent change. After publishing, reread the files at the exact published commit and check the language links. Do not claim unverified results as confirmed.
+
+## Automated checks
+
+- `python3 -B scripts/check_profile.py` checks language pairs, structure, file links, Mermaid topology, and static SVGs. `python3 -B -m unittest discover -s scripts -p 'test_*.py' -v` runs validator tests.
+- GitHub Actions runs checks on push, PR and manually; external HTTP links are checked on main, manually and weekly. Allowed public URLs are HTTPS on github.com and docs.github.com without query/fragment; new link formats require explicit validator and test updates. A network failure means unverified availability, not proof of a broken link.
+- Automated checks do not replace semantic review, fact-checking, or visual acceptance.
