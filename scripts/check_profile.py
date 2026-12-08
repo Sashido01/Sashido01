@@ -212,11 +212,14 @@ def validate(root):
                 except ValueError as exc:
                     errors.append(f"{doc.relative_to(root)}: {exc}")
             if doc.relative_to(root).as_posix() in ("ECOSYSTEM.md", "ECOSYSTEM.en.md"):
-                validate_ecosystem(body, doc.name)
+                try:
+                    validate_ecosystem(body, doc.name)
+                except ValueError as exc:
+                    errors.append(f"{doc.relative_to(root)}: {exc}")
             if doc.relative_to(root).as_posix() in ("ACTIVITY.md", "ACTIVITY.en.md", "CASES.md", "CASES.en.md"):
                 suffix = ".en.md" if doc.name.endswith(".en.md") else ".md"
                 if "ECOSYSTEM" + suffix not in links(body):
-                    raise ValueError("missing ecosystem link")
+                    errors.append(f"{doc.relative_to(root)}: missing ecosystem link")
             for link in links(body):
                 try:
                     if link.startswith("#"):
