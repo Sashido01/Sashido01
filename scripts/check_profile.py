@@ -83,6 +83,9 @@ def validate_portfolio_page(text, name):
     levels = [len(h) for h in HEADING.findall(text)]
     if not levels or levels[0] != 1 or any(b > a + 1 for a, b in zip(levels, levels[1:])):
         raise ValueError("skipped heading level")
+    suffix = ".en.md" if name.endswith(".en.md") else ".md"
+    if not all(page + suffix in links(text) for page in ("ACTIVITY", "CASES")):
+        raise ValueError("missing activity or case studies link")
     if name in OVERVIEWS:
         if OVERVIEWS[name] not in links(text):
             raise ValueError("missing full portfolio link")
@@ -155,7 +158,8 @@ def validate(root):
     docs = sorted(p for p in root.rglob("*.md")
                   if not any(x.startswith(".") for x in p.relative_to(root).parts))
     required = PORTFOLIOS | {"AGENTS.md", "AGENTS.en.md",
-                            "assets/README.md", "assets/README.en.md"}
+                            "assets/README.md", "assets/README.en.md",
+                            "ACTIVITY.md", "ACTIVITY.en.md", "CASES.md", "CASES.en.md"}
     if not required <= {p.relative_to(root).as_posix() for p in docs}:
         errors.append("missing required documents")
     texts, targets = {}, {}

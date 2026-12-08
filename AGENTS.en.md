@@ -36,4 +36,9 @@ These rules apply only to the `Sashido01/Sashido01` repository. This is a public
 ## Public statistics
 
 - `data/public-projects.json` is the metadata snapshot of the six featured public projects; `scripts/public_stats.py` checks both generated full portfolio blocks. `--refresh` retrieves only public GitHub REST API metadata without a token and updates both blocks from one snapshot. Do not edit generated blocks manually.
-- Refresh on main pushes, manual runs and the weekly schedule; only trusted main after successful checks may publish changed data as `github-actions[bot]`. Writes are limited to PORTFOLIO.md, PORTFOLIO.en.md and JSON, with no force push. Do not publish a new snapshot on API failure or create a commit when unchanged. Do not expose private repositories or interpret push dates or primary languages as personal contribution ratings.
+- Refresh on main pushes, manual runs and the weekly schedule; only trusted main after successful checks may publish changed data as `github-actions[bot]`. Writes are limited to PORTFOLIO.md, PORTFOLIO.en.md, ACTIVITY.md, ACTIVITY.en.md and the two JSON snapshots, with no force push. Do not publish a new snapshot on API failure or create a commit when unchanged. Do not expose private repositories or interpret push dates or primary languages as personal contribution ratings.
+
+## Engineering activity and cases
+
+- [ACTIVITY.md](ACTIVITY.md) and [ACTIVITY.en.md](ACTIVITY.en.md) contain an automatically refreshed sample of published GitHub Releases from six public projects; `scripts/release_activity.py` bounds the sample and checks metadata, URLs, release type, and bilingual blocks. Do not add standalone tags, drafts, or unverified achievements.
+- [CASES.md](CASES.md) and [CASES.en.md](CASES.en.md) are engineering case studies with exact public sources, attribution, and evidence boundaries. Update manually only with verified data; do not infer new outcomes from push dates or releases.
