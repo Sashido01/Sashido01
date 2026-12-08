@@ -54,3 +54,7 @@ These rules apply only to the `Sashido01/Sashido01` repository. This is a public
 ## Engineering research
 
 - [RESEARCH.md](RESEARCH.md) and [RESEARCH.en.md](RESEARCH.en.md) record documented experiments, methods, negative results and limitations. Distinguish measurements, calculations and hypotheses; do not present a report summary as a new run. Pin immutable documents to commit SHAs and mutable records to issue numbers with explicit versions. Link only from the full portfolio; do not add unverified results or private reports.
+
+## Developer website
+
+- [WEBSITE.md](WEBSITE.md) and [WEBSITE.en.md](WEBSITE.en.md) describe the static showcase. Reuse validated public snapshots and assets; do not commit generated output. Deploy only the exact main source after checks and snapshot refresh, with GitHub Actions source enabled. Do not publish a website link before confirmed public deployment.

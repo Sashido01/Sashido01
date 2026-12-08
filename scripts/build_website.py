@@ -1,0 +1,354 @@
+"""Build the bilingual public website from validated repository snapshots, stdlib only."""
+import argparse
+import hashlib
+import html
+import json
+import re
+import time
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.request import ProxyHandler, Request, build_opener
+
+import check_profile
+import public_stats as projects
+import release_activity as releases
+
+ROOT = Path(__file__).resolve().parents[1]
+GITHUB = "https://github.com/Sashido01"
+PROFILE = GITHUB + "/Sashido01"
+PUBLIC = "https://sashido01.github.io/Sashido01/"
+SLUGS = dict(zip(projects.PROJECTS, ("tessera", "yaplix", "tinvest-devkit",
+                                    "scopeanchor", "flowparity", "21percent")))
+ASSETS = ("profile-dark.svg", "profile-light.svg") + tuple(
+    f"projects/{slug}-{theme}.svg" for slug in SLUGS.values() for theme in ("dark", "light"))
+OUTPUTS = {"index.html", "en.html", "style.css", "theme.js", "build.json"} | {
+    "assets/" + name for name in ASSETS}
+MAX_BYTES = 160_000
+
+# Public, already documented project descriptions; no dynamic claims from dates or languages.
+COPY = {
+    "ru": {
+        "title": "Инженерные решения. Проверяемые результаты.",
+        "lead": "Разрабатываю инструменты для AI-агентов, надёжные серверные приложения и API-интеграции. От архитектуры и автоматизации до воспроизводимой поставки.",
+        "nav": ("Проекты", "Материалы", "Релизы"), "skip": "К содержанию",
+        "language": "English", "light": "Светлая тема", "dark": "Тёмная тема",
+        "primary": "Смотреть проекты", "secondary": "Профиль GitHub",
+        "system": ("Algorithm First", "Проверяемая архитектура", "Доказательная приёмка"),
+        "metrics": ("Публичных проектов", "Релизов в выборке", "Инженерных направлений"),
+        "featured": "Флагманские проекты",
+        "projects_intro": "Три направления работы: инструменты AI Engineering, прикладная разработка и безопасные интеграции. Каждый результат имеет источник и границы проверки.",
+        "others": "Другие проекты", "evidence": "Доказательства", "repo": "Репозиторий",
+        "language_label": "Язык GitHub", "push": "Последний push UTC", "unknown": "Не определён",
+        "docs_title": "Инженерная библиотека",
+        "docs_intro": "Подробные материалы, исходные доказательства и методика — в публичном репозитории.",
+        "docs": (("PORTFOLIO", "Полное портфолио", "Компетенции, архитектура и метаданные."),
+                 ("CASES", "Инженерные кейсы", "Проблема, решение, результат и ограничения."),
+                 ("SHOWCASE", "Демонстрации", "Реальные интерфейсы и исходные примеры."),
+                 ("ECOSYSTEM", "Экосистема", "Тематическая карта самостоятельных проектов."),
+                 ("RESEARCH", "Исследования", "Измерения, гипотезы и отрицательные результаты."),
+                 ("IDENTITY", "Стандарт проектов", "README, визуальная система и чек-лист.")),
+        "activity": "Публичные релизы", "activity_intro": "Последние записи из ограниченной выборки опубликованных GitHub Releases. Предварительные релизы отмечены отдельно.",
+        "release": "Релиз", "pre": "Prerelease", "empty": "Нет релизов в текущей выборке.",
+        "activity_link": "Подробная лента", "principles_title": "Инженерный подход",
+        "principles": (("Algorithm First", "Детерминированные процедуры для повторяемых операций, ИИ — для сложных задач."),
+                       ("Контролируемая область", "Явные критерии, небольшие проверяемые изменения и минимальные полномочия."),
+                       ("Доказательность", "Точные источники, тесты, воспроизводимые сборки и честные ограничения.")),
+        "note": "Снимки публичного GitHub API обновляются проверяемым CI. Язык и дата push — метаданные репозитория, не оценка личного вклада. Релиз не доказывает производственную готовность.",
+        "source": "Исходники сайта", "top": "К началу",
+        "projects": (
+            ("TESSERA", "AI-agent infrastructure", "Независимые Agent Skills для аудита, микроверсий, Git/CI и очистки.",
+             "Принят TD17 в Windows Codex CLI; для v0.0.21 подтверждена доверенная сборка. Полная автоматическая активация не проверена.",
+             "/TESSERA/blob/main/docs/AGENT_PILOT.md"),
+            ("YAPLIX", "AI game generation", "Командный проект генерации HTML5-игр, хранения версий и автономного экспорта.",
+             "Документирована генерация через Ollama Cloud и отдельная проверка SQLite/HTML. Не все модели и устройства проверены.",
+             "/YAPLIX/blob/main/docs/submission-verification.md"),
+            ("tinvest-devkit", "Financial API tooling", "Read-only инструментарий T-Invest API: Decimal, account scope, ограниченная пагинация.",
+             "CI для 61ceddf: тесты и wheel на Windows/Ubuntu; не проверка реального брокерского счёта.",
+             "/tinvest-devkit/actions/runs/41541475722"),
+            ("ScopeAnchor", "Task contracts", "Формализация целей, границ и критериев приёмки Codex.",
+             "Структура задания; автоматическая активация требует проверки в клиенте.", "/ScopeAnchor/blob/main/README.md"),
+            ("FlowParity", "UX verification", "Разрешённые пользовательские сценарии и доказательная функциональная приёмка.",
+             "Структурные проверки не заменяют запуск приложения.", "/FlowParity/blob/main/README.md"),
+            ("21%", "Educational portal", "Финансовый клуб Школы 21: материалы, калькуляторы и учебные сценарии.",
+             "Семь инструментов практикума; часть модулей развивается.", "/21percent/blob/main/docs/ECOSYSTEM.md"))
+    },
+    "en": {
+        "title": "Engineering solutions. Verifiable results.",
+        "lead": "I build AI-agent tools, reliable backend applications, and API integrations. From architecture and automation to reproducible delivery.",
+        "nav": ("Projects", "Resources", "Releases"), "skip": "Skip to content",
+        "language": "Русский", "light": "Light theme", "dark": "Dark theme",
+        "primary": "Explore projects", "secondary": "GitHub profile",
+        "system": ("Algorithm First", "Verifiable architecture", "Evidence-based acceptance"),
+        "metrics": ("Public projects", "Releases in sample", "Engineering directions"),
+        "featured": "Featured projects",
+        "projects_intro": "Three areas of work: AI engineering tools, applied development, and safe integrations. Each outcome has a source and verification boundaries.",
+        "others": "Other projects", "evidence": "Evidence", "repo": "Repository",
+        "language_label": "GitHub language", "push": "Last push UTC", "unknown": "Unclassified",
+        "docs_title": "Engineering library",
+        "docs_intro": "Detailed materials, primary evidence, and methodology in the public repository.",
+        "docs": (("PORTFOLIO", "Full portfolio", "Competencies, architecture and metadata."),
+                 ("CASES", "Case studies", "Problem, approach, outcome and limitations."),
+                 ("SHOWCASE", "Demonstrations", "Actual interfaces and source examples."),
+                 ("ECOSYSTEM", "Ecosystem", "Thematic map of independent projects."),
+                 ("RESEARCH", "Research", "Measurements, hypotheses and negative results."),
+                 ("IDENTITY", "Project standard", "README, visual identity and checklist.")),
+        "activity": "Public releases", "activity_intro": "Recent records from a bounded sample of published GitHub Releases. Prereleases are labeled separately.",
+        "release": "Release", "pre": "Prerelease", "empty": "No releases in the current sample.",
+        "activity_link": "Detailed activity", "principles_title": "Engineering approach",
+        "principles": (("Algorithm First", "Deterministic procedures for repeatable operations, AI for complex tasks."),
+                       ("Controlled scope", "Explicit criteria, small verifiable changes and least privilege."),
+                       ("Evidence", "Exact sources, tests, reproducible builds and honest limitations.")),
+        "note": "Public GitHub API snapshots are refreshed by verified CI. Language and push date are repository metadata, not personal contribution ratings. A release does not establish production readiness.",
+        "source": "Website source", "top": "Back to top",
+        "projects": (
+            ("TESSERA", "AI-agent infrastructure", "Independent Agent Skills for auditing, microversions, Git/CI and cleanup.",
+             "TD17 accepted in Windows Codex CLI; trusted build verified for v0.0.21. Full automatic activation remains unverified.",
+             "/TESSERA/blob/main/docs/AGENT_PILOT.md"),
+            ("YAPLIX", "AI game generation", "Team project for HTML5 game generation, version storage and standalone export.",
+             "Ollama Cloud generation and a separate SQLite/HTML check documented. Not all models and devices verified.",
+             "/YAPLIX/blob/main/docs/submission-verification.md"),
+            ("tinvest-devkit", "Financial API tooling", "Read-only T-Invest API tooling: Decimal, account scope and bounded pagination.",
+             "CI for 61ceddf: tests and wheel builds on Windows/Ubuntu; no live brokerage account verification.",
+             "/tinvest-devkit/actions/runs/41541475722"),
+            ("ScopeAnchor", "Task contracts", "Structured goals, scope and acceptance criteria for Codex.",
+             "Task contract structure; automatic activation requires client verification.", "/ScopeAnchor/blob/main/README.md"),
+            ("FlowParity", "UX verification", "Permitted user journeys and evidence-based functional acceptance.",
+             "Structural checks do not replace running the application.", "/FlowParity/blob/main/README.md"),
+            ("21%", "Educational portal", "School 21 finance club: materials, calculators and learning scenarios.",
+             "Seven practice tools; some modules remain under development.", "/21percent/blob/main/docs/ECOSYSTEM.md"))
+    }
+}
+
+
+def e(value):
+    return html.escape(str(value), quote=True)
+
+
+def anchor(url, label, cls=""):
+    return f'<a href="{e(url)}"' + (f' class="{e(cls)}"' if cls else "") + f'>{e(label)}</a>'
+
+
+def picture(stem, alt):
+    # Explicit theme override is implemented by the local theme script below; default is system preference.
+    return (f'<picture><source media="(prefers-color-scheme: light)" srcset="assets/{stem}-light.svg">'
+            f'<img src="assets/{stem}-dark.svg" alt="{e(alt)}" data-picture="{stem}"></picture>')
+
+
+def doc_url(name, lang):
+    return f"{PROFILE}/blob/main/{name}{'.en' if lang == 'en' else ''}.md"
+
+
+def render(lang, rows, activity):
+    projects.validate_rows(rows)
+    releases.validate_rows(activity)
+    c = COPY[lang]
+    other = "en.html" if lang == "ru" else "index.html"
+    other_lang = "en" if lang == "ru" else "ru"
+    nav = "".join(anchor("#" + target, label) for target, label in zip(
+        ("projects", "library", "activity"), c["nav"]))
+    cards = []
+    for i, (row, info) in enumerate(zip(rows, c["projects"])):
+        name, category, desc, outcome, evidence = info
+        project = row["name"]
+        meta = f"{c['language_label']}: {row['language'] or c['unknown']} · {c['push']}: {row['last_push_utc']}"
+        cards.append(
+            f'<article class="project{" feature" if i < 3 else ""}">'
+            + picture("projects/" + SLUGS[project], name + " — " + category)
+            + f'<p class="eyebrow">{e(category)}</p><h3>{anchor(GITHUB + "/" + project, name)}</h3>'
+            + f'<p>{e(desc)}</p><p class="outcome">{e(outcome)}</p>'
+            + f'<p class="evidence">{anchor(GITHUB + evidence, c["evidence"])}</p>'
+            + f'<p class="meta">{e(meta)}</p></article>')
+    docs = "".join(f'<a href="{e(doc_url(name, lang))}"><strong>{e(title)}</strong>'
+                   f'<span>{e(desc)}</span></a>' for name, title, desc in c["docs"])
+    feed = "".join(f'<li><time datetime="{e(row["published_at"])}">{e(row["published_at"][:10])}</time>'
+                   f'{anchor(releases.release_url(row["project"], row["tag"]), row["project"] + " " + row["tag"])}'
+                   f'<span class="tag">{e(c["pre"] if row["prerelease"] else c["release"])}</span></li>'
+                   for row in activity)
+    if not feed:
+        feed = f'<li>{e(c["empty"])}</li>'
+    metrics = "".join(f'<div class="metric"><strong>{value}</strong><span>{e(label)}</span></div>'
+                      for value, label in zip((len(rows), len(activity), 2), c["metrics"]))
+    system = "".join(f'<div class="system-row"><b>0{i}</b><span>{e(s)}</span></div>'
+                     for i, s in enumerate(c["system"], 1))
+    principles = "".join(f'<div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in c["principles"])
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{e(c["lead"])}">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Sashido01 — {e(c["title"])}</title>
+<link rel="alternate" hreflang="{other_lang}" href="{other}">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">{e(c["skip"])}</a>
+<header><div class="wrap top">
+<a class="brand" href="#top"><span aria-hidden="true">◈</span>Sashido01</a>
+<nav aria-label="{e('Навигация' if lang == 'ru' else 'Navigation')}">{nav}</nav>
+<div class="controls"><a href="{other}" hreflang="{other_lang}" lang="{other_lang}">{e(c["language"])}</a>
+<button class="theme" type="button" data-theme-toggle data-label-light="{e(c["light"])}" data-label-dark="{e(c["dark"])}" hidden>{e(c["light"])}</button></div>
+</div></header>
+<main id="main" class="wrap">
+<section class="hero"><div>
+<p class="eyebrow">Software Developer / AI Engineering / Backend</p>
+<h1>{e(c["title"])}</h1><p class="lead">{e(c["lead"])}</p>
+<div class="actions">{anchor("#projects", c["primary"], "button primary")}{anchor(GITHUB, c["secondary"], "button")}</div>
+</div><div class="identity">{picture("profile", "Sashido01 — Engineering portfolio")}<div class="system">{system}</div></div></section>
+<div class="metrics">{metrics}</div>
+<section class="section" id="projects"><p class="eyebrow">01 / Engineering showcase</p><h2>{e(c["featured"])}</h2>
+<p class="section-intro">{e(c["projects_intro"])}</p><div class="grid">{"".join(cards[:3])}</div>
+<h2 class="subheading">{e(c["others"])}</h2><div class="grid">{"".join(cards[3:])}</div></section>
+<section class="section" id="library"><p class="eyebrow">02 / Evidence &amp; knowledge</p><h2>{e(c["docs_title"])}</h2>
+<p class="section-intro">{e(c["docs_intro"])}</p><div class="library">{docs}</div></section>
+<section class="section" id="activity"><p class="eyebrow">03 / Engineering activity</p><h2>{e(c["activity"])}</h2>
+<p class="section-intro">{e(c["activity_intro"])}</p><ul class="activity">{feed}</ul>
+<p>{anchor(doc_url("ACTIVITY", lang), c["activity_link"])}</p><p class="note">{e(c["note"])}</p></section>
+<section class="section"><p class="eyebrow">04 / Engineering principles</p><h2>{e(c["principles_title"])}</h2>
+<div class="principles">{principles}</div></section>
+</main><footer><div class="wrap foot"><span>Sashido01 · AI Engineering / Backend / Automation</span>
+<span>{anchor(PROFILE, c["source"])} · {anchor("#top", c["top"])}</span></div></footer>
+</body></html>
+"""
+
+
+class SiteParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.ids = set()
+        self.urls = []
+        self.lang = None
+        self.h1 = 0
+
+    def handle_starttag(self, tag, pairs):
+        attrs = dict(pairs)
+        if any(k.startswith("on") or k == "style" for k in attrs):
+            raise ValueError("unexpected inline active content")
+        if tag in {"iframe", "object", "embed", "form", "base"}:
+            raise ValueError("unexpected HTML element")
+        if tag == "html":
+            self.lang = attrs.get("lang")
+        if tag == "h1":
+            self.h1 += 1
+        if "id" in attrs:
+            if attrs["id"] in self.ids:
+                raise ValueError("duplicate HTML id")
+            self.ids.add(attrs["id"])
+        for attr in ("href", "src", "srcset"):
+            if attr in attrs:
+                self.urls.append(attrs[attr])
+        if tag == "img" and not attrs.get("alt", "").strip():
+            raise ValueError("missing image alt")
+        if tag == "script" and attrs.get("src") != "theme.js":
+            raise ValueError("unexpected script")
+
+
+def validate_page(page, lang):
+    parser = SiteParser()
+    parser.feed(page)
+    if parser.lang != lang or parser.h1 != 1 or not {"main", "top", "projects", "library", "activity"} <= parser.ids:
+        raise ValueError("invalid page structure")
+    for url in parser.urls:
+        if url.startswith("#"):
+            if url[1:] not in parser.ids:
+                raise ValueError("missing page fragment")
+        elif url.startswith("https://"):
+            if url != GITHUB and not (url.startswith(GITHUB + "/") and check_profile.safe_external(url)):
+                raise ValueError("unexpected public URL")
+        elif url not in OUTPUTS:
+            raise ValueError("missing local website target")
+    return parser
+
+
+def read_source(root, relative):
+    path = root / relative
+    if not path.is_file() or path.is_symlink() or not path.resolve().is_relative_to(root):
+        raise ValueError("unsafe website input")
+    return path.read_bytes()
+
+
+def assemble(root, source):
+    root = root.resolve()
+    if not re.fullmatch(r"[a-f0-9]{40}", source):
+        raise ValueError("invalid source SHA")
+    rows = projects.validate_rows(json.loads(read_source(root, projects.SNAPSHOT)))
+    activity = releases.validate_rows(json.loads(read_source(root, releases.SNAPSHOT)))
+    if projects.check(root) != len(rows) or releases.check(root) != len(activity):
+        raise ValueError("snapshot mismatch")
+    outputs = {}
+    for lang, name in (("ru", "index.html"), ("en", "en.html")):
+        page = render(lang, rows, activity)
+        validate_page(page, lang)
+        outputs[name] = page.encode("utf-8")
+    outputs["style.css"] = read_source(root, "site/style.css")
+    outputs["theme.js"] = read_source(root, "site/theme.js")
+    for name in ASSETS:
+        relative = "assets/" + name
+        content = read_source(root, relative)
+        check_profile.svg_check(root / relative)
+        outputs[relative] = content
+    manifest = {"source": source, "files": {name: hashlib.sha256(data).hexdigest()
+                                           for name, data in sorted(outputs.items())}}
+    outputs["build.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
+    if set(outputs) != OUTPUTS or sum(map(len, outputs.values())) > MAX_BYTES:
+        raise ValueError("website output scope or size exceeded")
+    return outputs
+
+
+def build(root, output, source):
+    root, output = root.resolve(), output.resolve()
+    if output.exists() or output.is_relative_to(root):
+        raise ValueError("output must be a new directory outside the repository")
+    outputs = assemble(root, source)
+    output.mkdir(parents=True)
+    for name, data in sorted(outputs.items()):
+        path = output / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    print(f"Website: {len(outputs)} files, {sum(map(len, outputs.values()))} bytes; PASS")
+    return outputs
+
+
+def verify_public(root, source):
+    outputs = assemble(root, source)
+    opener = build_opener(ProxyHandler({}), projects.NoRedirect())
+    # Pages propagation may lag the deployment job; bounded retries, no token or redirects.
+    for attempt in range(6):
+        try:
+            for name, data in sorted(outputs.items()):
+                req = Request(PUBLIC + name, headers={"User-Agent": "Sashido01-portfolio-verifier",
+                                                       "Cache-Control": "no-cache"})
+                with opener.open(req, timeout=10) as response:
+                    if response.status != 200 or response.read(len(data) + 1) != data:
+                        raise ValueError(f"{name}: published bytes differ")
+            print(f"Public website: {len(outputs)} exact files; PASS")
+            return
+        except (OSError, ValueError):
+            if attempt == 5:
+                raise
+            time.sleep(5)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--source", required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--output", type=Path)
+    mode.add_argument("--verify-public", action="store_true")
+    args = parser.parse_args()
+    try:
+        if args.verify_public:
+            verify_public(args.root, args.source)
+        else:
+            build(args.root, args.output, args.source)
+    except (OSError, ValueError, TypeError) as exc:
+        print(f"Website: FAIL ({type(exc).__name__}: {exc})")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

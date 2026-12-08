@@ -1,0 +1,84 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import build_website as site
+import public_stats as projects
+import release_activity as releases
+
+SHA = "a" * 40
+
+
+class WebsiteTests(unittest.TestCase):
+    def setUp(self):
+        self.rows = json.loads((site.ROOT / projects.SNAPSHOT).read_text(encoding="utf-8"))
+        self.activity = json.loads((site.ROOT / releases.SNAPSHOT).read_text(encoding="utf-8"))
+
+    def test_exact_deterministic_artifact(self):
+        a = site.assemble(site.ROOT, SHA)
+        b = site.assemble(site.ROOT, SHA)
+        self.assertEqual(a, b)
+        self.assertEqual(set(a), site.OUTPUTS)
+        self.assertLessEqual(sum(map(len, a.values())), site.MAX_BYTES)
+        manifest = json.loads(a["build.json"])
+        self.assertEqual(manifest["source"], SHA)
+        self.assertEqual(set(manifest["files"]), site.OUTPUTS - {"build.json"})
+        self.assertTrue(all(site.hashlib.sha256(a[k]).hexdigest() == v
+                            for k, v in manifest["files"].items()))
+
+    def test_languages_projects_and_links(self):
+        for lang in ("ru", "en"):
+            page = site.render(lang, self.rows, self.activity)
+            parser = site.validate_page(page, lang)
+            self.assertEqual(parser.lang, lang)
+            self.assertEqual(page.count('<article class="project'), 6)
+            for name in projects.PROJECTS:
+                self.assertIn(site.GITHUB + "/" + name, parser.urls)
+            for name in ("PORTFOLIO", "CASES", "SHOWCASE", "ECOSYSTEM", "RESEARCH", "IDENTITY", "ACTIVITY"):
+                self.assertIn(site.doc_url(name, lang), parser.urls)
+            self.assertIn("en.html" if lang == "ru" else "index.html", parser.urls)
+
+    def test_changed_data_and_prerelease(self):
+        rows = [dict(row) for row in self.rows]
+        rows[0]["last_push_utc"] = "2026-01-02"
+        feed = [{"project": "FlowParity", "tag": "v0.0.9", "published_at": "2026-01-02T00:00:00Z",
+                 "prerelease": True}]
+        page = site.render("en", rows, feed)
+        self.assertIn("2026-01-02", page)
+        self.assertIn("FlowParity v0.0.9", page)
+        self.assertIn("Prerelease", page)
+        self.assertNotIn("21percent v0.1.0", page)
+
+    def test_invalid_snapshot_and_source(self):
+        rows = [dict(row) for row in self.rows]
+        rows[0]["name"] = "private"
+        with self.assertRaises(ValueError):
+            site.render("en", rows, self.activity)
+        with self.assertRaises(ValueError):
+            site.assemble(site.ROOT, "main")
+
+    def test_reject_unsafe_links_and_missing_alt(self):
+        page = site.render("en", self.rows, self.activity)
+        for altered in (page.replace('href="#projects"', 'href="#absent"', 1),
+                        page.replace('href="style.css"', 'href="../private.css"', 1),
+                        page.replace('src="theme.js"', 'src="https://evil.example/x.js"', 1),
+                        page.replace('alt="Sashido01 — Engineering portfolio"', 'alt=""', 1)):
+            with self.subTest(altered=altered[:60]), self.assertRaises(ValueError):
+                site.validate_page(altered, "en")
+
+    def test_output_is_new_and_outside_repo(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "preview"
+            built = site.build(site.ROOT, path, SHA)
+            self.assertEqual({p.relative_to(path).as_posix() for p in path.rglob("*") if p.is_file()},
+                             site.OUTPUTS)
+            self.assertTrue(all((path / name).read_bytes() == data for name, data in built.items()))
+            with self.assertRaises(ValueError):
+                site.build(site.ROOT, path, SHA)
+            with self.assertRaises(ValueError):
+                site.build(site.ROOT, site.ROOT / "should-not-exist", SHA)
+
+
+if __name__ == "__main__":
+    unittest.main()
