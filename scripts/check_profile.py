@@ -1,5 +1,6 @@
 """Read-only checks for the profile's Markdown/HTML/SVG conventions."""
 import argparse
+import hashlib
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -17,6 +18,25 @@ SECTION_HEADING = re.compile(r'^## (0[1-5]) / ([^\n]+)$', re.M)
 HOSTS = {"github.com", "docs.github.com"}
 OVERVIEWS = {"README.md": "PORTFOLIO.md", "README.en.md": "PORTFOLIO.en.md"}
 PORTFOLIOS = set(OVERVIEWS) | set(OVERVIEWS.values())
+SHOWCASE_PAGES = {"SHOWCASE.md", "SHOWCASE.en.md"}
+PORTAL_URL = "https://sashido01.github.io/21percent/"
+SHOWCASE_IMAGES = {
+    "https://raw.githubusercontent.com/Sashido01/YAPLIX/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/images/create-desktop.png":
+        ("f10f03c4db39bb89f2a4be8a030ddf6d336f11dd", 123098, 1440, 1000, 800),
+    "https://raw.githubusercontent.com/Sashido01/YAPLIX/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/images/gameplay-desktop.png":
+        ("74024f0d0936164a48c1ecfb9b2325bde440b226", 102652, 1440, 1000, 800),
+    "https://raw.githubusercontent.com/Sashido01/YAPLIX/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/images/library-mobile-390.png":
+        ("f959fdb25926c622e8187fdf5ef0d390c2b4b911", 89183, 390, 844, 390),
+}
+SHOWCASE_EXTERNAL = set(SHOWCASE_IMAGES) | {PORTAL_URL}
+SHOWCASE_SOURCES = {
+    "https://github.com/Sashido01/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/CATALOG.json",
+    "https://github.com/Sashido01/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/README.md",
+    "https://github.com/Sashido01/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/examples/accounts.py",
+    "https://github.com/Sashido01/ScopeAnchor/blob/cf03dd8a7f68d4409194e3574816f955b930fdb6/examples/complete-task.md",
+    "https://github.com/Sashido01/FlowParity/blob/4dabbb1b865869e833ef3a4fcb28dd06fb3d94c5/examples/demo-spec.md",
+    "https://github.com/Sashido01/21percent/blob/182766ffb346aeffff685908f0f3b3fa1dbea5a7/docs/RELEASE_010.md",
+}
 
 
 def links(text):
@@ -35,8 +55,9 @@ def canonical(path):
 
 def safe_external(url):
     p = urlsplit(url)
-    return (p.scheme == "https" and p.netloc in HOSTS
-            and not p.query and not p.fragment)
+    return (url in SHOWCASE_EXTERNAL or
+            (p.scheme == "https" and p.netloc in HOSTS
+             and not p.query and not p.fragment))
 
 
 def heading_slug(title):
@@ -159,6 +180,41 @@ def validate_ecosystem(body, name):
         raise ValueError("missing ecosystem return navigation")
 
 
+def validate_showcase(body, name):
+    """Only original pinned screenshots and public project examples."""
+    tags = re.findall(r'<img\b[^>]*>', body, re.I)
+    actual = []
+    for tag in tags:
+        match = re.fullmatch(r'<img src="([^"]+)" alt="([^"]+)" width="([0-9]+)">', tag)
+        if not match:
+            raise ValueError("invalid showcase image or text alternative")
+        url, alt, width = match.groups()
+        if url not in SHOWCASE_IMAGES or not alt.strip() or int(width) != SHOWCASE_IMAGES[url][4]:
+            raise ValueError("unapproved showcase image or dimensions")
+        actual.append(url)
+    if actual != list(SHOWCASE_IMAGES):
+        raise ValueError("missing, duplicate or reordered showcase images")
+    targets = set(links(body))
+    if not SHOWCASE_SOURCES | {PORTAL_URL} <= targets:
+        raise ValueError("missing showcase primary source")
+    suffix = ".en.md" if name.endswith(".en.md") else ".md"
+    if not all(p + suffix in targets for p in ("README", "PORTFOLIO", "ACTIVITY", "CASES", "ECOSYSTEM")):
+        raise ValueError("missing showcase return navigation")
+
+
+def verify_showcase_image(url, content):
+    """Verify exact Git blob identity, bytes and PNG dimensions."""
+    expected, size, width, height, _ = SHOWCASE_IMAGES[url]
+    if (len(content) != size or content[:8] != b"\x89PNG\r\n\x1a\n"
+            or content[12:16] != b"IHDR"
+            or int.from_bytes(content[16:20], "big") != width
+            or int.from_bytes(content[20:24], "big") != height):
+        raise ValueError("showcase PNG size or header mismatch")
+    git_blob = b"blob " + str(size).encode("ascii") + b"\0" + content
+    if hashlib.sha1(git_blob, usedforsecurity=False).hexdigest() != expected:
+        raise ValueError("showcase PNG Git blob mismatch")
+
+
 def svg_check(path):
     svg = ET.parse(path).getroot()
     if svg.tag != "{http://www.w3.org/2000/svg}svg" or not svg.get("viewBox"):
@@ -193,7 +249,7 @@ def validate(root):
     required = PORTFOLIOS | {"AGENTS.md", "AGENTS.en.md",
                             "assets/README.md", "assets/README.en.md",
                             "ACTIVITY.md", "ACTIVITY.en.md", "CASES.md", "CASES.en.md",
-                            "ECOSYSTEM.md", "ECOSYSTEM.en.md"}
+                            "ECOSYSTEM.md", "ECOSYSTEM.en.md"} | SHOWCASE_PAGES
     if not required <= {p.relative_to(root).as_posix() for p in docs}:
         errors.append("missing required documents")
     texts, targets = {}, {}
@@ -220,6 +276,15 @@ def validate(root):
                 suffix = ".en.md" if doc.name.endswith(".en.md") else ".md"
                 if "ECOSYSTEM" + suffix not in links(body):
                     errors.append(f"{doc.relative_to(root)}: missing ecosystem link")
+            if doc.relative_to(root).as_posix() in SHOWCASE_PAGES:
+                try:
+                    validate_showcase(body, doc.name)
+                except ValueError as exc:
+                    errors.append(f"{doc.relative_to(root)}: {exc}")
+            if doc.relative_to(root).as_posix() in PORTFOLIOS | {"CASES.md", "CASES.en.md"}:
+                suffix = ".en.md" if doc.name.endswith(".en.md") else ".md"
+                if "SHOWCASE" + suffix not in links(body):
+                    errors.append(f"{doc.relative_to(root)}: missing showcase link")
             for link in links(body):
                 try:
                     if link.startswith("#"):
@@ -227,6 +292,8 @@ def validate(root):
                     elif urlsplit(link).scheme:
                         if not safe_external(link):
                             raise ValueError("unsupported external URL")
+                        if link in SHOWCASE_EXTERNAL and doc.relative_to(root).as_posix() not in SHOWCASE_PAGES:
+                            raise ValueError("showcase URL outside showcase page")
                         external.add(link)
                         normalized.append(link)
                     else:
@@ -288,7 +355,7 @@ def validate(root):
 
 class SafeRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        if not safe_external(newurl):
+        if req.full_url in SHOWCASE_EXTERNAL or newurl in SHOWCASE_EXTERNAL or not safe_external(newurl):
             raise URLError("redirect outside allowed public URLs")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
@@ -302,10 +369,12 @@ def check_external(urls):
             with opener.open(req, timeout=8) as response:
                 if not 200 <= response.status < 300:
                     raise URLError(f"HTTP {response.status}")
+                if url in SHOWCASE_IMAGES:
+                    verify_showcase_image(url, response.read(SHOWCASE_IMAGES[url][1] + 1))
             print(f"OK {url}")
         except HTTPError as exc:
             failures.append(f"{'BROKEN' if exc.code in (404, 410) else 'UNVERIFIED'} HTTP {exc.code}: {url}")
-        except (OSError, URLError) as exc:
+        except (OSError, URLError, ValueError) as exc:
             failures.append(f"UNVERIFIED {type(exc).__name__}: {url}")
     return failures
 
@@ -314,12 +383,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--external", action="store_true")
+    parser.add_argument("--showcase-external", action="store_true")
     args = parser.parse_args()
     errors, urls, docs, assets = validate(args.root)
     print(f"Documents: {docs}; SVG: {assets}; unique external URLs: {len(urls)}")
-    if args.external and not errors:
-        errors.extend(check_external(urls))
-    elif not args.external:
+    if (args.external or args.showcase_external) and not errors:
+        errors.extend(check_external(urls if args.external else urls & SHOWCASE_EXTERNAL))
+    elif not args.external and not args.showcase_external:
         print("External HTTP checks: NOT_RUN (use --external)")
     for error in errors:
         print(error, file=sys.stderr)
