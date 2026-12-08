@@ -79,6 +79,31 @@ class ProfileTests(unittest.TestCase):
         p.write_text(p.read_text(encoding="utf-8").replace('alt="Test"', 'alt=""'), encoding="utf-8")
         self.assertTrue(any("text alternative" in e for e in self.errors()))
 
+    def test_named_anchor_valid(self):
+        for name in ("README.md", "README.en.md"):
+            path = self.root / name
+            with path.open("a", encoding="utf-8") as f:
+                f.write('\n<a name="portfolio-top"></a>\n\n[Top](#portfolio-top)\n')
+        self.assertEqual(self.errors(), [])
+
+    def test_missing_named_anchor(self):
+        path = self.root / "README.md"
+        with path.open("a", encoding="utf-8") as f:
+            f.write('\n[Missing](#portfolio-missing)\n')
+        self.assertTrue(any("missing named anchor" in e for e in self.errors()))
+
+    def test_duplicate_named_anchor(self):
+        path = self.root / "README.md"
+        with path.open("a", encoding="utf-8") as f:
+            f.write('\n<a name="portfolio-top"></a>\n\n<a name="portfolio-top"></a>\n')
+        self.assertTrue(any("duplicate named anchor" in e for e in self.errors()))
+
+    def test_named_anchor_parity(self):
+        path = self.root / "README.md"
+        with path.open("a", encoding="utf-8") as f:
+            f.write('\n<a name="portfolio-top"></a>\n')
+        self.assertTrue(any("named anchors differ" in e for e in self.errors()))
+
 
 if __name__ == "__main__":
     unittest.main()
