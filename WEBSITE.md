@@ -14,7 +14,7 @@
 
 CI строит сайт из проверенного исходника в PR и main. После обновления публичных снимков отдельный read-only job получает точный итоговый SHA, собирает артефакт и читает конфигурацию Pages. Если Pages ещё не включён в режиме GitHub Actions, развёртывание пропускается с явным статусом ожидания. Публикация получает только `pages: write` и `id-token: write`; после неё независимая публичная проверка сравнивает байты всех файлов с новой сборкой того же SHA.
 
-Включение: Settings → Pages → Build and deployment → Source → GitHub Actions. Затем Actions → Profile checks → Run workflow → main. [Официальная инструкция](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Планируемый адрес: `https://sashido01.github.io/Sashido01/`. До подтверждённого развёртывания не публиковать ссылку на сайт в профиле.
+Включение: Settings → Pages → Build and deployment → Source → GitHub Actions. Затем Actions → Profile checks → Run workflow → main. [Официальная инструкция](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Публичный адрес: [персональный сайт](https://sashido01.github.io/Sashido01/). Первое развёртывание подтверждено [CI 48175870949](https://github.com/Sashido01/Sashido01/actions/runs/48175870949): 19/19 файлов совпали с точной сборкой исходника.
 
 ## Приёмка
 

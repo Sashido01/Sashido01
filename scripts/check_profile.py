@@ -20,6 +20,8 @@ OVERVIEWS = {"README.md": "PORTFOLIO.md", "README.en.md": "PORTFOLIO.en.md"}
 PORTFOLIOS = set(OVERVIEWS) | set(OVERVIEWS.values())
 SHOWCASE_PAGES = {"SHOWCASE.md", "SHOWCASE.en.md"}
 PORTAL_URL = "https://sashido01.github.io/21percent/"
+WEBSITE_URL = "https://sashido01.github.io/Sashido01/"
+WEBSITE_LINK_PAGES = {"README.md", "README.en.md", "WEBSITE.md", "WEBSITE.en.md"}
 SHOWCASE_IMAGES = {
     "https://raw.githubusercontent.com/Sashido01/YAPLIX/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/images/create-desktop.png":
         ("f10f03c4db39bb89f2a4be8a030ddf6d336f11dd", 123098, 1440, 1000, 800),
@@ -55,7 +57,7 @@ def canonical(path):
 
 def safe_external(url):
     p = urlsplit(url)
-    return (url in SHOWCASE_EXTERNAL or
+    return (url in SHOWCASE_EXTERNAL or url == WEBSITE_URL or
             (p.scheme == "https" and p.netloc in HOSTS
              and not p.query and not p.fragment))
 
@@ -306,6 +308,8 @@ def validate(root):
                 target = ("PORTFOLIO" if doc.name.startswith("WEBSITE") else "WEBSITE") + suffix
                 if target not in links(body):
                     errors.append(f"{doc.relative_to(root)}: missing website documentation navigation")
+            if doc.relative_to(root).as_posix() in WEBSITE_LINK_PAGES and WEBSITE_URL not in links(body):
+                errors.append(f"{doc.relative_to(root)}: missing public website link")
             for link in links(body):
                 try:
                     if link.startswith("#"):
@@ -315,6 +319,8 @@ def validate(root):
                             raise ValueError("unsupported external URL")
                         if link in SHOWCASE_EXTERNAL and doc.relative_to(root).as_posix() not in SHOWCASE_PAGES:
                             raise ValueError("showcase URL outside showcase page")
+                        if link == WEBSITE_URL and doc.relative_to(root).as_posix() not in WEBSITE_LINK_PAGES:
+                            raise ValueError("website URL outside allowed pages")
                         external.add(link)
                         normalized.append(link)
                     else:
@@ -376,7 +382,8 @@ def validate(root):
 
 class SafeRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        if req.full_url in SHOWCASE_EXTERNAL or newurl in SHOWCASE_EXTERNAL or not safe_external(newurl):
+        if (req.full_url in SHOWCASE_EXTERNAL or newurl in SHOWCASE_EXTERNAL
+                or WEBSITE_URL in (req.full_url, newurl) or not safe_external(newurl)):
             raise URLError("redirect outside allowed public URLs")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 

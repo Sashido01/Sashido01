@@ -14,7 +14,7 @@ Static bilingual showcase without an application server, external fonts, analyti
 
 CI builds the site from verified sources in PR and main. After public snapshot refresh, a separate read-only job obtains the exact final SHA, builds the artifact and reads Pages configuration. If Pages is not enabled with GitHub Actions as its source, deployment is skipped with an explicit waiting status. Deployment receives only `pages: write` and `id-token: write`; a separate public check then compares every file byte-for-byte against a fresh build of the same SHA.
 
-Enablement: Settings → Pages → Build and deployment → Source → GitHub Actions. Then Actions → Profile checks → Run workflow → main. [Official instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Intended address: `https://sashido01.github.io/Sashido01/`. Do not add a website link to the profile before verified deployment.
+Enablement: Settings → Pages → Build and deployment → Source → GitHub Actions. Then Actions → Profile checks → Run workflow → main. [Official instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Public address: [developer website](https://sashido01.github.io/Sashido01/). First deployment verified by [CI 48175870949](https://github.com/Sashido01/Sashido01/actions/runs/48175870949): all 19 files matched the exact source build.
 
 ## Acceptance
 

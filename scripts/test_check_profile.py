@@ -7,7 +7,7 @@ from urllib.request import Request
 from urllib.error import URLError
 from check_profile import (validate, safe_external, internal, graph, svg_check,
                            heading_slug, validate_navigation, SHOWCASE_IMAGES,
-                           SHOWCASE_SOURCES, PORTAL_URL, verify_showcase_image,
+                           SHOWCASE_SOURCES, PORTAL_URL, WEBSITE_URL, verify_showcase_image,
                            SafeRedirect)
 
 
@@ -43,6 +43,9 @@ class ProfileTests(unittest.TestCase):
                 f.write(f"\n[Top](#{top.lower()})\n")
 
         for suffix in (".md", ".en.md"):
+            for name in ("README", "WEBSITE"):
+                with (self.root / (name + suffix)).open("a", encoding="utf-8") as f:
+                    f.write(f"\n[Website]({WEBSITE_URL})\n")
             with (self.root / ("AGENTS" + suffix)).open("a", encoding="utf-8") as f:
                 f.write(f"\n[Website](WEBSITE{suffix})\n")
             with (self.root / ("WEBSITE" + suffix)).open("a", encoding="utf-8") as f:
@@ -351,6 +354,24 @@ class ProfileTests(unittest.TestCase):
         p.write_text(p.read_text(encoding="utf-8").replace("[Cases](CASES.en.md)", ""),
                      encoding="utf-8")
         self.assertTrue(any("missing research return navigation" in e for e in self.errors()))
+
+    def test_public_website_exact_url(self):
+        self.assertTrue(safe_external(WEBSITE_URL))
+        for bad in (WEBSITE_URL + "x", WEBSITE_URL + "?x=1",
+                    "https://sashido01.github.io/", "https://other.github.io/Sashido01/"):
+            self.assertFalse(safe_external(bad))
+
+    def test_public_website_missing(self):
+        p = self.root / "README.md"
+        p.write_text(p.read_text(encoding="utf-8").replace(f"[Website]({WEBSITE_URL})", ""),
+                     encoding="utf-8")
+        self.assertTrue(any("missing public website link" in e for e in self.errors()))
+
+    def test_public_website_outside_scope(self):
+        p = self.root / "CASES.md"
+        with p.open("a", encoding="utf-8") as f:
+            f.write(f"\n[Website]({WEBSITE_URL})\n")
+        self.assertTrue(any("website URL outside allowed pages" in e for e in self.errors()))
 
 
 if __name__ == "__main__":
