@@ -46,3 +46,7 @@ These rules apply only to the `Sashido01/Sashido01` repository. This is a public
 - [ECOSYSTEM.md](ECOSYSTEM.md) and [ECOSYSTEM.en.md](ECOSYSTEM.en.md) map the thematic directions of the six public projects. Arrows mean grouping only; do not add unverified dependencies. When the showcase changes, update the map, text links, and regression checks together.
 
 - [SHOWCASE.md](SHOWCASE.md) and [SHOWCASE.en.md](SHOWCASE.en.md) contain demonstrations from primary public sources. Do not copy binary screenshots or fabricate interfaces; record source version, viewport type, and limitations. Replacing screenshots requires inspection of the originals and coordinated updates to exact URLs, blob SHAs, dimensions, and tests.
+
+## Public project identity
+
+- [IDENTITY.md](IDENTITY.md) and [IDENTITY.en.md](IDENTITY.en.md) define the recommended presentation standard, README template, and checklist. Reviews of other repositories are read-only; adoption and license selection require separate approval. Do not add a standard link to the compact README; it is reachable from the full portfolio.
