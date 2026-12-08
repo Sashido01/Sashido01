@@ -86,6 +86,8 @@ def validate_portfolio_page(text, name):
     suffix = ".en.md" if name.endswith(".en.md") else ".md"
     if not all(page + suffix in links(text) for page in ("ACTIVITY", "CASES")):
         raise ValueError("missing activity or case studies link")
+    if "ECOSYSTEM" + suffix not in links(text):
+        raise ValueError("missing ecosystem link")
     if name in OVERVIEWS:
         if OVERVIEWS[name] not in links(text):
             raise ValueError("missing full portfolio link")
@@ -126,6 +128,37 @@ def graph(text):
     return result
 
 
+def validate_ecosystem(body, name):
+    """Check the fixed thematic tree, not hypothetical project dependencies."""
+    expected_nodes = list("ABCDEFGHI")
+    expected_edges = [("A", "B"), ("A", "C"), ("B", "D"), ("B", "E"),
+                      ("B", "F"), ("C", "G"), ("C", "H"), ("C", "I")]
+    if graph(body) != [(expected_nodes, expected_edges)]:
+        raise ValueError("unexpected ecosystem grouping")
+    block = re.findall(r'(?m)^' + "\x60"*3 + r'mermaid\n([\s\S]*?)\n' + "\x60"*3, body)[0]
+    labels = dict(re.findall(r'^\s*([A-I])\["([^"\n]+)"\]\s*$', block, re.M))
+    en = name.endswith(".en.md")
+    expected = dict(zip(expected_nodes, ("Sashido01",
+                    "Engineering tools" if en else "Инструменты разработки",
+                    "Applied projects" if en else "Прикладные проекты",
+                    "TESSERA", "ScopeAnchor", "FlowParity", "YAPLIX",
+                    "tinvest-devkit", "21%")))
+    if labels != expected:
+        raise ValueError("unexpected ecosystem labels")
+    # Reject extra Mermaid syntax (including labeled dependencies or click directives).
+    lines = ["graph TD"] + [f'    {node}["{expected[node]}"]' for node in expected_nodes]
+    lines += [f"    {a} --> {b}" for a, b in expected_edges]
+    if block != "\n".join(lines):
+        raise ValueError("unsupported ecosystem graph syntax")
+    from public_stats import OWNER, PROJECTS
+    project_links = {f"https://github.com/{OWNER}/{p}" for p in PROJECTS}
+    if not project_links <= set(links(body)):
+        raise ValueError("missing ecosystem project link")
+    suffix = ".en.md" if en else ".md"
+    if not all(p + suffix in links(body) for p in ("README", "PORTFOLIO", "ACTIVITY", "CASES")):
+        raise ValueError("missing ecosystem return navigation")
+
+
 def svg_check(path):
     svg = ET.parse(path).getroot()
     if svg.tag != "{http://www.w3.org/2000/svg}svg" or not svg.get("viewBox"):
@@ -159,7 +192,8 @@ def validate(root):
                   if not any(x.startswith(".") for x in p.relative_to(root).parts))
     required = PORTFOLIOS | {"AGENTS.md", "AGENTS.en.md",
                             "assets/README.md", "assets/README.en.md",
-                            "ACTIVITY.md", "ACTIVITY.en.md", "CASES.md", "CASES.en.md"}
+                            "ACTIVITY.md", "ACTIVITY.en.md", "CASES.md", "CASES.en.md",
+                            "ECOSYSTEM.md", "ECOSYSTEM.en.md"}
     if not required <= {p.relative_to(root).as_posix() for p in docs}:
         errors.append("missing required documents")
     texts, targets = {}, {}
@@ -177,6 +211,12 @@ def validate(root):
                     validate_portfolio_page(body, doc.name)
                 except ValueError as exc:
                     errors.append(f"{doc.relative_to(root)}: {exc}")
+            if doc.relative_to(root).as_posix() in ("ECOSYSTEM.md", "ECOSYSTEM.en.md"):
+                validate_ecosystem(body, doc.name)
+            if doc.relative_to(root).as_posix() in ("ACTIVITY.md", "ACTIVITY.en.md", "CASES.md", "CASES.en.md"):
+                suffix = ".en.md" if doc.name.endswith(".en.md") else ".md"
+                if "ECOSYSTEM" + suffix not in links(body):
+                    raise ValueError("missing ecosystem link")
             for link in links(body):
                 try:
                     if link.startswith("#"):

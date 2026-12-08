@@ -2,7 +2,7 @@
 
 [Русский](ACTIVITY.md) · **English**
 
-[Portfolio overview](README.en.md) · [Full portfolio](PORTFOLIO.en.md) · [Engineering case studies](CASES.en.md)
+[Portfolio overview](README.en.md) · [Full portfolio](PORTFOLIO.en.md) · [Engineering case studies](CASES.en.md) · [Ecosystem](ECOSYSTEM.en.md)
 
 This page lists actual published GitHub Releases from the six public showcase projects. Individual verification results that are not releases are documented in the engineering case studies.
 

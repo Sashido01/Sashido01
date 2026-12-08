@@ -42,3 +42,5 @@ These rules apply only to the `Sashido01/Sashido01` repository. This is a public
 
 - [ACTIVITY.md](ACTIVITY.md) and [ACTIVITY.en.md](ACTIVITY.en.md) contain an automatically refreshed sample of published GitHub Releases from six public projects; `scripts/release_activity.py` bounds the sample and checks metadata, URLs, release type, and bilingual blocks. Do not add standalone tags, drafts, or unverified achievements.
 - [CASES.md](CASES.md) and [CASES.en.md](CASES.en.md) are engineering case studies with exact public sources, attribution, and evidence boundaries. Update manually only with verified data; do not infer new outcomes from push dates or releases.
+
+- [ECOSYSTEM.md](ECOSYSTEM.md) and [ECOSYSTEM.en.md](ECOSYSTEM.en.md) map the thematic directions of the six public projects. Arrows mean grouping only; do not add unverified dependencies. When the showcase changes, update the map, text links, and regression checks together.
