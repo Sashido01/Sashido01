@@ -14,6 +14,10 @@
 
 **Мой подход — от задачи и архитектуры до работающего решения и проверяемого результата.**
 
+<a name="portfolio-top"></a>
+
+**Навигация:** [Ключевые проекты](#portfolio-featured) · [Другие проекты](#portfolio-other) · [Компетенции](#portfolio-competencies) · [Инженерный подход](#portfolio-principles) · [Статистика](#portfolio-statistics)
+
 ---
 
 <table>
@@ -32,6 +36,8 @@
 </table>
 
 Выберите карточку, чтобы открыть репозиторий. Подробнее о проектах — ниже.
+
+<a name="portfolio-featured"></a>
 
 ## 01 / Ключевые проекты
 
@@ -70,6 +76,8 @@
 
 ---
 
+<a name="portfolio-other"></a>
+
 ## 02 / Другие публичные проекты
 
 ### [ScopeAnchor](https://github.com/Sashido01/ScopeAnchor) — формализация инженерных задач
@@ -88,6 +96,8 @@
 
 ---
 
+<a name="portfolio-competencies"></a>
+
 ## 03 / Инженерные компетенции
 
 Технологии рассматриваю в контексте задач, которые они решают. Примеры ниже связаны с публичными проектами и их технической документацией.
@@ -100,6 +110,8 @@
 | **Тестирование и UX-приёмка**<br>pytest · Playwright · Node.js | Изолированные браузерные проверки, регрессионные тесты и фиксация критериев приёмки. [Проверки YAPLIX](https://github.com/Sashido01/YAPLIX/blob/main/docs/submission-verification.md) · [FlowParity](https://github.com/Sashido01/FlowParity) |
 | **Интерактивные приложения**<br>JavaScript · HTML5 · Canvas/WebGL | Браузерные игры, автономный HTML-экспорт, финансовые калькуляторы и учебные сценарии. [YAPLIX](https://github.com/Sashido01/YAPLIX) · [21%](https://github.com/Sashido01/21percent/blob/main/docs/ECOSYSTEM.md) |
 | **Инженерные процессы**<br>Git · GitHub Actions · Linux · Bash · CLI | Автоматизированные проверки, микроверсионирование, воспроизводимая упаковка и сценарии установки. [Сборка TESSERA](https://github.com/Sashido01/TESSERA/blob/main/docs/TRUSTED_BUILD.md) · [YAPLIX](https://github.com/Sashido01/YAPLIX) |
+
+<a name="portfolio-principles"></a>
 
 ## 04 / Инженерные принципы
 
@@ -136,6 +148,8 @@ graph TD
 
 ---
 
+<a name="portfolio-statistics"></a>
+
 <!-- public-stats:start -->
 ## 05 / Публичное портфолио в цифрах
 
@@ -154,5 +168,7 @@ graph TD
 <!-- public-stats:end -->
 
 ---
+
+[К началу портфолио](#portfolio-top)
 
 *В портфолио представлены только публичные проекты. Подробности реализации, актуальный статус и сведения об авторстве находятся в соответствующих репозиториях.*

@@ -12,6 +12,8 @@ from urllib.error import HTTPError, URLError
 MD_LINK = re.compile(r'\[[^\]\n]+\]\(([^)\s]+)\)')
 HTML_LINK = re.compile(r'\b(?:href|src|srcset)="([^"]+)"')
 HEADING = re.compile(r'^(#{1,6})\s+', re.M)
+ANCHOR = re.compile(r'^<a name="([a-z][a-z0-9-]*)"></a>[ \t]*$', re.M)
+ANCHOR_PREFIX = "portfolio-"
 HOSTS = {"github.com", "docs.github.com"}
 
 
@@ -33,6 +35,24 @@ def safe_external(url):
     p = urlsplit(url)
     return (p.scheme == "https" and p.netloc in HOSTS
             and not p.query and not p.fragment)
+
+
+def anchors(text):
+    """Recognize explicitly named navigation anchors, not inferred heading slugs."""
+    names = ANCHOR.findall(text)
+    if len(names) != len(set(names)):
+        raise ValueError("duplicate named anchor")
+    if any(not name.startswith(ANCHOR_PREFIX) for name in names):
+        raise ValueError("unsupported named anchor")
+    return names
+
+
+def fragment_target(text, link):
+    if not re.fullmatch(r'#[a-z][a-z0-9-]*', link):
+        raise ValueError("unsupported fragment")
+    if link[1:] not in anchors(text):
+        raise ValueError("missing named anchor")
+    return link
 
 
 def internal(root, document, link):
@@ -101,9 +121,15 @@ def validate(root):
             body = doc.read_text(encoding="utf-8")
             texts[doc] = body
             normalized = []
+            try:
+                anchors(body)
+            except ValueError as exc:
+                errors.append(f"{doc.relative_to(root)}: {exc}")
             for link in links(body):
                 try:
-                    if urlsplit(link).scheme:
+                    if link.startswith("#"):
+                        normalized.append(fragment_target(body, link))
+                    elif urlsplit(link).scheme:
                         if not safe_external(link):
                             raise ValueError("unsupported external URL")
                         external.add(link)
@@ -130,6 +156,8 @@ def validate(root):
             if targets[doc] != targets[other]:
                 errors.append(f"{doc.relative_to(root)}: link targets differ")
             try:
+                if anchors(body) != anchors(texts[other]):
+                    errors.append(f"{doc.relative_to(root)}: named anchors differ")
                 if graph(body) != graph(texts[other]):
                     errors.append(f"{doc.relative_to(root)}: Mermaid topology differs")
             except ValueError:
