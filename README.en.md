@@ -108,6 +108,30 @@ I consider technologies in the context of the problems they solve. The examples 
 - **Evidence-based development.** Actual tests, reproducible results, and clear separation between verified and unverified claims.
 - **Security and reliability.** Least privilege, data protection, controlled changes, and documented limitations.
 
+### How I organize development
+
+```mermaid
+graph TD
+    A["Goal and criteria"]
+    B["Architecture and plan"]
+    C["Incremental implementation"]
+    D["Tests and evidence"]
+    E{"Criteria met?"}
+    F["Acceptance and publication"]
+    G["Diagnosis and correction"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -->|Yes| F
+    E -->|No| G
+    G --> C
+```
+
+I first define the outcome and acceptance criteria, then choose the architecture and divide implementation into small, verifiable steps. When checks reveal a defect, I return to diagnosis and correction. If an external blocker arises, I preserve evidence and resumption conditions; publication follows the applicable acceptance checks.
+
+A practical example of the methodology: [TESSERA — Repository Workflow](https://github.com/Sashido01/TESSERA/blob/main/skills/repository-workflow/SKILL.md).
+
 I continue to develop my practice in DevOps/SRE, CI/CD, and Linux operations.
 
 ---
