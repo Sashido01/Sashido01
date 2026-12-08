@@ -249,7 +249,7 @@ def validate(root):
     required = PORTFOLIOS | {"AGENTS.md", "AGENTS.en.md",
                             "assets/README.md", "assets/README.en.md",
                             "ACTIVITY.md", "ACTIVITY.en.md", "CASES.md", "CASES.en.md",
-                            "ECOSYSTEM.md", "ECOSYSTEM.en.md"} | SHOWCASE_PAGES
+                            "ECOSYSTEM.md", "ECOSYSTEM.en.md", "IDENTITY.md", "IDENTITY.en.md"} | SHOWCASE_PAGES
     if not required <= {p.relative_to(root).as_posix() for p in docs}:
         errors.append("missing required documents")
     texts, targets = {}, {}
@@ -285,6 +285,14 @@ def validate(root):
                 suffix = ".en.md" if doc.name.endswith(".en.md") else ".md"
                 if "SHOWCASE" + suffix not in links(body):
                     errors.append(f"{doc.relative_to(root)}: missing showcase link")
+            if doc.relative_to(root).as_posix() in ("PORTFOLIO.md", "PORTFOLIO.en.md", "AGENTS.md", "AGENTS.en.md"):
+                suffix = ".en.md" if doc.name.endswith(".en.md") else ".md"
+                if "IDENTITY" + suffix not in links(body):
+                    errors.append(f"{doc.relative_to(root)}: missing project identity standard link")
+            if doc.relative_to(root).as_posix() in ("IDENTITY.md", "IDENTITY.en.md"):
+                suffix = ".en.md" if doc.name.endswith(".en.md") else ".md"
+                if not all(p in links(body) for p in ("PORTFOLIO" + suffix, "assets/README" + suffix)):
+                    errors.append(f"{doc.relative_to(root)}: missing identity return navigation")
             for link in links(body):
                 try:
                     if link.startswith("#"):

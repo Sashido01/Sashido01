@@ -17,7 +17,7 @@ class ProfileTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         for directory in ("", "assets"):
-            for name in (("README", "PORTFOLIO", "AGENTS", "ACTIVITY", "CASES", "ECOSYSTEM", "SHOWCASE") if not directory else ("README",)):
+            for name in (("README", "PORTFOLIO", "AGENTS", "ACTIVITY", "CASES", "ECOSYSTEM", "SHOWCASE", "IDENTITY") if not directory else ("README",)):
                 self.write(f"{directory + '/' if directory else ''}{name}.md",
                            f"[English]({name}.en.md)\n\n# Русский\n")
                 self.write(f"{directory + '/' if directory else ''}{name}.en.md",
@@ -43,6 +43,11 @@ class ProfileTests(unittest.TestCase):
                 f.write(f"\n[Top](#{top.lower()})\n")
 
         for suffix in (".md", ".en.md"):
+            for name in ("PORTFOLIO", "AGENTS"):
+                with (self.root / (name + suffix)).open("a", encoding="utf-8") as f:
+                    f.write(f"\n[Identity](IDENTITY{suffix})\n")
+            with (self.root / ("IDENTITY" + suffix)).open("a", encoding="utf-8") as f:
+                f.write(f"\n[Portfolio](PORTFOLIO{suffix})\n[Visual system](assets/README{suffix})\n")
             for name in ("ACTIVITY", "CASES"):
                 with (self.root / (name + suffix)).open("a", encoding="utf-8") as f:
                     f.write(f"\n[Ecosystem](ECOSYSTEM{suffix})\n")
@@ -308,6 +313,22 @@ class ProfileTests(unittest.TestCase):
             with patch.dict(SHOWCASE_IMAGES, {url: ("0"*40, len(content), 1, 1, 1)}):
                 with self.assertRaisesRegex(ValueError, "Git blob mismatch"):
                     verify_showcase_image(url, content)
+
+    def test_identity_missing_document(self):
+        (self.root / "IDENTITY.en.md").unlink()
+        self.assertTrue(any("missing required documents" in e for e in self.errors()))
+
+    def test_identity_missing_portfolio_link(self):
+        p = self.root / "PORTFOLIO.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("[Identity](IDENTITY.md)", ""),
+                     encoding="utf-8")
+        self.assertTrue(any("missing project identity standard link" in e for e in self.errors()))
+
+    def test_identity_missing_return(self):
+        p = self.root / "IDENTITY.en.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("[Visual system](assets/README.en.md)", ""),
+                     encoding="utf-8")
+        self.assertTrue(any("missing identity return navigation" in e for e in self.errors()))
 
 
 if __name__ == "__main__":
