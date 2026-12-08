@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="240" viewBox="0 0 1000 240" role="img" aria-labelledby="title">
+  <title id="title">Sashido01</title>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7FAFC"/>
+      <stop offset="1" stop-color="#E6EDF9"/>
+    </linearGradient>
+    <linearGradient id="signal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B6973"/>
+      <stop offset="1" stop-color="#6545C3"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#A4B5CB" stroke-width="1" opacity=".18"/>
+    </pattern>
+    <clipPath id="frame"><rect x="1" y="1" width="998" height="238" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect x="1" y="1" width="998" height="238" rx="18" fill="url(#background)"/>
+    <path d="M630 0H1000V240H560Z" fill="#FFFFFF" opacity=".68"/>
+    <path d="M630 0H1000V240H560Z" fill="url(#grid)"/>
+    <path d="M630 0 560 240M648 0 578 240" fill="none" stroke="#B7C7DA" stroke-width="1"/>
+    <path d="M0 22H142L162 42H278M0 218H252L270 200H504" stroke="#B7C7DA" stroke-width="1" fill="none" opacity=".75"/>
+    <path d="M634 120H681L704 97M895 156H927L951 132H1000M877 70H921L941 50H1000" fill="none" stroke="#4B617C" stroke-width="1.5" opacity=".65"/>
+    <g fill="#0B6973">
+      <circle cx="681" cy="120" r="3"/><circle cx="951" cy="132" r="3"/>
+      <circle cx="142" cy="22" r="2.5"/><circle cx="270" cy="200" r="2.5"/>
+    </g>
+    <path d="M64 60H101" stroke="#0B6973" stroke-width="5" stroke-linecap="round"/>
+    <path d="M111 60H128" stroke="#6545C3" stroke-width="5" stroke-linecap="round"/>
+    <text x="60" y="144" fill="#17243B" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700" letter-spacing="-2">Sashido<tspan fill="#0B6973">01</tspan></text>
+    <path d="M64 177H410" stroke="#B7C7DA" stroke-width="1.5"/>
+    <path d="M64 177H206" stroke="url(#signal)" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(800 120)">
+      <path d="M0-99 86-49V49L0 99-86 49V-49Z" fill="#FFFFFF" stroke="#B7C7DA" stroke-width="1.5"/>
+      <path d="M0-79 68-39V39L0 79-68 39V-39Z" fill="none" stroke="#A4B5CB" stroke-width="1.2" stroke-dasharray="4 5"/>
+      <path d="M-86-49-103-59M86-49 103-59M0 99V111" stroke="#4B617C" stroke-width="1.5" opacity=".7"/>
+      <path d="M34-44H-27L-57-14-27 16H8" fill="none" stroke="#0B6973" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-34 44H27L57 14 27-16H-8" fill="none" stroke="#6545C3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="34" cy="-44" r="3" fill="#FFFFFF"/>
+      <circle cx="-34" cy="44" r="3" fill="#FFFFFF"/>
+    </g>
+  </g>
+  <rect x="1" y="1" width="998" height="238" rx="18" fill="none" stroke="#B7C7DA" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,33 @@
+# Visual identity
+
+[Русский](README.md) · **English**
+
+[Developer profile](../README.en.md)
+
+## Concept
+
+Technical minimalism. A geometric emblem made of two connected outlines represents the interconnection of software components; teal and violet accents establish a consistent visual language. The Sashido01 name is shared by both languages. Project information remains accessible README text.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| [profile-dark.svg](profile-dark.svg) | Dark banner and fallback image |
+| [profile-light.svg](profile-light.svg) | Light banner |
+
+Both files are editable static 1000 × 240 SVGs, without scripts, external fonts, raster images, animation, or network dependencies.
+
+## Palette
+
+| Role | Dark theme | Light theme |
+| --- | --- | --- |
+| Background | `#0C1424` — `#182139` | `#F7FAFC` — `#E6EDF9` |
+| Text | `#F3F7FF` | `#17243B` |
+| Teal | `#5CE1E6` | `#0B6973` |
+| Violet | `#B6A1FF` | `#6545C3` |
+
+## Maintenance
+
+Both README files use the same assets through `picture` and `prefers-color-scheme`; the fallback image is dark. Update both themes consistently, retain text alternatives in the document language, and check readability on narrow screens. Do not embed statistics or unverified claims in graphics.
+
+Mechanism support: [GitHub documentation](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github).

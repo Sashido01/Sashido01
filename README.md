@@ -1,6 +1,12 @@
-# Sashido01
-
 **Русский** · [English](README.en.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg">
+  <img src="assets/profile-dark.svg" alt="Sashido01 — фирменный знак профиля" width="100%">
+</picture>
+
+# Инженерное портфолио
 
 ### Разработчик ПО · AI Engineering · Backend · Automation
 

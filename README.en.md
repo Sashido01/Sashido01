@@ -1,6 +1,12 @@
-# Sashido01
-
 [Русский](README.md) · **English**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg">
+  <img src="assets/profile-dark.svg" alt="Sashido01 — profile wordmark" width="100%">
+</picture>
+
+# Engineering portfolio
 
 ### Software Developer · AI Engineering · Backend · Automation
 
