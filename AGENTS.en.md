@@ -29,7 +29,7 @@ These rules apply only to the `Sashido01/Sashido01` repository. This is a public
 
 - `python3 -B scripts/check_profile.py` checks language pairs, structure, file links, Mermaid topology, and static SVGs. `python3 -B -m unittest discover -s scripts -p 'test_*.py' -v` runs validator tests.
 - GitHub Actions runs checks on push, PR and manually; external HTTP links are checked on main, manually and weekly. Allowed public URLs are HTTPS on github.com and docs.github.com without query/fragment; new link formats require explicit validator and test updates. A network failure means unverified availability, not proof of a broken link.
-- For navigation within the current document, use unique HTML anchors prefixed with `portfolio-`; the validator checks matching identifiers and links in RU/EN. External URL fragments and fragments in other files are not supported.
+- Navigation in both READMEs uses native GitHub Markdown heading fragments, without hidden HTML anchors. The validator checks five numbered sections, link order, and return to the portfolio heading in each language. External URL fragments and fragments in other files are not supported.
 - Automated checks do not replace semantic review, fact-checking, or visual acceptance.
 
 ## Public statistics

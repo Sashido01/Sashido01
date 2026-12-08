@@ -1,7 +1,8 @@
 import tempfile
 import unittest
 from pathlib import Path
-from check_profile import validate, safe_external, internal, graph, svg_check
+from check_profile import (validate, safe_external, internal, graph, svg_check,
+                           heading_slug, validate_navigation)
 
 
 class ProfileTests(unittest.TestCase):
@@ -23,6 +24,14 @@ class ProfileTests(unittest.TestCase):
                 f.write('<picture><source media="(prefers-color-scheme: dark)" srcset="assets/test-dark.svg">'
                         '<source media="(prefers-color-scheme: light)" srcset="assets/test-light.svg">'
                         '<img src="assets/test-dark.svg" alt="Test"></picture>\n')
+                top = "Русский" if name == "README.md" else "English"
+                f.write("\n" + " · ".join(
+                    f"[Section {n}](#0{n}--section-{n})" for n in range(1, 6)
+                ) + "\n")
+                for n in range(1, 6):
+                    f.write(f"\n## 0{n} / Section {n}\n")
+                f.write(f"\n[Top](#{top.lower()})\n")
+
 
     def write(self, name, content):
         path = self.root / name
@@ -79,30 +88,45 @@ class ProfileTests(unittest.TestCase):
         p.write_text(p.read_text(encoding="utf-8").replace('alt="Test"', 'alt=""'), encoding="utf-8")
         self.assertTrue(any("text alternative" in e for e in self.errors()))
 
-    def test_named_anchor_valid(self):
-        for name in ("README.md", "README.en.md"):
-            path = self.root / name
-            with path.open("a", encoding="utf-8") as f:
-                f.write('\n<a name="portfolio-top"></a>\n\n[Top](#portfolio-top)\n')
-        self.assertEqual(self.errors(), [])
+    def test_heading_slug_unicode(self):
+        self.assertEqual(heading_slug("01 / Ключевые проекты"), "01--ключевые-проекты")
+        self.assertEqual(heading_slug("Engineering portfolio"), "engineering-portfolio")
 
-    def test_missing_named_anchor(self):
-        path = self.root / "README.md"
-        with path.open("a", encoding="utf-8") as f:
-            f.write('\n[Missing](#portfolio-missing)\n')
-        self.assertTrue(any("missing named anchor" in e for e in self.errors()))
+    def test_navigation_missing_heading(self):
+        p = self.root / "README.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("## 03 / Section 3", "## Section 3"),
+                     encoding="utf-8")
+        self.assertTrue(any("navigation heading" in e for e in self.errors()))
 
-    def test_duplicate_named_anchor(self):
-        path = self.root / "README.md"
-        with path.open("a", encoding="utf-8") as f:
-            f.write('\n<a name="portfolio-top"></a>\n\n<a name="portfolio-top"></a>\n')
-        self.assertTrue(any("duplicate named anchor" in e for e in self.errors()))
+    def test_navigation_wrong_order(self):
+        p = self.root / "README.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("#01--section-1)", "#02--section-2)"),
+                     encoding="utf-8")
+        self.assertTrue(any("five sections in order" in e for e in self.errors()))
 
-    def test_named_anchor_parity(self):
-        path = self.root / "README.md"
-        with path.open("a", encoding="utf-8") as f:
+    def test_navigation_duplicate_heading(self):
+        p = self.root / "README.md"
+        with p.open("a", encoding="utf-8") as f:
+            f.write("\n## 03 / Section 3\n")
+        self.assertTrue(any("duplicate or reordered" in e for e in self.errors()))
+
+    def test_navigation_missing_fragment(self):
+        p = self.root / "README.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("#03--section-3)", "#03--missing)"),
+                     encoding="utf-8")
+        self.assertTrue(any("missing navigation heading" in e for e in self.errors()))
+
+    def test_navigation_wrong_top(self):
+        p = self.root / "README.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("#русский)", "#01--section-1)"),
+                     encoding="utf-8")
+        self.assertTrue(any("return to top" in e for e in self.errors()))
+
+    def test_navigation_legacy_anchor(self):
+        p = self.root / "README.md"
+        with p.open("a", encoding="utf-8") as f:
             f.write('\n<a name="portfolio-top"></a>\n')
-        self.assertTrue(any("named anchors differ" in e for e in self.errors()))
+        self.assertTrue(any("legacy navigation anchor" in e for e in self.errors()))
 
 
 if __name__ == "__main__":
