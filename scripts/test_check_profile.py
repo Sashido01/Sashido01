@@ -17,7 +17,7 @@ class ProfileTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         for directory in ("", "assets"):
-            for name in (("README", "PORTFOLIO", "AGENTS", "ACTIVITY", "CASES", "ECOSYSTEM", "SHOWCASE", "IDENTITY", "RESEARCH") if not directory else ("README",)):
+            for name in (("README", "PORTFOLIO", "AGENTS", "ACTIVITY", "CASES", "ECOSYSTEM", "SHOWCASE", "IDENTITY", "RESEARCH", "WEBSITE") if not directory else ("README",)):
                 self.write(f"{directory + '/' if directory else ''}{name}.md",
                            f"[English]({name}.en.md)\n\n# Русский\n")
                 self.write(f"{directory + '/' if directory else ''}{name}.en.md",
@@ -43,6 +43,10 @@ class ProfileTests(unittest.TestCase):
                 f.write(f"\n[Top](#{top.lower()})\n")
 
         for suffix in (".md", ".en.md"):
+            with (self.root / ("AGENTS" + suffix)).open("a", encoding="utf-8") as f:
+                f.write(f"\n[Website](WEBSITE{suffix})\n")
+            with (self.root / ("WEBSITE" + suffix)).open("a", encoding="utf-8") as f:
+                f.write(f"\n[Portfolio](PORTFOLIO{suffix})\n")
             for name in ("PORTFOLIO", "AGENTS"):
                 with (self.root / (name + suffix)).open("a", encoding="utf-8") as f:
                     f.write(f"\n[Identity](IDENTITY{suffix})\n[Research](RESEARCH{suffix})\n")

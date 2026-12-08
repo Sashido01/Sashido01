@@ -12,6 +12,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: profile-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   profile:
     permissions:
@@ -33,6 +37,8 @@ jobs:
         run: python3 -B scripts/public_stats.py
       - name: Validate release activity
         run: python3 -B scripts/release_activity.py
+      - name: Build website preview
+        run: python3 -B scripts/build_website.py --source "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/portfolio-preview"
       - name: Check showcase images and public portal
         if: github.event_name == 'pull_request'
         run: python3 -B scripts/check_profile.py --showcase-external
@@ -48,6 +54,8 @@ jobs:
 
   refresh-statistics:
     needs: profile
+    outputs:
+      source_sha: ${{ steps.source.outputs.sha }}
     if: github.repository == 'Sashido01/Sashido01' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     permissions:
       contents: write
@@ -90,3 +98,77 @@ jobs:
           git config --local user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Обновлены публичные данные портфолио'
           git push origin HEAD:refs/heads/main
+      - name: Record published source
+        id: source
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  website:
+    needs: refresh-statistics
+    permissions:
+      contents: read
+      pages: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      ready: ${{ steps.pages.outputs.ready }}
+    steps:
+      - name: Checkout exact published source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.refresh-statistics.outputs.source_sha }}
+          persist-credentials: false
+      - name: Build website
+        run: python3 -B scripts/build_website.py --source "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/portfolio-site"
+      - name: Read Pages configuration
+        id: pages
+        env:
+          PAGES_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          status=$(curl --silent --show-error --max-time 20 --output "$RUNNER_TEMP/pages.json" --write-out '%{http_code}' --header "Authorization: Bearer $PAGES_READ_TOKEN" --header 'Accept: application/vnd.github+json' 'https://api.github.com/repos/Sashido01/Sashido01/pages')
+          case "$status" in
+            404) echo "Pages WAITING: enable GitHub Actions source"; echo "ready=false" >> "$GITHUB_OUTPUT" ;;
+            200)
+              if python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); sys.exit(0 if p.get("build_type") == "workflow" else 1)' "$RUNNER_TEMP/pages.json"; then
+                echo "ready=true" >> "$GITHUB_OUTPUT"
+              else
+                echo "Pages WAITING: select GitHub Actions source"; echo "ready=false" >> "$GITHUB_OUTPUT"
+              fi ;;
+            *) echo "Unexpected Pages API status $status"; exit 1 ;;
+          esac
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/portfolio-site
+          retention-days: 1
+
+  deploy-website:
+    needs: [refresh-statistics, website]
+    if: needs.website.outputs.ready == 'true' && github.repository == 'Sashido01/Sashido01' && github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Deploy exact website artifact
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  verify-website:
+    needs: [refresh-statistics, deploy-website]
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout exact published source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.refresh-statistics.outputs.source_sha }}
+          persist-credentials: false
+      - name: Verify published bytes
+        run: python3 -B scripts/build_website.py --source "$(git rev-parse HEAD)" --verify-public
