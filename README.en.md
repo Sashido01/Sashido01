@@ -12,7 +12,7 @@
 
 I build engineering tools for AI agents, reliable backend applications, and API integrations. My focus is reproducible development: from architecture and automation to testing and verifiable delivery.
 
-[Full engineering portfolio →](PORTFOLIO.en.md) · [Activity](ACTIVITY.en.md) · [Case studies](CASES.en.md) · [Ecosystem](ECOSYSTEM.en.md)
+[Full engineering portfolio →](PORTFOLIO.en.md) · [Activity](ACTIVITY.en.md) · [Case studies](CASES.en.md) · [Ecosystem](ECOSYSTEM.en.md) · [Demos](SHOWCASE.en.md)
 
 **Navigation:** [Featured projects](#01--featured-projects) · [Other projects](#02--other-public-projects) · [Competencies](#03--engineering-competencies) · [Engineering approach](#04--engineering-principles) · [Statistics](#05--public-portfolio-in-numbers)
 

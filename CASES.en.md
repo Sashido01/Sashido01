@@ -2,7 +2,7 @@
 
 [Русский](CASES.md) · **English**
 
-[Portfolio overview](README.en.md) · [Full portfolio](PORTFOLIO.en.md) · [Engineering activity](ACTIVITY.en.md) · [Ecosystem](ECOSYSTEM.en.md)
+[Portfolio overview](README.en.md) · [Full portfolio](PORTFOLIO.en.md) · [Engineering activity](ACTIVITY.en.md) · [Ecosystem](ECOSYSTEM.en.md) · [Demos](SHOWCASE.en.md)
 
 Three examples of engineering decisions: problem, approach, observed outcome, and evidence boundaries. Documentation links are pinned to specific commits; results apply to the stated checks, not automatically to current versions.
 

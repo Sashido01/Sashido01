@@ -1,6 +1,6 @@
 **Русский** · [English](PORTFOLIO.en.md)
 
-[Краткое портфолио](README.md) · [Активность](ACTIVITY.md) · [Кейсы](CASES.md) · [Экосистема](ECOSYSTEM.md)
+[Краткое портфолио](README.md) · [Активность](ACTIVITY.md) · [Кейсы](CASES.md) · [Экосистема](ECOSYSTEM.md) · [Демонстрации](SHOWCASE.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg">

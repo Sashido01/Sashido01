@@ -29,7 +29,7 @@ These rules apply only to the `Sashido01/Sashido01` repository. This is a public
 ## Automated checks
 
 - `python3 -B scripts/check_profile.py` checks language pairs, structure, file links, Mermaid topology, and static SVGs. `python3 -B -m unittest discover -s scripts -p 'test_*.py' -v` runs validator tests.
-- GitHub Actions runs checks on push, PR and manually; external HTTP links are checked on main, manually and weekly. Allowed public URLs are HTTPS on github.com and docs.github.com without query/fragment; new link formats require explicit validator and test updates. A network failure means unverified availability, not proof of a broken link.
+- GitHub Actions runs checks on push, PR and manually; external HTTP links are checked on main, manually and weekly. Allowed public URLs are HTTPS on github.com and docs.github.com without query/fragment; exceptions are the exactly listed commit-pinned YAPLIX PNGs and the public 21% landing page in SHOWCASE only. Checks verify exact Git blob SHA, size, and PNG header; exceptions do not allow redirects. New formats require explicit validator and test updates. A network failure means unverified availability, not proof of a broken link.
 - Navigation in the compact and detailed portfolio pages uses native GitHub Markdown heading fragments, without hidden HTML anchors. The validator checks five numbered sections, link order, and return to the portfolio heading in each language. External URL fragments and fragments in other files are not supported.
 - Automated checks do not replace semantic review, fact-checking, or visual acceptance.
 
@@ -44,3 +44,5 @@ These rules apply only to the `Sashido01/Sashido01` repository. This is a public
 - [CASES.md](CASES.md) and [CASES.en.md](CASES.en.md) are engineering case studies with exact public sources, attribution, and evidence boundaries. Update manually only with verified data; do not infer new outcomes from push dates or releases.
 
 - [ECOSYSTEM.md](ECOSYSTEM.md) and [ECOSYSTEM.en.md](ECOSYSTEM.en.md) map the thematic directions of the six public projects. Arrows mean grouping only; do not add unverified dependencies. When the showcase changes, update the map, text links, and regression checks together.
+
+- [SHOWCASE.md](SHOWCASE.md) and [SHOWCASE.en.md](SHOWCASE.en.md) contain demonstrations from primary public sources. Do not copy binary screenshots or fabricate interfaces; record source version, viewport type, and limitations. Replacing screenshots requires inspection of the originals and coordinated updates to exact URLs, blob SHAs, dimensions, and tests.
