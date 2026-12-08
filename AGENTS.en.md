@@ -35,7 +35,7 @@ These rules apply only to the `Sashido01/Sashido01` repository. This is a public
 
 ## Public statistics
 
-- `data/public-projects.json` is the metadata snapshot of the six featured public projects; `scripts/public_stats.py` checks both generated full portfolio blocks. `--refresh` retrieves only public GitHub REST API metadata without a token and updates both blocks from one snapshot. Do not edit generated blocks manually.
+- `data/public-projects.json` is the metadata snapshot of the six featured public projects; `scripts/public_stats.py` checks both generated full portfolio blocks. Local `--refresh` retrieves public metadata anonymously. In CI, `scripts/refresh_public.py --collect` uses the short-lived built-in GitHub Actions token with `contents: read` only in the read-only job; fixed HTTPS GETs without redirects, checking public visibility of all six projects first. Only bounded JSON, not the token, passes to the write job; `--apply` validates both snapshots before writing. No PAT or new secrets are required. Do not edit generated blocks manually.
 - Refresh on main pushes, manual runs and the weekly schedule; only trusted main after successful checks may publish changed data as `github-actions[bot]`. Writes are limited to PORTFOLIO.md, PORTFOLIO.en.md, ACTIVITY.md, ACTIVITY.en.md and the two JSON snapshots, with no force push. Do not publish a new snapshot on API failure or create a commit when unchanged. Do not expose private repositories or interpret push dates or primary languages as personal contribution ratings.
 
 ## Engineering activity and cases

@@ -48,15 +48,24 @@ def validate_rows(rows):
     return rows
 
 
-def collect():
+def public_request(project, *, releases=False, token=None):
+    """Only GET fixed public showcase endpoints; credentials never follow redirects."""
+    if project not in PROJECTS:
+        raise ValueError("unexpected project")
+    suffix = "/releases?per_page=10" if releases else ""
+    headers = {"Accept": "application/vnd.github+json",
+               "User-Agent": "Sashido01-public-portfolio"}
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    return Request(f"https://api.github.com/repos/{OWNER}/{project}{suffix}",
+                   headers=headers, method="GET")
+
+
+def collect(token=None):
     opener = build_opener(ProxyHandler({}), NoRedirect())
     rows = []
     for name in PROJECTS:
-        url = f"https://api.github.com/repos/{OWNER}/{name}"
-        request = Request(url, headers={
-            "Accept": "application/vnd.github+json",
-            "User-Agent": "Sashido01-public-portfolio"
-        })
+        request = public_request(name, token=token)
         with opener.open(request, timeout=10) as response:
             if response.status != 200:
                 raise ValueError(f"{name}: unexpected HTTP status")
