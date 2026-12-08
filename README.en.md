@@ -10,7 +10,7 @@
 
 ### Software Developer · AI Engineering · Backend · Automation
 
-I design and build software systems, from AI-agent tooling and development automation to practical services and API integrations.
+I build engineering tools for AI agents, backend applications, and API integrations. My focus is automating complex engineering workflows through controlled architecture, security, and reproducible results.
 
 **My approach — from the problem and architecture to a working solution and verifiable results.**
 
@@ -46,7 +46,8 @@ Select a card to open its repository. Project details are below.
 A library of independent Agent Skills for managing the development lifecycle: auditing, microversioning, Git/CI, and safe project cleanup.
 
 - Portable instructions, deterministic scripts, automated checks, and independent skill versioning.
-- The documentation records acceptance of a specific scenario in Windows Codex CLI; full automatic skill activation has not been verified.
+- The documentation records acceptance of the TD17 scenario in Windows Codex CLI; full automatic skill activation has not been verified.
+- Catalog packaging, GitHub attestation, and independent SHA-256 verification were confirmed for tag `v0.0.21`. This is historical evidence of delivery for that specific version, not a claim of current release readiness.
 
 `Python` · `Agent Skills` · `GitHub Actions` · `Git`
 
@@ -57,7 +58,7 @@ A library of independent Agent Skills for managing the development lifecycle: au
 A team project for the 2026 IT Sprint hackathon. My role is **lead developer and integrator**, responsible for architecture, backend, generation workflows, and integration.
 
 - Prompt-based game creation and editing, version history, standalone HTML export, and a LAN Arena for compatible games.
-- Static and sandboxed browser checks. Project documentation confirms live generation through Ollama Cloud on Ubuntu Lite; not all models and devices have been verified.
+- Project documentation confirms live game generation through Ollama Cloud on Ubuntu Lite. A separate candidate check using an authored game verified saving and reopening a version in SQLite, database integrity, and export of the original HTML bytes. Not all models and devices have been verified.
 
 `TypeScript` · `Node.js` · `Hono` · `SQLite` · `Playwright` · `Canvas/WebGL`
 
@@ -69,10 +70,11 @@ Reusable Python tooling for integrating with the T-Invest API **strictly in read
 
 - Application-owned models for accounts, operations, positions, portfolios, and market data; exact arithmetic with `Decimal`, bounded pagination, and account-scope validation.
 - Environment diagnostics (`doctor`), project scaffolding (`new`), and automated tests that do not require access to a real brokerage account.
+- CI for commit `61ceddf` confirmed unit tests, dependency consistency, and wheel builds on Windows and Ubuntu (Python 3.11). This is not a live brokerage account verification.
 
 `Python 3.11+` · `T-Invest SDK` · `pytest` · `CLI`
 
-[Security boundaries](https://github.com/Sashido01/tinvest-devkit/blob/main/docs/SECURITY.md)
+[Security boundaries](https://github.com/Sashido01/tinvest-devkit/blob/main/docs/SECURITY.md) · [CI results](https://github.com/Sashido01/tinvest-devkit/actions/runs/41541475722)
 
 ---
 
