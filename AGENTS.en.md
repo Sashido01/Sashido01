@@ -57,4 +57,4 @@ These rules apply only to the `Sashido01/Sashido01` repository. This is a public
 
 ## Developer website
 
-- [WEBSITE.md](WEBSITE.md) and [WEBSITE.en.md](WEBSITE.en.md) describe the static showcase. Reuse validated public snapshots and assets; do not commit generated output. Deploy only the exact main source after checks and snapshot refresh, with GitHub Actions source enabled. Do not publish a website link before confirmed public deployment.
+- [WEBSITE.md](WEBSITE.md) and [WEBSITE.en.md](WEBSITE.en.md) describe the static showcase. Reuse validated public snapshots and assets; do not commit generated output. Deploy only the exact main source after checks and snapshot refresh, with GitHub Actions source enabled. The verified public website link is allowed only in the compact READMEs and WEBSITE documents; do not broaden the allowlist to arbitrary Pages URLs.
