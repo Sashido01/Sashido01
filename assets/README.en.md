@@ -26,6 +26,19 @@ Both files are editable static 1000 × 240 SVGs, without scripts, external fonts
 | Teal | `#5CE1E6` | `#0B6973` |
 | Violet | `#B6A1FF` | `#6545C3` |
 
+## Project cards
+
+Six cards in `projects/` link directly to the respective public repositories. Each has a dark and light SVG variant, 440 × 112. Project names are not translated; text alternatives are localized in the main README files. The geometric icons are original, with no third-party logos. The two-column grid does not replace the text links and detailed descriptions below.
+
+| Project | Dark theme | Light theme |
+| --- | --- | --- |
+| TESSERA | [SVG](projects/tessera-dark.svg) | [SVG](projects/tessera-light.svg) |
+| YAPLIX | [SVG](projects/yaplix-dark.svg) | [SVG](projects/yaplix-light.svg) |
+| tinvest-devkit | [SVG](projects/tinvest-devkit-dark.svg) | [SVG](projects/tinvest-devkit-light.svg) |
+| ScopeAnchor | [SVG](projects/scopeanchor-dark.svg) | [SVG](projects/scopeanchor-light.svg) |
+| FlowParity | [SVG](projects/flowparity-dark.svg) | [SVG](projects/flowparity-light.svg) |
+| 21% | [SVG](projects/21percent-dark.svg) | [SVG](projects/21percent-light.svg) |
+
 ## Maintenance
 
 Both README files use the same assets through `picture` and `prefers-color-scheme`; the fallback image is dark. Update both themes consistently, retain text alternatives in the document language, and check readability on narrow screens. Do not embed statistics or unverified claims in graphics.
