@@ -11,7 +11,7 @@ class ProfileTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         for directory in ("", "assets"):
-            for name in (("README", "PORTFOLIO", "AGENTS", "ACTIVITY", "CASES") if not directory else ("README",)):
+            for name in (("README", "PORTFOLIO", "AGENTS", "ACTIVITY", "CASES", "ECOSYSTEM") if not directory else ("README",)):
                 self.write(f"{directory + '/' if directory else ''}{name}.md",
                            f"[English]({name}.en.md)\n\n# Русский\n")
                 self.write(f"{directory + '/' if directory else ''}{name}.en.md",
@@ -28,7 +28,7 @@ class ProfileTests(unittest.TestCase):
                 target = name.replace("README", "PORTFOLIO") if name.startswith("README") else name.replace("PORTFOLIO", "README")
                 f.write(f"\n[Related]({target})\n")
                 suffix = ".en.md" if name.endswith(".en.md") else ".md"
-                f.write(f"\n[Activity](ACTIVITY{suffix}) · [Cases](CASES{suffix})\n")
+                f.write(f"\n[Activity](ACTIVITY{suffix}) · [Cases](CASES{suffix}) · [Ecosystem](ECOSYSTEM{suffix})\n")
                 f.write("\n" + " · ".join(
                     f"[Section {n}](#0{n}--section-{n})" for n in range(1, 6)
                 ) + "\n")
@@ -36,6 +36,27 @@ class ProfileTests(unittest.TestCase):
                     f.write(f"\n## 0{n} / Section {n}\n")
                 f.write(f"\n[Top](#{top.lower()})\n")
 
+        for suffix in (".md", ".en.md"):
+            for name in ("ACTIVITY", "CASES"):
+                with (self.root / (name + suffix)).open("a", encoding="utf-8") as f:
+                    f.write(f"\n[Ecosystem](ECOSYSTEM{suffix})\n")
+            en = suffix == ".en.md"
+            with (self.root / ("ECOSYSTEM" + suffix)).open("a", encoding="utf-8") as f:
+                labels = ("Sashido01", "Engineering tools" if en else "Инструменты разработки",
+                          "Applied projects" if en else "Прикладные проекты",
+                          "TESSERA", "ScopeAnchor", "FlowParity", "YAPLIX", "tinvest-devkit", "21%")
+                f.write("\n" + chr(96)*3 + "mermaid\ngraph TD\n")
+                for node, label in zip("ABCDEFGHI", labels):
+                    f.write(f'    {node}["{label}"]\n')
+                for edge in ("A --> B", "A --> C", "B --> D", "B --> E", "B --> F",
+                             "C --> G", "C --> H", "C --> I"):
+                    f.write(f"    {edge}\n")
+                f.write(chr(96)*3 + "\n")
+                for page in ("README", "PORTFOLIO", "ACTIVITY", "CASES"):
+                    f.write(f"[{page}]({page}{suffix})\n")
+                for project in ("TESSERA", "ScopeAnchor", "FlowParity", "YAPLIX",
+                                "tinvest-devkit", "21percent"):
+                    f.write(f"[{project}](https://github.com/Sashido01/{project})\n")
 
     def write(self, name, content):
         path = self.root / name
@@ -179,6 +200,42 @@ class ProfileTests(unittest.TestCase):
         p.write_text(p.read_text(encoding="utf-8").replace("[Activity](ACTIVITY.md)", ""),
                      encoding="utf-8")
         self.assertTrue(any("missing activity or case studies link" in e for e in self.errors()))
+
+    def test_ecosystem_missing_overview_link(self):
+        p = self.root / "README.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("[Ecosystem](ECOSYSTEM.md)", ""),
+                     encoding="utf-8")
+        self.assertTrue(any("missing ecosystem link" in e for e in self.errors()))
+
+    def test_ecosystem_missing_project(self):
+        p = self.root / "ECOSYSTEM.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("[TESSERA](https://github.com/Sashido01/TESSERA)", ""),
+                     encoding="utf-8")
+        self.assertTrue(any("missing ecosystem project link" in e for e in self.errors()))
+
+    def test_ecosystem_extra_dependency(self):
+        p = self.root / "ECOSYSTEM.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("    C --> I", "    C --> I\n    H --> I"),
+                     encoding="utf-8")
+        self.assertTrue(any("unexpected ecosystem grouping" in e for e in self.errors()))
+
+    def test_ecosystem_mislabeled_project(self):
+        p = self.root / "ECOSYSTEM.en.md"
+        p.write_text(p.read_text(encoding="utf-8").replace('D["TESSERA"]', 'D["ScopeAnchor"]'),
+                     encoding="utf-8")
+        self.assertTrue(any("unexpected ecosystem labels" in e for e in self.errors()))
+
+    def test_ecosystem_labeled_dependency(self):
+        p = self.root / "ECOSYSTEM.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("B --> D", "B -->|runtime| D"),
+                     encoding="utf-8")
+        self.assertTrue(any("unsupported ecosystem graph syntax" in e for e in self.errors()))
+
+    def test_ecosystem_missing_return(self):
+        p = self.root / "ECOSYSTEM.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("[CASES](CASES.md)", ""),
+                     encoding="utf-8")
+        self.assertTrue(any("missing ecosystem return navigation" in e for e in self.errors()))
 
 
 if __name__ == "__main__":
