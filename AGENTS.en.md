@@ -50,3 +50,7 @@ These rules apply only to the `Sashido01/Sashido01` repository. This is a public
 ## Public project identity
 
 - [IDENTITY.md](IDENTITY.md) and [IDENTITY.en.md](IDENTITY.en.md) define the recommended presentation standard, README template, and checklist. Reviews of other repositories are read-only; adoption and license selection require separate approval. Do not add a standard link to the compact README; it is reachable from the full portfolio.
+
+## Engineering research
+
+- [RESEARCH.md](RESEARCH.md) and [RESEARCH.en.md](RESEARCH.en.md) record documented experiments, methods, negative results and limitations. Distinguish measurements, calculations and hypotheses; do not present a report summary as a new run. Pin immutable documents to commit SHAs and mutable records to issue numbers with explicit versions. Link only from the full portfolio; do not add unverified results or private reports.

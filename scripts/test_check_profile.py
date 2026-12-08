@@ -17,7 +17,7 @@ class ProfileTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         for directory in ("", "assets"):
-            for name in (("README", "PORTFOLIO", "AGENTS", "ACTIVITY", "CASES", "ECOSYSTEM", "SHOWCASE", "IDENTITY") if not directory else ("README",)):
+            for name in (("README", "PORTFOLIO", "AGENTS", "ACTIVITY", "CASES", "ECOSYSTEM", "SHOWCASE", "IDENTITY", "RESEARCH") if not directory else ("README",)):
                 self.write(f"{directory + '/' if directory else ''}{name}.md",
                            f"[English]({name}.en.md)\n\n# Русский\n")
                 self.write(f"{directory + '/' if directory else ''}{name}.en.md",
@@ -45,7 +45,9 @@ class ProfileTests(unittest.TestCase):
         for suffix in (".md", ".en.md"):
             for name in ("PORTFOLIO", "AGENTS"):
                 with (self.root / (name + suffix)).open("a", encoding="utf-8") as f:
-                    f.write(f"\n[Identity](IDENTITY{suffix})\n")
+                    f.write(f"\n[Identity](IDENTITY{suffix})\n[Research](RESEARCH{suffix})\n")
+            with (self.root / ("RESEARCH" + suffix)).open("a", encoding="utf-8") as f:
+                f.write(f"\n[Portfolio](PORTFOLIO{suffix})\n[Cases](CASES{suffix})\n")
             with (self.root / ("IDENTITY" + suffix)).open("a", encoding="utf-8") as f:
                 f.write(f"\n[Portfolio](PORTFOLIO{suffix})\n[Visual system](assets/README{suffix})\n")
             for name in ("ACTIVITY", "CASES"):
@@ -329,6 +331,22 @@ class ProfileTests(unittest.TestCase):
         p.write_text(p.read_text(encoding="utf-8").replace("[Visual system](assets/README.en.md)", ""),
                      encoding="utf-8")
         self.assertTrue(any("missing identity return navigation" in e for e in self.errors()))
+
+    def test_research_missing_document(self):
+        (self.root / "RESEARCH.en.md").unlink()
+        self.assertTrue(any("missing required documents" in e for e in self.errors()))
+
+    def test_research_missing_portfolio_link(self):
+        p = self.root / "PORTFOLIO.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("[Research](RESEARCH.md)", ""),
+                     encoding="utf-8")
+        self.assertTrue(any("missing research link" in e for e in self.errors()))
+
+    def test_research_missing_return(self):
+        p = self.root / "RESEARCH.en.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("[Cases](CASES.en.md)", ""),
+                     encoding="utf-8")
+        self.assertTrue(any("missing research return navigation" in e for e in self.errors()))
 
 
 if __name__ == "__main__":
