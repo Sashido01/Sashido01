@@ -22,7 +22,7 @@ I build engineering tools for AI agents, reliable backend applications, and API 
 
 ### TESSERA — AI-agent infrastructure
 
-<a href="https://github.com/Sashido01/TESSERA"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tessera-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tessera-light.svg"><img src="assets/projects/tessera-dark.svg" alt="Repository TESSERA" width="360"></picture></a>
+<a href="https://github.com/Sashido01/TESSERA"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tessera-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tessera-light.svg"><img src="assets/projects/tessera-dark.svg" alt="Repository TESSERA" width="440"></picture></a>
 
 Independent Agent Skills for auditing, microversioning, Git/CI, and safe project cleanup.
 
@@ -34,7 +34,7 @@ Independent Agent Skills for auditing, microversioning, Git/CI, and safe project
 
 ### YAPLIX — AI game generation
 
-<a href="https://github.com/Sashido01/YAPLIX"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/yaplix-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/yaplix-light.svg"><img src="assets/projects/yaplix-dark.svg" alt="Repository YAPLIX" width="360"></picture></a>
+<a href="https://github.com/Sashido01/YAPLIX"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/yaplix-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/yaplix-light.svg"><img src="assets/projects/yaplix-dark.svg" alt="Repository YAPLIX" width="440"></picture></a>
 
 A team project for the 2026 IT Sprint hackathon. Lead developer and integrator: HTML5 game generation, backend, version storage, and standalone export.
 
@@ -46,7 +46,7 @@ A team project for the 2026 IT Sprint hackathon. Lead developer and integrator: 
 
 ### tinvest-devkit — financial APIs
 
-<a href="https://github.com/Sashido01/tinvest-devkit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tinvest-devkit-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tinvest-devkit-light.svg"><img src="assets/projects/tinvest-devkit-dark.svg" alt="Repository tinvest-devkit" width="360"></picture></a>
+<a href="https://github.com/Sashido01/tinvest-devkit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tinvest-devkit-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tinvest-devkit-light.svg"><img src="assets/projects/tinvest-devkit-dark.svg" alt="Repository tinvest-devkit" width="440"></picture></a>
 
 Read-only Python tooling for the T-Invest API: exact arithmetic, account-scope validation, bounded pagination, and a CLI.
 

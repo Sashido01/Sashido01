@@ -28,7 +28,7 @@ Both files are editable static 1000 × 240 SVGs, without scripts, external fonts
 
 ## Project cards
 
-Six cards in `projects/` link directly to the respective public repositories. Each has a dark and light SVG variant, 440 × 112. Project names are not translated; text alternatives are localized in the overview and full portfolio pages. The geometric icons are original, with no third-party logos. Three flagship cards are integrated into outcome blocks on the overview; the six-card grid remains in the full portfolio. Graphics do not replace text and evidence.
+Six cards in `projects/` link directly to the respective public repositories. Each has a dark and light SVG variant, 440 × 112. Project names are not translated; text alternatives are localized in the overview and full portfolio pages. The geometric icons are original, with no third-party logos. Three flagship cards are integrated into outcome blocks on the overview; the six-card grid remains in the full portfolio. Graphics do not replace text and evidence. The flagship cards use distinct geometric motifs: TESSERA's modular grid, YAPLIX's pixel form, and tinvest-devkit's symbolic financial data line (not an actual price chart). Short technical subtitles are shared across languages. TESSERA has an accent border; overview cards are 440 px wide and scale through GitHub. Essential information and limitations remain in text even at narrow image widths.
 
 | Project | Dark theme | Light theme |
 | --- | --- | --- |
