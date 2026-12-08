@@ -12,8 +12,8 @@ from urllib.error import HTTPError, URLError
 MD_LINK = re.compile(r'\[[^\]\n]+\]\(([^)\s]+)\)')
 HTML_LINK = re.compile(r'\b(?:href|src|srcset)="([^"]+)"')
 HEADING = re.compile(r'^(#{1,6})\s+', re.M)
-ANCHOR = re.compile(r'^<a name="([a-z][a-z0-9-]*)"></a>[ \t]*$', re.M)
-ANCHOR_PREFIX = "portfolio-"
+TOP_HEADING = re.compile(r'^# ([^\n]+)$', re.M)
+SECTION_HEADING = re.compile(r'^## (0[1-5]) / ([^\n]+)$', re.M)
 HOSTS = {"github.com", "docs.github.com"}
 
 
@@ -37,22 +37,43 @@ def safe_external(url):
             and not p.query and not p.fragment)
 
 
-def anchors(text):
-    """Recognize explicitly named navigation anchors, not inferred heading slugs."""
-    names = ANCHOR.findall(text)
-    if len(names) != len(set(names)):
-        raise ValueError("duplicate named anchor")
-    if any(not name.startswith(ANCHOR_PREFIX) for name in names):
-        raise ValueError("unsupported named anchor")
-    return names
+def heading_slug(title):
+    """GitHub heading slugs for this profile's plain numbered headings."""
+    if not re.fullmatch(r'[\w /-]+', title):
+        raise ValueError("unsupported navigation heading")
+    return title.lower().replace(" ", "-").replace("/", "")
 
 
-def fragment_target(text, link):
-    if not re.fullmatch(r'#[a-z][a-z0-9-]*', link):
-        raise ValueError("unsupported fragment")
-    if link[1:] not in anchors(text):
-        raise ValueError("missing named anchor")
-    return link
+def navigation_targets(text):
+    """Map real Markdown headings to language-neutral section identities."""
+    top = TOP_HEADING.findall(text)
+    sections = SECTION_HEADING.findall(text)
+    if len(top) != 1 or [n for n, _ in sections] != ["01", "02", "03", "04", "05"]:
+        raise ValueError("missing, duplicate or reordered navigation heading")
+    slugs = [heading_slug(f"{number} / {title}") for number, title in sections]
+    slugs.append(heading_slug(top[0]))
+    if len(slugs) != len(set(slugs)):
+        raise ValueError("duplicate navigation heading slug")
+    return dict(zip(("#" + slug for slug in slugs),
+                    ("#section-01", "#section-02", "#section-03",
+                     "#section-04", "#section-05", "#top")))
+
+
+def fragment_target(targets, link):
+    if link not in targets:
+        raise ValueError("missing navigation heading")
+    return targets[link]
+
+
+def validate_navigation(text):
+    if re.search(r'<a\s+name=["\']portfolio-', text, re.I):
+        raise ValueError("legacy navigation anchor")
+    targets = navigation_targets(text)
+    fragments = [link for link in links(text) if link.startswith("#")]
+    mapped = [fragment_target(targets, link) for link in fragments]
+    if mapped != list(targets.values()):
+        raise ValueError("navigation must link to five sections in order and return to top")
+    return targets
 
 
 def internal(root, document, link):
@@ -121,14 +142,16 @@ def validate(root):
             body = doc.read_text(encoding="utf-8")
             texts[doc] = body
             normalized = []
-            try:
-                anchors(body)
-            except ValueError as exc:
-                errors.append(f"{doc.relative_to(root)}: {exc}")
+            fragments = {}
+            if doc in (root / "README.md", root / "README.en.md"):
+                try:
+                    fragments = validate_navigation(body)
+                except ValueError as exc:
+                    errors.append(f"{doc.relative_to(root)}: {exc}")
             for link in links(body):
                 try:
                     if link.startswith("#"):
-                        normalized.append(fragment_target(body, link))
+                        normalized.append(fragment_target(fragments, link))
                     elif urlsplit(link).scheme:
                         if not safe_external(link):
                             raise ValueError("unsupported external URL")
@@ -156,8 +179,6 @@ def validate(root):
             if targets[doc] != targets[other]:
                 errors.append(f"{doc.relative_to(root)}: link targets differ")
             try:
-                if anchors(body) != anchors(texts[other]):
-                    errors.append(f"{doc.relative_to(root)}: named anchors differ")
                 if graph(body) != graph(texts[other]):
                     errors.append(f"{doc.relative_to(root)}: Mermaid topology differs")
             except ValueError:

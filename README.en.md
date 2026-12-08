@@ -14,9 +14,7 @@ I build engineering tools for AI agents, backend applications, and API integrati
 
 **My approach — from the problem and architecture to a working solution and verifiable results.**
 
-<a name="portfolio-top"></a>
-
-**Navigation:** [Featured projects](#portfolio-featured) · [Other projects](#portfolio-other) · [Competencies](#portfolio-competencies) · [Engineering approach](#portfolio-principles) · [Statistics](#portfolio-statistics)
+**Navigation:** [Featured projects](#01--featured-projects) · [Other projects](#02--other-public-projects) · [Competencies](#03--engineering-competencies) · [Engineering approach](#04--engineering-principles) · [Statistics](#05--public-portfolio-in-numbers)
 
 ---
 
@@ -36,8 +34,6 @@ I build engineering tools for AI agents, backend applications, and API integrati
 </table>
 
 Select a card to open its repository. Project details are below.
-
-<a name="portfolio-featured"></a>
 
 ## 01 / Featured projects
 
@@ -78,8 +74,6 @@ Reusable Python tooling for integrating with the T-Invest API **strictly in read
 
 ---
 
-<a name="portfolio-other"></a>
-
 ## 02 / Other public projects
 
 ### [ScopeAnchor](https://github.com/Sashido01/ScopeAnchor) — structured engineering tasks
@@ -98,8 +92,6 @@ An educational portal for School 21: lectures, financial calculators, learning c
 
 ---
 
-<a name="portfolio-competencies"></a>
-
 ## 03 / Engineering competencies
 
 I consider technologies in the context of the problems they solve. The examples below are linked to public projects and their technical documentation.
@@ -112,8 +104,6 @@ I consider technologies in the context of the problems they solve. The examples 
 | **Testing and UX acceptance**<br>pytest · Playwright · Node.js | Sandboxed browser checks, regression tests, and documented acceptance criteria. [YAPLIX verification](https://github.com/Sashido01/YAPLIX/blob/main/docs/submission-verification.md) · [FlowParity](https://github.com/Sashido01/FlowParity) |
 | **Interactive applications**<br>JavaScript · HTML5 · Canvas/WebGL | Browser games, standalone HTML export, financial calculators, and learning scenarios. [YAPLIX](https://github.com/Sashido01/YAPLIX) · [21%](https://github.com/Sashido01/21percent/blob/main/docs/ECOSYSTEM.md) |
 | **Engineering workflows**<br>Git · GitHub Actions · Linux · Bash · CLI | Automated checks, microversioning, reproducible packaging, and installation workflows. [TESSERA build](https://github.com/Sashido01/TESSERA/blob/main/docs/TRUSTED_BUILD.md) · [YAPLIX](https://github.com/Sashido01/YAPLIX) |
-
-<a name="portfolio-principles"></a>
 
 ## 04 / Engineering principles
 
@@ -150,8 +140,6 @@ I continue to develop my practice in DevOps/SRE, CI/CD, and Linux operations.
 
 ---
 
-<a name="portfolio-statistics"></a>
-
 <!-- public-stats:start -->
 ## 05 / Public portfolio in numbers
 
@@ -171,6 +159,6 @@ Source: public GitHub REST API, featured projects only. Refresh checked weekly. 
 
 ---
 
-[Back to portfolio navigation](#portfolio-top)
+[Back to portfolio navigation](#engineering-portfolio)
 
 *Only public projects are featured in this portfolio. Implementation details, current status, and attribution are available in the corresponding repositories.*
