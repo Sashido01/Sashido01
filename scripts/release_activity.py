@@ -4,9 +4,9 @@ import json
 import re
 from datetime import datetime
 from pathlib import Path
-from urllib.request import ProxyHandler, Request, build_opener
+from urllib.request import ProxyHandler, build_opener
 
-from public_stats import OWNER, PROJECTS, NoRedirect
+from public_stats import OWNER, PROJECTS, NoRedirect, public_request
 
 LIMIT = 8
 PER_PROJECT = 10
@@ -73,14 +73,11 @@ def normalize(project, payload):
     return rows
 
 
-def collect():
+def collect(token=None):
     opener = build_opener(ProxyHandler({}), NoRedirect())
     rows = []
     for project in PROJECTS:
-        request = Request(
-            f"https://api.github.com/repos/{OWNER}/{project}/releases?per_page={PER_PROJECT}",
-            headers={"Accept": "application/vnd.github+json",
-                     "User-Agent": "Sashido01-release-activity"})
+        request = public_request(project, releases=True, token=token)
         with opener.open(request, timeout=10) as response:
             if response.status != 200:
                 raise ValueError("unexpected release HTTP status")
