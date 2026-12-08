@@ -1,0 +1,32 @@
+[
+  {
+    "name": "TESSERA",
+    "language": "Python",
+    "last_push_utc": "2026-12-08"
+  },
+  {
+    "name": "YAPLIX",
+    "language": "TypeScript",
+    "last_push_utc": "2026-11-06"
+  },
+  {
+    "name": "tinvest-devkit",
+    "language": "Python",
+    "last_push_utc": "2026-11-30"
+  },
+  {
+    "name": "ScopeAnchor",
+    "language": "Python",
+    "last_push_utc": "2026-11-02"
+  },
+  {
+    "name": "FlowParity",
+    "language": "Python",
+    "last_push_utc": "2026-11-02"
+  },
+  {
+    "name": "21percent",
+    "language": "Python",
+    "last_push_utc": "2026-12-08"
+  }
+]

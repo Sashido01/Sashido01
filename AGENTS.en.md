@@ -30,3 +30,8 @@ These rules apply only to the `Sashido01/Sashido01` repository. This is a public
 - `python3 -B scripts/check_profile.py` checks language pairs, structure, file links, Mermaid topology, and static SVGs. `python3 -B -m unittest discover -s scripts -p 'test_*.py' -v` runs validator tests.
 - GitHub Actions runs checks on push, PR and manually; external HTTP links are checked on main, manually and weekly. Allowed public URLs are HTTPS on github.com and docs.github.com without query/fragment; new link formats require explicit validator and test updates. A network failure means unverified availability, not proof of a broken link.
 - Automated checks do not replace semantic review, fact-checking, or visual acceptance.
+
+## Public statistics
+
+- `data/public-projects.json` is the metadata snapshot of the six featured public projects; `scripts/public_stats.py` checks both generated README blocks. `--refresh` retrieves only public GitHub REST API metadata without a token and updates both blocks from one snapshot. Do not edit generated blocks manually.
+- Refresh on main pushes, manual runs and the weekly schedule; only trusted main after successful checks may publish changed data as `github-actions[bot]`. Writes are limited to the two READMEs and JSON, with no force push. Do not publish a new snapshot on API failure or create a commit when unchanged. Do not expose private repositories or interpret push dates or primary languages as personal contribution ratings.
