@@ -15,6 +15,8 @@ HEADING = re.compile(r'^(#{1,6})\s+', re.M)
 TOP_HEADING = re.compile(r'^# ([^\n]+)$', re.M)
 SECTION_HEADING = re.compile(r'^## (0[1-5]) / ([^\n]+)$', re.M)
 HOSTS = {"github.com", "docs.github.com"}
+OVERVIEWS = {"README.md": "PORTFOLIO.md", "README.en.md": "PORTFOLIO.en.md"}
+PORTFOLIOS = set(OVERVIEWS) | set(OVERVIEWS.values())
 
 
 def links(text):
@@ -76,6 +78,28 @@ def validate_navigation(text):
     return targets
 
 
+def validate_portfolio_page(text, name):
+    """Keep the landing pages compact and the detailed pages reachable."""
+    levels = [len(h) for h in HEADING.findall(text)]
+    if not levels or levels[0] != 1 or any(b > a + 1 for a, b in zip(levels, levels[1:])):
+        raise ValueError("skipped heading level")
+    if name in OVERVIEWS:
+        if OVERVIEWS[name] not in links(text):
+            raise ValueError("missing full portfolio link")
+        if "<!-- public-stats:" in text or "<table>" in text or graph(text):
+            raise ValueError("long-form content belongs in full portfolio")
+        if len(re.findall(r'<picture>[\s\S]*?</picture>', text)) > 4:
+            raise ValueError("overview has too many graphic blocks")
+        visible = re.sub(r"<[^>]*>", " ", text)
+        visible = re.sub(r"https?://[^\s)]+", "", visible)
+        if len(re.findall(r"\b\w+(?:[-']\w+)*\b", visible)) > 450:
+            raise ValueError("overview exceeds 450-word budget")
+    else:
+        overview = next(k for k, v in OVERVIEWS.items() if v == name)
+        if overview not in links(text):
+            raise ValueError("missing overview return link")
+
+
 def internal(root, document, link):
     p = urlsplit(link)
     if p.scheme or p.netloc or p.query or p.fragment or not p.path:
@@ -130,8 +154,8 @@ def validate(root):
     errors, external, referenced = [], set(), set()
     docs = sorted(p for p in root.rglob("*.md")
                   if not any(x.startswith(".") for x in p.relative_to(root).parts))
-    required = {"README.md", "README.en.md", "AGENTS.md", "AGENTS.en.md",
-                "assets/README.md", "assets/README.en.md"}
+    required = PORTFOLIOS | {"AGENTS.md", "AGENTS.en.md",
+                            "assets/README.md", "assets/README.en.md"}
     if not required <= {p.relative_to(root).as_posix() for p in docs}:
         errors.append("missing required documents")
     texts, targets = {}, {}
@@ -143,9 +167,10 @@ def validate(root):
             texts[doc] = body
             normalized = []
             fragments = {}
-            if doc in (root / "README.md", root / "README.en.md"):
+            if doc.relative_to(root).as_posix() in PORTFOLIOS:
                 try:
                     fragments = validate_navigation(body)
+                    validate_portfolio_page(body, doc.name)
                 except ValueError as exc:
                     errors.append(f"{doc.relative_to(root)}: {exc}")
             for link in links(body):
@@ -199,7 +224,7 @@ def validate(root):
                     raise ValueError("missing theme counterpart")
         except (OSError, ET.ParseError, ValueError) as exc:
             errors.append(f"{relative}: {exc}")
-    for name in ("README.md", "README.en.md"):
+    for name in sorted(PORTFOLIOS):
         doc = root / name
         if doc in texts:
             pictures = re.findall(r'<picture>([\s\S]*?)</picture>', texts[doc])

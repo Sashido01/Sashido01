@@ -19,7 +19,7 @@ class PublicStatsTests(unittest.TestCase):
         self.rows = sample()
         (self.root / "data").mkdir()
         (self.root / stats.SNAPSHOT).write_text(stats.snapshot_text(self.rows), encoding="utf-8")
-        for path, ru in (("README.md", True), ("README.en.md", False)):
+        for path, ru in (("PORTFOLIO.md", True), ("PORTFOLIO.en.md", False)):
             (self.root / path).write_text("Before\n" + stats.render(self.rows, ru) + "\nAfter\n",
                                           encoding="utf-8")
 
@@ -33,9 +33,9 @@ class PublicStatsTests(unittest.TestCase):
     def test_update(self):
         self.rows[0]["last_push_utc"] = "2026-02-01"
         with patch.object(stats, "collect", return_value=self.rows):
-            self.assertEqual(set(stats.refresh(self.root)), {stats.SNAPSHOT, "README.md", "README.en.md"})
+            self.assertEqual(set(stats.refresh(self.root)), {stats.SNAPSHOT, "PORTFOLIO.md", "PORTFOLIO.en.md"})
         self.assertEqual(stats.check(self.root), 6)
-        for name in ("README.md", "README.en.md"):
+        for name in ("PORTFOLIO.md", "PORTFOLIO.en.md"):
             self.assertTrue((self.root / name).read_text(encoding="utf-8").endswith("\nAfter\n"))
 
     def test_failure_preserves(self):
@@ -71,7 +71,7 @@ class PublicStatsTests(unittest.TestCase):
             stats.validate_rows(self.rows[:-1])
 
     def test_stale_block(self):
-        path = self.root / "README.md"
+        path = self.root / "PORTFOLIO.md"
         path.write_text(path.read_text(encoding="utf-8").replace("2026-01-01", "2026-02-01"),
                         encoding="utf-8")
         with self.assertRaises(ValueError):
@@ -85,6 +85,15 @@ class PublicStatsTests(unittest.TestCase):
         self.rows[0]["language"] = None
         self.assertIn("Unclassified: 1", stats.render(self.rows, False))
         self.assertIn("Не определён: 1", stats.render(self.rows, True))
+
+    def test_overview_untouched(self):
+        for name in ("README.md", "README.en.md"):
+            (self.root / name).write_text("Overview only\n", encoding="utf-8")
+        self.rows[0]["last_push_utc"] = "2026-02-01"
+        with patch.object(stats, "collect", return_value=self.rows):
+            self.assertEqual(set(stats.refresh(self.root)), {stats.SNAPSHOT, "PORTFOLIO.md", "PORTFOLIO.en.md"})
+        for name in ("README.md", "README.en.md"):
+            self.assertEqual((self.root / name).read_text(encoding="utf-8"), "Overview only\n")
 
 
 if __name__ == "__main__":

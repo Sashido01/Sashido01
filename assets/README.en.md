@@ -28,7 +28,7 @@ Both files are editable static 1000 × 240 SVGs, without scripts, external fonts
 
 ## Project cards
 
-Six cards in `projects/` link directly to the respective public repositories. Each has a dark and light SVG variant, 440 × 112. Project names are not translated; text alternatives are localized in the main README files. The geometric icons are original, with no third-party logos. The two-column grid does not replace the text links and detailed descriptions below.
+Six cards in `projects/` link directly to the respective public repositories. Each has a dark and light SVG variant, 440 × 112. Project names are not translated; text alternatives are localized in the overview and full portfolio pages. The geometric icons are original, with no third-party logos. Three flagship cards are integrated into outcome blocks on the overview; the six-card grid remains in the full portfolio. Graphics do not replace text and evidence.
 
 | Project | Dark theme | Light theme |
 | --- | --- | --- |
@@ -41,6 +41,6 @@ Six cards in `projects/` link directly to the respective public repositories. Ea
 
 ## Maintenance
 
-Both README files use the same assets through `picture` and `prefers-color-scheme`; the fallback image is dark. Update both themes consistently, retain text alternatives in the document language, and check readability on narrow screens. Do not embed statistics or unverified claims in graphics.
+The overview and full portfolio pages use the same assets through `picture` and `prefers-color-scheme`; the fallback image is dark. Update both themes consistently, retain text alternatives in the document language, and check readability on narrow screens. Do not embed statistics or unverified claims in graphics.
 
 Mechanism support: [GitHub documentation](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github).
