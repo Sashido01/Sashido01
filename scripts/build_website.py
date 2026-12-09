@@ -14,9 +14,9 @@ import public_stats as projects
 import release_activity as releases
 
 ROOT = Path(__file__).resolve().parents[1]
-GITHUB = "https://github.com/Sashido01"
-PROFILE = GITHUB + "/Sashido01"
-PUBLIC = "https://sashido01.github.io/Sashido01/"
+GITHUB = "https://github.com/TalonSQU"
+PROFILE = GITHUB + "/TalonSQU"
+PUBLIC = "https://talonsqu.github.io/TalonSQU/"
 SLUGS = dict(zip(projects.PROJECTS, ("tessera", "yaplix", "tinvest-devkit",
                                     "scopeanchor", "flowparity", "21percent")))
 ASSETS = ("profile-dark.svg", "profile-light.svg") + tuple(
@@ -178,7 +178,7 @@ def render(lang, rows, activity):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{e(c["lead"])}">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Sashido01 — {e(c["title"])}</title>
+<title>TalonSQU — {e(c["title"])}</title>
 <link rel="alternate" hreflang="{other_lang}" href="{other}">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js" defer></script>
@@ -186,7 +186,7 @@ def render(lang, rows, activity):
 <body id="top">
 <a class="skip" href="#main">{e(c["skip"])}</a>
 <header><div class="wrap top">
-<a class="brand" href="#top"><span aria-hidden="true">◈</span>Sashido01</a>
+<a class="brand" href="#top"><span aria-hidden="true">◈</span>TalonSQU</a>
 <nav aria-label="{e('Навигация' if lang == 'ru' else 'Navigation')}">{nav}</nav>
 <div class="controls"><a href="{other}" hreflang="{other_lang}" lang="{other_lang}">{e(c["language"])}</a>
 <button class="theme" type="button" data-theme-toggle data-label-light="{e(c["light"])}" data-label-dark="{e(c["dark"])}" hidden>{e(c["light"])}</button></div>
@@ -196,7 +196,7 @@ def render(lang, rows, activity):
 <p class="eyebrow">Software Developer / AI Engineering / Backend</p>
 <h1>{e(c["title"])}</h1><p class="lead">{e(c["lead"])}</p>
 <div class="actions">{anchor("#projects", c["primary"], "button primary")}{anchor(GITHUB, c["secondary"], "button")}</div>
-</div><div class="identity">{picture("profile", "Sashido01 — Engineering portfolio")}<div class="system">{system}</div></div></section>
+</div><div class="identity">{picture("profile", "TalonSQU — Engineering portfolio")}<div class="system">{system}</div></div></section>
 <div class="metrics">{metrics}</div>
 <section class="section" id="projects"><p class="eyebrow">01 / Engineering showcase</p><h2>{e(c["featured"])}</h2>
 <p class="section-intro">{e(c["projects_intro"])}</p><div class="grid">{"".join(cards[:3])}</div>
@@ -208,7 +208,7 @@ def render(lang, rows, activity):
 <p>{anchor(doc_url("ACTIVITY", lang), c["activity_link"])}</p><p class="note">{e(c["note"])}</p></section>
 <section class="section"><p class="eyebrow">04 / Engineering principles</p><h2>{e(c["principles_title"])}</h2>
 <div class="principles">{principles}</div></section>
-</main><footer><div class="wrap foot"><span>Sashido01 · AI Engineering / Backend / Automation</span>
+</main><footer><div class="wrap foot"><span>TalonSQU · AI Engineering / Backend / Automation</span>
 <span>{anchor(PROFILE, c["source"])} · {anchor("#top", c["top"])}</span></div></footer>
 </body></html>
 """
@@ -318,7 +318,7 @@ def verify_public(root, source):
     for attempt in range(6):
         try:
             for name, data in sorted(outputs.items()):
-                req = Request(PUBLIC + name, headers={"User-Agent": "Sashido01-portfolio-verifier",
+                req = Request(PUBLIC + name, headers={"User-Agent": "TalonSQU-portfolio-verifier",
                                                        "Cache-Control": "no-cache"})
                 with opener.open(req, timeout=10) as response:
                     if response.status != 200 or response.read(len(data) + 1) != data:

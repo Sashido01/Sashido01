@@ -10,33 +10,33 @@
 
 **1. Формулировка идеи и выбор модели.**
 
-<img src="https://raw.githubusercontent.com/Sashido01/YAPLIX/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/images/create-desktop.png" alt="YAPLIX: поле идеи игры и выбранная модель Ollama Cloud; до генерации" width="800">
+<img src="https://raw.githubusercontent.com/TalonSQU/YAPLIX/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/images/create-desktop.png" alt="YAPLIX: поле идеи игры и выбранная модель Ollama Cloud; до генерации" width="800">
 
 **2. Запущенная игра «Лови звёзды».**
 
-<img src="https://raw.githubusercontent.com/Sashido01/YAPLIX/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/images/gameplay-desktop.png" alt="YAPLIX: сгенерированная игра с управляемой корзиной, счётом и паузой" width="800">
+<img src="https://raw.githubusercontent.com/TalonSQU/YAPLIX/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/images/gameplay-desktop.png" alt="YAPLIX: сгенерированная игра с управляемой корзиной, счётом и паузой" width="800">
 
 **3. Библиотека сохранённых игр на узком экране.**
 
-<img src="https://raw.githubusercontent.com/Sashido01/YAPLIX/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/images/library-mobile-390.png" alt="YAPLIX: библиотека сохранённых игр и нижняя навигация в viewport 390 на 844" width="390">
+<img src="https://raw.githubusercontent.com/TalonSQU/YAPLIX/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/images/library-mobile-390.png" alt="YAPLIX: библиотека сохранённых игр и нижняя навигация в viewport 390 на 844" width="390">
 
 Согласно первичному README, снимки получены в Ubuntu Lite v0.0.1 в изолированном браузерном профиле, игра создана реальным запросом к Ollama Cloud, запуск и управление клавиатурой проверены. Мобильный кадр — viewport 390 × 844, не физический телефон. Статус технической проверки не означает, что механика, победа или поражение подтверждены.
 
-[Оригинал демонстрации и инструкции](https://github.com/Sashido01/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/README.md) · [Авторство](https://github.com/Sashido01/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/AUTHORS.md) · [Релизы](https://github.com/Sashido01/YAPLIX/releases)
+[Оригинал демонстрации и инструкции](https://github.com/TalonSQU/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/README.md) · [Авторство](https://github.com/TalonSQU/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/AUTHORS.md) · [Релизы](https://github.com/TalonSQU/YAPLIX/releases)
 
 ## 21% — опубликованный образовательный портал
 
-[Открыть портал финансового клуба](https://sashido01.github.io/21percent/)
+[Открыть портал финансового клуба](https://talonsqu.github.io/21percent/)
 
 Каталог лекций, финансовые калькуляторы и учебные сценарии. В отчёте о выпуске 0.1.0 подтверждены семь инструментов практикума, обе темы и принятый каркас S1. Это работающий публичный сайт, а не утверждение о готовности всех модулей: реальные сделки, рейтинги, закрытый доступ и клиентский запуск Telegram-бота не подтверждены этим релизом.
 
-[Контроль готовности 0.1.0](https://github.com/Sashido01/21percent/blob/182766ffb346aeffff685908f0f3b3fa1dbea5a7/docs/RELEASE_010.md) · [Описание экосистемы](https://github.com/Sashido01/21percent/blob/182766ffb346aeffff685908f0f3b3fa1dbea5a7/docs/ECOSYSTEM.md) · [Опубликованный релиз](https://github.com/Sashido01/21percent/releases/tag/v0.1.0)
+[Контроль готовности 0.1.0](https://github.com/TalonSQU/21percent/blob/182766ffb346aeffff685908f0f3b3fa1dbea5a7/docs/RELEASE_010.md) · [Описание экосистемы](https://github.com/TalonSQU/21percent/blob/182766ffb346aeffff685908f0f3b3fa1dbea5a7/docs/ECOSYSTEM.md) · [Опубликованный релиз](https://github.com/TalonSQU/21percent/releases/tag/v0.1.0)
 
 ## TESSERA — каталог и доверенная сборка
 
 Вместо вымышленного интерфейса — машиночитаемый каталог четырёх независимых навыков с отдельными версиями и точными refs: Microversion Release, Project Audit, Project Cleanup и Repository Workflow.
 
-[Открыть CATALOG.json](https://github.com/Sashido01/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/CATALOG.json) · [Документированный процесс и ограничения](https://github.com/Sashido01/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/docs/AGENT_PILOT.md) · [Историческая проверка подписывающей сборки v0.0.21](https://github.com/Sashido01/TESSERA/actions/runs/45348928593)
+[Открыть CATALOG.json](https://github.com/TalonSQU/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/CATALOG.json) · [Документированный процесс и ограничения](https://github.com/TalonSQU/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/docs/AGENT_PILOT.md) · [Историческая проверка подписывающей сборки v0.0.21](https://github.com/TalonSQU/TESSERA/actions/runs/45348928593)
 
 Каталог описывает содержимое, не подтверждает автоматическую активацию; успешная сборка конкретного тега не заменяет продуктовый релиз.
 
@@ -44,7 +44,7 @@
 
 Опубликованный Python-пример создаёт read-only клиент из настроек, вызывает `get_accounts()` и выводит идентификатор, имя и статус каждого счёта. В профиле не публикуются реальные ответы API, токены или персональные финансовые данные.
 
-[Пример accounts.py](https://github.com/Sashido01/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/examples/accounts.py) · [Границы безопасности](https://github.com/Sashido01/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/docs/SECURITY.md) · [CI на Windows и Ubuntu](https://github.com/Sashido01/tinvest-devkit/actions/runs/41541475722)
+[Пример accounts.py](https://github.com/TalonSQU/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/examples/accounts.py) · [Границы безопасности](https://github.com/TalonSQU/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/docs/SECURITY.md) · [CI на Windows и Ubuntu](https://github.com/TalonSQU/tinvest-devkit/actions/runs/41541475722)
 
 Это демонстрация исходного кода; CI не доказывает проверку реального брокерского счёта.
 
@@ -52,7 +52,7 @@
 
 Пример исправления ошибки экспорта превращает запрос в контракт: цель, область, исключения, инварианты, критерии, тесты, условия остановки и отчёт.
 
-[Готовый пример задания](https://github.com/Sashido01/ScopeAnchor/blob/cf03dd8a7f68d4409194e3574816f955b930fdb6/examples/complete-task.md)
+[Готовый пример задания](https://github.com/TalonSQU/ScopeAnchor/blob/cf03dd8a7f68d4409194e3574816f955b930fdb6/examples/complete-task.md)
 
 Пример показывает структуру контракта, а не фактическое выполнение ремонта или автоматический вызов навыка.
 
@@ -60,7 +60,7 @@
 
 Синтетический CSV-пример демонстрирует описание сценария и связь с проверками: заголовок и одна строка с Unicode-текстом.
 
-[Описание синтетической fixture](https://github.com/Sashido01/FlowParity/blob/4dabbb1b865869e833ef3a4fcb28dd06fb3d94c5/examples/demo-spec.md) · [Машиночитаемый пример](https://github.com/Sashido01/FlowParity/blob/4dabbb1b865869e833ef3a4fcb28dd06fb3d94c5/examples/demo.json)
+[Описание синтетической fixture](https://github.com/TalonSQU/FlowParity/blob/4dabbb1b865869e833ef3a4fcb28dd06fb3d94c5/examples/demo-spec.md) · [Машиночитаемый пример](https://github.com/TalonSQU/FlowParity/blob/4dabbb1b865869e833ef3a4fcb28dd06fb3d94c5/examples/demo.json)
 
 Это локальный демонстрационный пример схемы, не внешний продукт и не доказательство реального тестирования другого приложения.
 

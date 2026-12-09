@@ -7,7 +7,7 @@ from datetime import date, datetime
 from pathlib import Path
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
-OWNER = "Sashido01"
+OWNER = "TalonSQU"
 PROJECTS = ("TESSERA", "YAPLIX", "tinvest-devkit", "ScopeAnchor", "FlowParity", "21percent")
 START = "<!-- public-stats:start -->"
 END = "<!-- public-stats:end -->"
@@ -54,7 +54,7 @@ def public_request(project, *, releases=False, token=None):
         raise ValueError("unexpected project")
     suffix = "/releases?per_page=10" if releases else ""
     headers = {"Accept": "application/vnd.github+json",
-               "User-Agent": "Sashido01-public-portfolio"}
+               "User-Agent": "TalonSQU-public-portfolio"}
     if token:
         headers["Authorization"] = "Bearer " + token
     return Request(f"https://api.github.com/repos/{OWNER}/{project}{suffix}",

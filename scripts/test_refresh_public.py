@@ -38,7 +38,7 @@ class RefreshTests(unittest.TestCase):
     def test_request_scope_and_authentication(self):
         req = projects.public_request("YAPLIX", releases=True, token="test-token")
         self.assertEqual(req.full_url,
-                         "https://api.github.com/repos/Sashido01/YAPLIX/releases?per_page=10")
+                         "https://api.github.com/repos/TalonSQU/YAPLIX/releases?per_page=10")
         self.assertEqual(req.get_method(), "GET")
         self.assertEqual(req.get_header("Authorization"), "Bearer test-token")
         self.assertIsNone(projects.public_request("YAPLIX").get_header("Authorization"))

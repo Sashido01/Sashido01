@@ -10,7 +10,7 @@ Six public projects share an engineering approach while addressing different pro
 
 ```mermaid
 graph TD
-    A["Sashido01"]
+    A["TalonSQU"]
     B["Engineering tools"]
     C["Applied projects"]
     D["TESSERA"]
@@ -35,17 +35,17 @@ graph TD
 
 | Project | Engineering problem |
 | --- | --- |
-| [TESSERA](https://github.com/Sashido01/TESSERA) | Portable Agent Skills: auditing, microversioning, Git/CI, and safe cleanup. |
-| [ScopeAnchor](https://github.com/Sashido01/ScopeAnchor) | Formalizing goals, task scope, acceptance criteria, and stop conditions. |
-| [FlowParity](https://github.com/Sashido01/FlowParity) | Functional analysis, user journeys, and recording UX acceptance evidence. |
+| [TESSERA](https://github.com/TalonSQU/TESSERA) | Portable Agent Skills: auditing, microversioning, Git/CI, and safe cleanup. |
+| [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) | Formalizing goals, task scope, acceptance criteria, and stop conditions. |
+| [FlowParity](https://github.com/TalonSQU/FlowParity) | Functional analysis, user journeys, and recording UX acceptance evidence. |
 
 **Applied projects**
 
 | Project | Engineering problem |
 | --- | --- |
-| [YAPLIX](https://github.com/Sashido01/YAPLIX) | AI-assisted HTML5 game generation, isolated verification, and version storage. |
-| [tinvest-devkit](https://github.com/Sashido01/tinvest-devkit) | Reusable read-only financial API client, account-scope validation, and bounded pagination. |
-| [21%](https://github.com/Sashido01/21percent) | Finance club learning portal: materials, calculators, and learning scenarios; some modules are still under development. |
+| [YAPLIX](https://github.com/TalonSQU/YAPLIX) | AI-assisted HTML5 game generation, isolated verification, and version storage. |
+| [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) | Reusable read-only financial API client, account-scope validation, and bounded pagination. |
+| [21%](https://github.com/TalonSQU/21percent) | Finance club learning portal: materials, calculators, and learning scenarios; some modules are still under development. |
 
 ## Shared engineering approach
 

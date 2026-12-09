@@ -10,7 +10,7 @@
 
 ```mermaid
 graph TD
-    A["Sashido01"]
+    A["TalonSQU"]
     B["Инструменты разработки"]
     C["Прикладные проекты"]
     D["TESSERA"]
@@ -35,17 +35,17 @@ graph TD
 
 | Проект | Инженерная задача |
 | --- | --- |
-| [TESSERA](https://github.com/Sashido01/TESSERA) | Переносимые Agent Skills: аудит, микроверсионирование, Git/CI и безопасная очистка. |
-| [ScopeAnchor](https://github.com/Sashido01/ScopeAnchor) | Формализация цели, границ задачи, критериев приёмки и условий остановки. |
-| [FlowParity](https://github.com/Sashido01/FlowParity) | Функциональный анализ, описание пользовательских сценариев и фиксация доказательств UX-приёмки. |
+| [TESSERA](https://github.com/TalonSQU/TESSERA) | Переносимые Agent Skills: аудит, микроверсионирование, Git/CI и безопасная очистка. |
+| [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) | Формализация цели, границ задачи, критериев приёмки и условий остановки. |
+| [FlowParity](https://github.com/TalonSQU/FlowParity) | Функциональный анализ, описание пользовательских сценариев и фиксация доказательств UX-приёмки. |
 
 **Прикладные проекты**
 
 | Проект | Инженерная задача |
 | --- | --- |
-| [YAPLIX](https://github.com/Sashido01/YAPLIX) | Генерация HTML5-игр с ИИ, изолированная проверка и хранение версий. |
-| [tinvest-devkit](https://github.com/Sashido01/tinvest-devkit) | Переиспользуемый read-only клиент финансового API, проверка области счёта и ограниченная пагинация. |
-| [21%](https://github.com/Sashido01/21percent) | Образовательный портал финансового клуба: материалы, калькуляторы и учебные сценарии; часть модулей развивается. |
+| [YAPLIX](https://github.com/TalonSQU/YAPLIX) | Генерация HTML5-игр с ИИ, изолированная проверка и хранение версий. |
+| [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) | Переиспользуемый read-only клиент финансового API, проверка области счёта и ограниченная пагинация. |
+| [21%](https://github.com/TalonSQU/21percent) | Образовательный портал финансового клуба: материалы, калькуляторы и учебные сценарии; часть модулей развивается. |
 
 ## Общий инженерный подход
 

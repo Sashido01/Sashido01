@@ -44,10 +44,10 @@ jobs:
         run: python3 -B scripts/check_profile.py --showcase-external
       - name: Check public links
         if: github.event_name != 'pull_request'
-        run: python3 -B scripts/check_profile.py --external
+        run: python3 -B scripts/check_profile.py --external-before-deploy
       - name: Collect public snapshots with read-only token
         id: collect
-        if: github.repository == 'Sashido01/Sashido01' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.repository == 'TalonSQU/TalonSQU' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           PUBLIC_API_TOKEN: ${{ github.token }}
         run: python3 -B scripts/refresh_public.py --collect
@@ -56,7 +56,7 @@ jobs:
     needs: profile
     outputs:
       source_sha: ${{ steps.source.outputs.sha }}
-    if: github.repository == 'Sashido01/Sashido01' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.repository == 'TalonSQU/TalonSQU' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     permissions:
       contents: write
     runs-on: ubuntu-24.04
@@ -125,7 +125,7 @@ jobs:
           PAGES_READ_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          status=$(curl --silent --show-error --max-time 20 --output "$RUNNER_TEMP/pages.json" --write-out '%{http_code}' --header "Authorization: Bearer $PAGES_READ_TOKEN" --header 'Accept: application/vnd.github+json' 'https://api.github.com/repos/Sashido01/Sashido01/pages')
+          status=$(curl --silent --show-error --max-time 20 --output "$RUNNER_TEMP/pages.json" --write-out '%{http_code}' --header "Authorization: Bearer $PAGES_READ_TOKEN" --header 'Accept: application/vnd.github+json' 'https://api.github.com/repos/TalonSQU/TalonSQU/pages')
           case "$status" in
             404) echo "Pages WAITING: enable GitHub Actions source"; echo "ready=false" >> "$GITHUB_OUTPUT" ;;
             200)
@@ -144,7 +144,7 @@ jobs:
 
   deploy-website:
     needs: [refresh-statistics, website]
-    if: needs.website.outputs.ready == 'true' && github.repository == 'Sashido01/Sashido01' && github.ref == 'refs/heads/main'
+    if: needs.website.outputs.ready == 'true' && github.repository == 'TalonSQU/TalonSQU' && github.ref == 'refs/heads/main'
     permissions:
       pages: write
       id-token: write

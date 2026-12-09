@@ -24,7 +24,7 @@ Technical experiments from public projects: measurements, testable hypotheses, a
 
 **Conclusion.** Separating independent checks yields a testable critical-path hypothesis, not a proven speedup. Comparable p50/p95 runs and total runner-minutes must be compared. Increasing a timeout does not itself speed up CI. Final speedup and the changed budget outcome are not established by these data.
 
-[Report and method](https://github.com/Sashido01/TESSERA/blob/5e416257c1ae477da1ea6e0b701ad577b4b4fd17/docs/CI_PERFORMANCE.md) · [Baseline CI](https://github.com/Sashido01/TESSERA/actions/runs/45568501762) · [CI v0.0.69](https://github.com/Sashido01/TESSERA/actions/runs/45584865396) · [Recorded failure](https://github.com/Sashido01/TESSERA/actions/runs/48145038014)
+[Report and method](https://github.com/TalonSQU/TESSERA/blob/5e416257c1ae477da1ea6e0b701ad577b4b4fd17/docs/CI_PERFORMANCE.md) · [Baseline CI](https://github.com/TalonSQU/TESSERA/actions/runs/45568501762) · [CI v0.0.69](https://github.com/TalonSQU/TESSERA/actions/runs/45584865396) · [Recorded failure](https://github.com/TalonSQU/TESSERA/actions/runs/48145038014)
 
 ## 02 / YAPLIX — browser isolation and reproducibility
 
@@ -38,7 +38,7 @@ Technical experiments from public projects: measurements, testable hypotheses, a
 
 **Limits.** The fixture is not live inference. The exact local candidate SHA is in an unpublished report and is not established here; the link pins the public report, not the local candidate source. Physical phones, Windows installer, an independent computer and hosted Actions for this candidate were not tested.
 
-[Report of 26 October 2026](https://github.com/Sashido01/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/submission-verification.md)
+[Report of 26 October 2026](https://github.com/TalonSQU/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/submission-verification.md)
 
 ## 03 / 21% — network volume and browser latency
 
@@ -57,7 +57,7 @@ Technical experiments from public projects: measurements, testable hypotheses, a
 
 **Conclusion.** Transfer reduction is verified for specific versions; eliminating latency is not. A later v0.0.101 report records 196,958 B versus 189,599 B, four warnings and zero errors. Do not mix these data with another route or claim final optimization. Remaining phase diagnostics were deferred beyond release 0.1.0.
 
-[Public experiment record](https://github.com/Sashido01/21percent/issues/92) · [Release 0.1.0 readiness record](https://github.com/Sashido01/21percent/blob/ef0974d1294e12f98a28fc7c06a74da91107ae3e/docs/RELEASE_010.md)
+[Public experiment record](https://github.com/TalonSQU/21percent/issues/92) · [Release 0.1.0 readiness record](https://github.com/TalonSQU/21percent/blob/ef0974d1294e12f98a28fc7c06a74da91107ae3e/docs/RELEASE_010.md)
 
 ## 04 / Reproducibility principles
 

@@ -48,7 +48,7 @@ class PublicStatsTests(unittest.TestCase):
 
     def test_private_rejected(self):
         with self.assertRaises(ValueError):
-            stats.normalize("TESSERA", {"full_name": "Sashido01/TESSERA", "private": True,
+            stats.normalize("TESSERA", {"full_name": "TalonSQU/TESSERA", "private": True,
                                        "visibility": "private", "pushed_at": "2026-01-01T00:00:00Z"})
 
     def test_identity_rejected(self):

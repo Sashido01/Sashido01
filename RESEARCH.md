@@ -24,7 +24,7 @@
 
 **Вывод.** Выделение независимых проверок даёт проверяемую гипотезу сокращения критического пути, не доказанное ускорение. Необходимо сравнение p50/p95 на сопоставимых прогонах и суммарного расхода runner-minutes. Увеличение timeout само по себе не ускоряет CI. Итоговый выигрыш и результат изменённого бюджета не установлены приведёнными данными.
 
-[Отчёт и методика](https://github.com/Sashido01/TESSERA/blob/5e416257c1ae477da1ea6e0b701ad577b4b4fd17/docs/CI_PERFORMANCE.md) · [Baseline CI](https://github.com/Sashido01/TESSERA/actions/runs/45568501762) · [CI v0.0.69](https://github.com/Sashido01/TESSERA/actions/runs/45584865396) · [Зафиксированный отказ](https://github.com/Sashido01/TESSERA/actions/runs/48145038014)
+[Отчёт и методика](https://github.com/TalonSQU/TESSERA/blob/5e416257c1ae477da1ea6e0b701ad577b4b4fd17/docs/CI_PERFORMANCE.md) · [Baseline CI](https://github.com/TalonSQU/TESSERA/actions/runs/45568501762) · [CI v0.0.69](https://github.com/TalonSQU/TESSERA/actions/runs/45584865396) · [Зафиксированный отказ](https://github.com/TalonSQU/TESSERA/actions/runs/48145038014)
 
 ## 02 / YAPLIX — браузерная изоляция и воспроизводимость
 
@@ -38,7 +38,7 @@
 
 **Границы.** Fixture не является live inference. Точный локальный SHA кандидата указан в неопубликованном отчёте и здесь не подтверждён; ссылка закрепляет публичный документ, не исходник локального кандидата. Физические телефоны, Windows installer, независимый компьютер и hosted Actions для кандидата не проверялись.
 
-[Отчёт от 26.10.2026](https://github.com/Sashido01/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/submission-verification.md)
+[Отчёт от 26.10.2026](https://github.com/TalonSQU/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/submission-verification.md)
 
 ## 03 / 21% — сетевой объём и задержки браузера
 
@@ -57,7 +57,7 @@
 
 **Вывод.** Уменьшение трафика подтверждено для конкретных версий, устранение задержек — нет. В более позднем отчёте v0.0.101: 196 958 Б против 189 599 Б, четыре предупреждения и ноль ошибок. Эти данные не следует объединять с замерами другого маршрута или объявлять окончательной оптимизацией. Остаточная фазовая диагностика отложена за пределы релиза 0.1.0.
 
-[Публичный журнал эксперимента](https://github.com/Sashido01/21percent/issues/92) · [Контроль релиза 0.1.0](https://github.com/Sashido01/21percent/blob/ef0974d1294e12f98a28fc7c06a74da91107ae3e/docs/RELEASE_010.md)
+[Публичный журнал эксперимента](https://github.com/TalonSQU/21percent/issues/92) · [Контроль релиза 0.1.0](https://github.com/TalonSQU/21percent/blob/ef0974d1294e12f98a28fc7c06a74da91107ae3e/docs/RELEASE_010.md)
 
 ## 04 / Принципы воспроизводимости
 

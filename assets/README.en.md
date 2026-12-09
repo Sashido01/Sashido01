@@ -6,7 +6,7 @@
 
 ## Concept
 
-Technical minimalism. A geometric emblem made of two connected outlines represents the interconnection of software components; teal and violet accents establish a consistent visual language. The Sashido01 name is shared by both languages. Project information remains accessible README text.
+Technical minimalism. A geometric emblem made of two connected outlines represents the interconnection of software components; teal and violet accents establish a consistent visual language. The TalonSQU name is shared by both languages. Project information remains accessible README text.
 
 ## Files
 

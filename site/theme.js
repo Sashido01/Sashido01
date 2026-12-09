@@ -6,7 +6,7 @@
   const preference = window.matchMedia("(prefers-color-scheme: light)");
   let chosen = null;
   try {
-    const value = localStorage.getItem("sashido01-theme");
+    const value = localStorage.getItem("talonsqu-theme");
     if (value === "dark" || value === "light") chosen = value;
   } catch (_) { /* browser storage may be disabled */ }
   function apply() {
@@ -29,7 +29,7 @@
   control.addEventListener("click", () => {
     const dark = chosen ? chosen === "dark" : !preference.matches;
     chosen = dark ? "light" : "dark";
-    try { localStorage.setItem("sashido01-theme", chosen); } catch (_) {}
+    try { localStorage.setItem("talonsqu-theme", chosen); } catch (_) {}
     apply();
   });
   if (preference.addEventListener) preference.addEventListener("change", apply);

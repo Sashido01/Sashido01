@@ -63,7 +63,7 @@ class WebsiteTests(unittest.TestCase):
         for altered in (page.replace('href="#projects"', 'href="#absent"', 1),
                         page.replace('href="style.css"', 'href="../private.css"', 1),
                         page.replace('src="theme.js"', 'src="https://evil.example/x.js"', 1),
-                        page.replace('alt="Sashido01 — Engineering portfolio"', 'alt=""', 1)):
+                        page.replace('alt="TalonSQU — Engineering portfolio"', 'alt=""', 1)):
             with self.subTest(altered=altered[:60]), self.assertRaises(ValueError):
                 site.validate_page(altered, "en")
 

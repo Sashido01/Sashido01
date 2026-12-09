@@ -4,7 +4,7 @@
 
 ## Scope
 
-These rules apply only to the `Sashido01/Sashido01` repository. This is a public developer profile, not the source code of the featured projects. Do not change other repositories when working on the profile. Prefer working directly on GitHub; use a local copy only when justified.
+These rules apply only to the `TalonSQU/TalonSQU` repository. This is a public developer profile, not the source code of the featured projects. Do not change other repositories when working on the profile. Prefer working directly on GitHub; use a local copy only when justified.
 
 ## Documentation
 
@@ -32,6 +32,8 @@ These rules apply only to the `Sashido01/Sashido01` repository. This is a public
 - GitHub Actions runs checks on push, PR and manually; external HTTP links are checked on main, manually and weekly. Allowed public URLs are HTTPS on github.com and docs.github.com without query/fragment; exceptions are the exactly listed commit-pinned YAPLIX PNGs and the public 21% landing page in SHOWCASE only. Checks verify exact Git blob SHA, size, and PNG header; exceptions do not allow redirects. New formats require explicit validator and test updates. A network failure means unverified availability, not proof of a broken link.
 - Navigation in the compact and detailed portfolio pages uses native GitHub Markdown heading fragments, without hidden HTML anchors. The validator checks five numbered sections, link order, and return to the portfolio heading in each language. External URL fragments and fragments in other files are not supported.
 - Automated checks do not replace semantic review, fact-checking, or visual acceptance.
+
+Before deployment, the website's own URL is checked structurally; the verify-website job checks published bytes after deployment to avoid blocking website recovery. The full `--external` command still checks every URL.
 
 ## Public statistics
 

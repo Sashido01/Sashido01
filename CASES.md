@@ -16,7 +16,7 @@
 
 **Границы.** Подписанная сборка конкретного тега — не продуктовый релиз. Полная автоматическая активация навыков, обязательное исполнение во всех клиентах и Project Cleanup не приняты. Stop evidence относится к gate 0.0.9; изменённый gate требует адресной перепроверки.
 
-[Архитектура доверенной сборки и отчёт](https://github.com/Sashido01/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/docs/TRUSTED_BUILD.md) · [Фактический CI](https://github.com/Sashido01/TESSERA/actions/runs/45348928593) · [Протокол пилота](https://github.com/Sashido01/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/docs/AGENT_PILOT.md)
+[Архитектура доверенной сборки и отчёт](https://github.com/TalonSQU/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/docs/TRUSTED_BUILD.md) · [Фактический CI](https://github.com/TalonSQU/TESSERA/actions/runs/45348928593) · [Протокол пилота](https://github.com/TalonSQU/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/docs/AGENT_PILOT.md)
 
 ## YAPLIX — проверяемая генерация и хранение игр
 
@@ -28,7 +28,7 @@
 
 **Границы.** Авторский HTML в проверке хранилища не является результатом live inference. Положительные WebGL-сценарии превысили лимит времени; полная совместимость всех моделей, устройств и WebGL не подтверждена. Проверки кандидата не следует переносить на прежний установленный пакет.
 
-[Архитектура](https://github.com/Sashido01/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/architecture.md) · [Отчёт о проверках](https://github.com/Sashido01/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/submission-verification.md) · [Демонстрация генерации](https://github.com/Sashido01/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/README.md) · [Авторство](https://github.com/Sashido01/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/AUTHORS.md)
+[Архитектура](https://github.com/TalonSQU/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/architecture.md) · [Отчёт о проверках](https://github.com/TalonSQU/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/submission-verification.md) · [Демонстрация генерации](https://github.com/TalonSQU/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/README.md) · [Авторство](https://github.com/TalonSQU/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/AUTHORS.md)
 
 ## tinvest-devkit — безопасный клиент финансового API
 
@@ -40,6 +40,6 @@
 
 **Границы.** Проверки не являются тестом реального брокерского счёта, торговли или инвестиционной доходности. Инструмент предназначен для чтения данных.
 
-[Описание инструментов](https://github.com/Sashido01/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/README.md) · [Границы безопасности](https://github.com/Sashido01/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/docs/SECURITY.md) · [Тесты клиента](https://github.com/Sashido01/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/tests/test_client.py) · [Фактический CI](https://github.com/Sashido01/tinvest-devkit/actions/runs/41541475722)
+[Описание инструментов](https://github.com/TalonSQU/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/README.md) · [Границы безопасности](https://github.com/TalonSQU/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/docs/SECURITY.md) · [Тесты клиента](https://github.com/TalonSQU/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/tests/test_client.py) · [Фактический CI](https://github.com/TalonSQU/tinvest-devkit/actions/runs/41541475722)
 
 [Краткое портфолио](README.md)

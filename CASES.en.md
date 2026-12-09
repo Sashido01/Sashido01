@@ -16,7 +16,7 @@ Three examples of engineering decisions: problem, approach, observed outcome, an
 
 **Limits.** An attested build of a specific tag is not a product release. Full automatic skill activation, mandatory execution across clients, and Project Cleanup have not been accepted. Stop evidence applies to gate 0.0.9; the changed gate requires targeted verification.
 
-[Trusted build architecture and report](https://github.com/Sashido01/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/docs/TRUSTED_BUILD.md) · [Actual CI](https://github.com/Sashido01/TESSERA/actions/runs/45348928593) · [Pilot record](https://github.com/Sashido01/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/docs/AGENT_PILOT.md)
+[Trusted build architecture and report](https://github.com/TalonSQU/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/docs/TRUSTED_BUILD.md) · [Actual CI](https://github.com/TalonSQU/TESSERA/actions/runs/45348928593) · [Pilot record](https://github.com/TalonSQU/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/docs/AGENT_PILOT.md)
 
 ## YAPLIX — verifiable game generation and storage
 
@@ -28,7 +28,7 @@ Three examples of engineering decisions: problem, approach, observed outcome, an
 
 **Limits.** The authored HTML used in the storage check is not a live inference result. Positive WebGL scenarios exceeded the time limit; compatibility across all models, devices, and WebGL remains unverified. Candidate checks do not automatically apply to the earlier installed package.
 
-[Architecture](https://github.com/Sashido01/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/architecture.md) · [Verification report](https://github.com/Sashido01/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/submission-verification.md) · [Generation demonstration](https://github.com/Sashido01/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/README.md) · [Attribution](https://github.com/Sashido01/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/AUTHORS.md)
+[Architecture](https://github.com/TalonSQU/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/architecture.md) · [Verification report](https://github.com/TalonSQU/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/submission-verification.md) · [Generation demonstration](https://github.com/TalonSQU/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/README.md) · [Attribution](https://github.com/TalonSQU/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/AUTHORS.md)
 
 ## tinvest-devkit — safe financial API client
 
@@ -40,6 +40,6 @@ Three examples of engineering decisions: problem, approach, observed outcome, an
 
 **Limits.** These checks are not live brokerage account, trading, or investment return tests. The tooling is intended for data reads.
 
-[Tooling overview](https://github.com/Sashido01/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/README.md) · [Security boundaries](https://github.com/Sashido01/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/docs/SECURITY.md) · [Client tests](https://github.com/Sashido01/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/tests/test_client.py) · [Actual CI](https://github.com/Sashido01/tinvest-devkit/actions/runs/41541475722)
+[Tooling overview](https://github.com/TalonSQU/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/README.md) · [Security boundaries](https://github.com/TalonSQU/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/docs/SECURITY.md) · [Client tests](https://github.com/TalonSQU/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/tests/test_client.py) · [Actual CI](https://github.com/TalonSQU/tinvest-devkit/actions/runs/41541475722)
 
 [Portfolio overview](README.en.md)

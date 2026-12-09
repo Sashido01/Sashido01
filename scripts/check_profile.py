@@ -19,25 +19,25 @@ HOSTS = {"github.com", "docs.github.com"}
 OVERVIEWS = {"README.md": "PORTFOLIO.md", "README.en.md": "PORTFOLIO.en.md"}
 PORTFOLIOS = set(OVERVIEWS) | set(OVERVIEWS.values())
 SHOWCASE_PAGES = {"SHOWCASE.md", "SHOWCASE.en.md"}
-PORTAL_URL = "https://sashido01.github.io/21percent/"
-WEBSITE_URL = "https://sashido01.github.io/Sashido01/"
+PORTAL_URL = "https://talonsqu.github.io/21percent/"
+WEBSITE_URL = "https://talonsqu.github.io/TalonSQU/"
 WEBSITE_LINK_PAGES = {"README.md", "README.en.md", "WEBSITE.md", "WEBSITE.en.md"}
 SHOWCASE_IMAGES = {
-    "https://raw.githubusercontent.com/Sashido01/YAPLIX/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/images/create-desktop.png":
+    "https://raw.githubusercontent.com/TalonSQU/YAPLIX/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/images/create-desktop.png":
         ("f10f03c4db39bb89f2a4be8a030ddf6d336f11dd", 123098, 1440, 1000, 800),
-    "https://raw.githubusercontent.com/Sashido01/YAPLIX/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/images/gameplay-desktop.png":
+    "https://raw.githubusercontent.com/TalonSQU/YAPLIX/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/images/gameplay-desktop.png":
         ("74024f0d0936164a48c1ecfb9b2325bde440b226", 102652, 1440, 1000, 800),
-    "https://raw.githubusercontent.com/Sashido01/YAPLIX/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/images/library-mobile-390.png":
+    "https://raw.githubusercontent.com/TalonSQU/YAPLIX/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/images/library-mobile-390.png":
         ("f959fdb25926c622e8187fdf5ef0d390c2b4b911", 89183, 390, 844, 390),
 }
 SHOWCASE_EXTERNAL = set(SHOWCASE_IMAGES) | {PORTAL_URL}
 SHOWCASE_SOURCES = {
-    "https://github.com/Sashido01/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/CATALOG.json",
-    "https://github.com/Sashido01/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/README.md",
-    "https://github.com/Sashido01/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/examples/accounts.py",
-    "https://github.com/Sashido01/ScopeAnchor/blob/cf03dd8a7f68d4409194e3574816f955b930fdb6/examples/complete-task.md",
-    "https://github.com/Sashido01/FlowParity/blob/4dabbb1b865869e833ef3a4fcb28dd06fb3d94c5/examples/demo-spec.md",
-    "https://github.com/Sashido01/21percent/blob/182766ffb346aeffff685908f0f3b3fa1dbea5a7/docs/RELEASE_010.md",
+    "https://github.com/TalonSQU/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/CATALOG.json",
+    "https://github.com/TalonSQU/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/README.md",
+    "https://github.com/TalonSQU/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/examples/accounts.py",
+    "https://github.com/TalonSQU/ScopeAnchor/blob/cf03dd8a7f68d4409194e3574816f955b930fdb6/examples/complete-task.md",
+    "https://github.com/TalonSQU/FlowParity/blob/4dabbb1b865869e833ef3a4fcb28dd06fb3d94c5/examples/demo-spec.md",
+    "https://github.com/TalonSQU/21percent/blob/182766ffb346aeffff685908f0f3b3fa1dbea5a7/docs/RELEASE_010.md",
 }
 
 
@@ -161,7 +161,7 @@ def validate_ecosystem(body, name):
     block = re.findall(r'(?m)^' + "\x60"*3 + r'mermaid\n([\s\S]*?)\n' + "\x60"*3, body)[0]
     labels = dict(re.findall(r'^\s*([A-I])\["([^"\n]+)"\]\s*$', block, re.M))
     en = name.endswith(".en.md")
-    expected = dict(zip(expected_nodes, ("Sashido01",
+    expected = dict(zip(expected_nodes, ("TalonSQU",
                     "Engineering tools" if en else "Инструменты разработки",
                     "Applied projects" if en else "Прикладные проекты",
                     "TESSERA", "ScopeAnchor", "FlowParity", "YAPLIX",
@@ -393,7 +393,7 @@ def check_external(urls):
     opener = build_opener(ProxyHandler({}), SafeRedirect())
     for url in sorted(urls):
         try:
-            req = Request(url, headers={"User-Agent": "Sashido01-profile-link-check"})
+            req = Request(url, headers={"User-Agent": "TalonSQU-profile-link-check"})
             with opener.open(req, timeout=8) as response:
                 if not 200 <= response.status < 300:
                     raise URLError(f"HTTP {response.status}")
@@ -412,12 +412,21 @@ def main():
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--external", action="store_true")
     parser.add_argument("--showcase-external", action="store_true")
+    parser.add_argument("--external-before-deploy", action="store_true",
+                        help="Check public links except the website awaiting this deployment")
     args = parser.parse_args()
     errors, urls, docs, assets = validate(args.root)
     print(f"Documents: {docs}; SVG: {assets}; unique external URLs: {len(urls)}")
-    if (args.external or args.showcase_external) and not errors:
-        errors.extend(check_external(urls if args.external else urls & SHOWCASE_EXTERNAL))
-    elif not args.external and not args.showcase_external:
+    if (args.external or args.showcase_external or args.external_before_deploy) and not errors:
+        if args.external:
+            targets = urls
+        elif args.external_before_deploy:
+            targets = urls - {WEBSITE_URL}
+            print("Website HTTP check: DEFERRED to verify-website after deployment")
+        else:
+            targets = urls & SHOWCASE_EXTERNAL
+        errors.extend(check_external(targets))
+    elif not (args.external or args.showcase_external or args.external_before_deploy):
         print("External HTTP checks: NOT_RUN (use --external)")
     for error in errors:
         print(error, file=sys.stderr)

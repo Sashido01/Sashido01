@@ -4,12 +4,12 @@
 
 [Full portfolio](PORTFOLIO.en.md) · [Visual system](assets/README.en.md)
 
-This is the recommended presentation contract for Sashido01 public projects. It does not change licenses, attribution, technology, or governance of independent repositories. Adoption in each project is a separately approved change. Public code visibility alone does not grant permission for unrestricted use.
+This is the recommended presentation contract for TalonSQU public projects. It does not change licenses, attribution, technology, or governance of independent repositories. Adoption in each project is a separately approved change. Public code visibility alone does not grant permission for unrestricted use.
 
 ## 01 / Professional identity
 
 - The first screen shows the project name, a one-sentence purpose, target audience, and a clear route to getting started or an example. Do not promise production readiness, compatibility, or outcomes unsupported by evidence.
-- Retain the project name, logo, and distinct style. The Sashido01 brand connects projects without replacing their identity or claiming team contributions.
+- Retain the project name, logo, and distinct style. The TalonSQU brand connects projects without replacing their identity or claiming team contributions.
 - For engineering tools, use a compact card or textual title; for applications, an actual interface and brief user journey; for community products, an entry point and community purpose.
 - Shared accents: dark theme — `#0C1424`, `#151F32`, `#5CE1E6`, `#B6A1FF`; light — `#F7FAFC`, `#FFFFFF`, `#0B6973`, `#6545C3`. This is a recommended family palette, not a mandatory product recoloring.
 - Static SVG without active content, text alternatives, light and dark themes, and narrow-screen checks. Essential information remains textual; no decorative counters or external widgets. When reusing a profile repository card, pin the source commit SHA rather than a mutable branch; verify availability and exact blob.
@@ -77,12 +77,12 @@ Read-only snapshot on 9 December 2026: six public repositories. Links pin README
 
 | Project and README source | API license | README | Recommended next step |
 | --- | --- | --- | --- |
-| [TESSERA](https://github.com/Sashido01/TESSERA/blob/5e416257c1ae477da1ea6e0b701ad577b4b4fd17/README.md) | MIT | RU / EN | No description or topics; retain the catalog and existing identity card. |
-| [YAPLIX](https://github.com/Sashido01/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/README.md) | — | RU | Retain the product demo and team attribution; clarify licensing and add topics. |
-| [tinvest-devkit](https://github.com/Sashido01/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/README.md) | Apache-2.0 | EN | Retain the read-only contract and quick start; add topics and assess translation needs. |
-| [ScopeAnchor](https://github.com/Sashido01/ScopeAnchor/blob/cf03dd8a7f68d4409194e3574816f955b930fdb6/README.md) | MIT | EN / RU | Retain separate skill and CLI instructions; do not substitute examples for activation evidence. |
-| [FlowParity](https://github.com/Sashido01/FlowParity/blob/4dabbb1b865869e833ef3a4fcb28dd06fb3d94c5/README.md) | MIT | EN / RU | Retain the boundaries of permitted journeys and synthetic examples. |
-| [21percent](https://github.com/Sashido01/21percent/blob/320ada313c45a93de0fd5cf951ed21564d593191/README.md) | — | RU | Retain the club identity and portal entry; clarify rights to code and content separately. |
+| [TESSERA](https://github.com/TalonSQU/TESSERA/blob/5e416257c1ae477da1ea6e0b701ad577b4b4fd17/README.md) | MIT | RU / EN | No description or topics; retain the catalog and existing identity card. |
+| [YAPLIX](https://github.com/TalonSQU/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/README.md) | — | RU | Retain the product demo and team attribution; clarify licensing and add topics. |
+| [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/README.md) | Apache-2.0 | EN | Retain the read-only contract and quick start; add topics and assess translation needs. |
+| [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor/blob/cf03dd8a7f68d4409194e3574816f955b930fdb6/README.md) | MIT | EN / RU | Retain separate skill and CLI instructions; do not substitute examples for activation evidence. |
+| [FlowParity](https://github.com/TalonSQU/FlowParity/blob/4dabbb1b865869e833ef3a4fcb28dd06fb3d94c5/README.md) | MIT | EN / RU | Retain the boundaries of permitted journeys and synthetic examples. |
+| [21percent](https://github.com/TalonSQU/21percent/blob/320ada313c45a93de0fd5cf951ed21564d593191/README.md) | — | RU | Retain the club identity and portal entry; clarify rights to code and content separately. |
 
 All six trees contain a README, GitHub Actions workflow, and security document (at root or in docs). Four have a root LICENSE and detected license; YAPLIX and 21percent have no root LICENSE/COPYING/NOTICE and the API reported no license. This is a bounded inventory, not a legal review of all materials. Three projects have a second root README; three do not. TESSERA, YAPLIX, and tinvest-devkit had no topics at inspection time; TESSERA also had no GitHub description.
 

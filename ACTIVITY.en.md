@@ -11,10 +11,10 @@ This page lists actual published GitHub Releases from the six public showcase pr
 
 | Publication date (UTC) | Project and version | Type |
 | --- | --- | --- |
-| 2026-12-03 | [21percent v0.1.0](https://github.com/Sashido01/21percent/releases/tag/v0.1.0) | Release |
-| 2026-11-02 | [tinvest-devkit v0.1.1](https://github.com/Sashido01/tinvest-devkit/releases/tag/v0.1.1) | Release |
-| 2026-11-02 | [FlowParity v0.0.1](https://github.com/Sashido01/FlowParity/releases/tag/v0.0.1) | Prerelease |
-| 2026-10-29 | [YAPLIX v0.0.1](https://github.com/Sashido01/YAPLIX/releases/tag/v0.0.1) | Release |
+| 2026-12-03 | [21percent v0.1.0](https://github.com/TalonSQU/21percent/releases/tag/v0.1.0) | Release |
+| 2026-11-02 | [tinvest-devkit v0.1.1](https://github.com/TalonSQU/tinvest-devkit/releases/tag/v0.1.1) | Release |
+| 2026-11-02 | [FlowParity v0.0.1](https://github.com/TalonSQU/FlowParity/releases/tag/v0.0.1) | Prerelease |
+| 2026-10-29 | [YAPLIX v0.0.1](https://github.com/TalonSQU/YAPLIX/releases/tag/v0.0.1) | Release |
 <!-- release-activity:end -->
 
 ## How the feed works

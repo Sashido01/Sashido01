@@ -5,7 +5,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg">
-  <img src="assets/profile-dark.svg" alt="Sashido01 — фирменный знак профиля" width="100%">
+  <img src="assets/profile-dark.svg" alt="TalonSQU — фирменный знак профиля" width="100%">
 </picture>
 
 # Инженерное портфолио
@@ -22,16 +22,16 @@
 
 <table>
   <tr>
-    <td width="50%"><a href="https://github.com/Sashido01/TESSERA"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tessera-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tessera-light.svg"><img src="assets/projects/tessera-dark.svg" alt="Репозиторий TESSERA" width="100%"></picture></a></td>
-    <td width="50%"><a href="https://github.com/Sashido01/YAPLIX"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/yaplix-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/yaplix-light.svg"><img src="assets/projects/yaplix-dark.svg" alt="Репозиторий YAPLIX" width="100%"></picture></a></td>
+    <td width="50%"><a href="https://github.com/TalonSQU/TESSERA"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tessera-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tessera-light.svg"><img src="assets/projects/tessera-dark.svg" alt="Репозиторий TESSERA" width="100%"></picture></a></td>
+    <td width="50%"><a href="https://github.com/TalonSQU/YAPLIX"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/yaplix-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/yaplix-light.svg"><img src="assets/projects/yaplix-dark.svg" alt="Репозиторий YAPLIX" width="100%"></picture></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://github.com/Sashido01/tinvest-devkit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tinvest-devkit-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tinvest-devkit-light.svg"><img src="assets/projects/tinvest-devkit-dark.svg" alt="Репозиторий tinvest-devkit" width="100%"></picture></a></td>
-    <td width="50%"><a href="https://github.com/Sashido01/ScopeAnchor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/scopeanchor-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/scopeanchor-light.svg"><img src="assets/projects/scopeanchor-dark.svg" alt="Репозиторий ScopeAnchor" width="100%"></picture></a></td>
+    <td width="50%"><a href="https://github.com/TalonSQU/tinvest-devkit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tinvest-devkit-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tinvest-devkit-light.svg"><img src="assets/projects/tinvest-devkit-dark.svg" alt="Репозиторий tinvest-devkit" width="100%"></picture></a></td>
+    <td width="50%"><a href="https://github.com/TalonSQU/ScopeAnchor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/scopeanchor-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/scopeanchor-light.svg"><img src="assets/projects/scopeanchor-dark.svg" alt="Репозиторий ScopeAnchor" width="100%"></picture></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://github.com/Sashido01/FlowParity"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/flowparity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/flowparity-light.svg"><img src="assets/projects/flowparity-dark.svg" alt="Репозиторий FlowParity" width="100%"></picture></a></td>
-    <td width="50%"><a href="https://github.com/Sashido01/21percent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/21percent-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/21percent-light.svg"><img src="assets/projects/21percent-dark.svg" alt="Репозиторий 21%" width="100%"></picture></a></td>
+    <td width="50%"><a href="https://github.com/TalonSQU/FlowParity"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/flowparity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/flowparity-light.svg"><img src="assets/projects/flowparity-dark.svg" alt="Репозиторий FlowParity" width="100%"></picture></a></td>
+    <td width="50%"><a href="https://github.com/TalonSQU/21percent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/21percent-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/21percent-light.svg"><img src="assets/projects/21percent-dark.svg" alt="Репозиторий 21%" width="100%"></picture></a></td>
   </tr>
 </table>
 
@@ -39,7 +39,7 @@
 
 ## 01 / Ключевые проекты
 
-### [TESSERA](https://github.com/Sashido01/TESSERA) — инженерная инфраструктура для AI-агентов
+### [TESSERA](https://github.com/TalonSQU/TESSERA) — инженерная инфраструктура для AI-агентов
 
 Библиотека независимых Agent Skills для управления жизненным циклом разработки: аудит, микроверсионирование, Git/CI и безопасная очистка проектов.
 
@@ -49,9 +49,9 @@
 
 `Python` · `Agent Skills` · `GitHub Actions` · `Git`
 
-[Практическая приёмка](https://github.com/Sashido01/TESSERA/blob/main/docs/AGENT_PILOT.md) · [Воспроизводимая сборка](https://github.com/Sashido01/TESSERA/blob/main/docs/TRUSTED_BUILD.md)
+[Практическая приёмка](https://github.com/TalonSQU/TESSERA/blob/main/docs/AGENT_PILOT.md) · [Воспроизводимая сборка](https://github.com/TalonSQU/TESSERA/blob/main/docs/TRUSTED_BUILD.md)
 
-### [YAPLIX](https://github.com/Sashido01/YAPLIX) — генерация HTML5-игр с помощью ИИ
+### [YAPLIX](https://github.com/TalonSQU/YAPLIX) — генерация HTML5-игр с помощью ИИ
 
 Командный проект хакатона «ИТ-спринт 2026». Моя роль — **основной разработчик и интегратор**: архитектура, серверная часть, генерация и интеграция изменений.
 
@@ -60,9 +60,9 @@
 
 `TypeScript` · `Node.js` · `Hono` · `SQLite` · `Playwright` · `Canvas/WebGL`
 
-[Отчёт о проверках кандидата](https://github.com/Sashido01/YAPLIX/blob/main/docs/submission-verification.md) · [Вклад команды](https://github.com/Sashido01/YAPLIX/blob/main/AUTHORS.md)
+[Отчёт о проверках кандидата](https://github.com/TalonSQU/YAPLIX/blob/main/docs/submission-verification.md) · [Вклад команды](https://github.com/TalonSQU/YAPLIX/blob/main/AUTHORS.md)
 
-### [tinvest-devkit](https://github.com/Sashido01/tinvest-devkit) — инструменты для финансовых API
+### [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) — инструменты для финансовых API
 
 Переиспользуемый Python-инструментарий для интеграции с T-Invest API **строго в режиме чтения**.
 
@@ -72,25 +72,25 @@
 
 `Python 3.11+` · `T-Invest SDK` · `pytest` · `CLI`
 
-[Границы безопасности](https://github.com/Sashido01/tinvest-devkit/blob/main/docs/SECURITY.md) · [Результаты CI](https://github.com/Sashido01/tinvest-devkit/actions/runs/41541475722)
+[Границы безопасности](https://github.com/TalonSQU/tinvest-devkit/blob/main/docs/SECURITY.md) · [Результаты CI](https://github.com/TalonSQU/tinvest-devkit/actions/runs/41541475722)
 
 ---
 
 ## 02 / Другие публичные проекты
 
-### [ScopeAnchor](https://github.com/Sashido01/ScopeAnchor) — формализация инженерных задач
+### [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) — формализация инженерных задач
 
 Навык Codex и автономный Python CLI для определения цели, границ, критериев приёмки и условий остановки. Рекомендации по расходу вычислительных ресурсов носят консультативный характер.
 
-### [FlowParity](https://github.com/Sashido01/FlowParity) — функциональный анализ и UX-приёмка
+### [FlowParity](https://github.com/TalonSQU/FlowParity) — функциональный анализ и UX-приёмка
 
 Навык Codex с автономным CLI для описания разрешённых пользовательских сценариев, фиксации доказательств и проверки критериев. Проверка структуры отчёта не заменяет реального тестирования приложения.
 
-### [21%](https://github.com/Sashido01/21percent) — цифровая экосистема финансового клуба
+### [21%](https://github.com/TalonSQU/21percent) — цифровая экосистема финансового клуба
 
 Образовательный портал Школы 21: лекции, финансовые калькуляторы, учебные кейсы и сценарий виртуального портфеля. Часть модулей экосистемы находится в разработке.
 
-[Архитектура и статус модулей](https://github.com/Sashido01/21percent/blob/main/docs/ECOSYSTEM.md)
+[Архитектура и статус модулей](https://github.com/TalonSQU/21percent/blob/main/docs/ECOSYSTEM.md)
 
 ---
 
@@ -100,12 +100,12 @@
 
 | Направление | Практическое применение |
 | --- | --- |
-| **AI Engineering и автоматизация**<br>Python · Agent Skills · LLM API | Навыки для AI-агентов, формализация задач и управляемая генерация контента. [TESSERA](https://github.com/Sashido01/TESSERA/blob/main/docs/AGENT_PILOT.md) · [ScopeAnchor](https://github.com/Sashido01/ScopeAnchor) · [YAPLIX](https://github.com/Sashido01/YAPLIX) |
-| **Backend и хранение данных**<br>TypeScript · Node.js · Hono · REST API · SQL · SQLite | Серверные API, конвейер генерации, хранение и повторное открытие версий. [Архитектура YAPLIX](https://github.com/Sashido01/YAPLIX/blob/main/docs/architecture.md) |
-| **Финансовые интеграции**<br>Python · T-Invest SDK · Decimal | Типизированные модели, точная арифметика, проверка области счёта и доступ только для чтения. [tinvest-devkit](https://github.com/Sashido01/tinvest-devkit) |
-| **Тестирование и UX-приёмка**<br>pytest · Playwright · Node.js | Изолированные браузерные проверки, регрессионные тесты и фиксация критериев приёмки. [Проверки YAPLIX](https://github.com/Sashido01/YAPLIX/blob/main/docs/submission-verification.md) · [FlowParity](https://github.com/Sashido01/FlowParity) |
-| **Интерактивные приложения**<br>JavaScript · HTML5 · Canvas/WebGL | Браузерные игры, автономный HTML-экспорт, финансовые калькуляторы и учебные сценарии. [YAPLIX](https://github.com/Sashido01/YAPLIX) · [21%](https://github.com/Sashido01/21percent/blob/main/docs/ECOSYSTEM.md) |
-| **Инженерные процессы**<br>Git · GitHub Actions · Linux · Bash · CLI | Автоматизированные проверки, микроверсионирование, воспроизводимая упаковка и сценарии установки. [Сборка TESSERA](https://github.com/Sashido01/TESSERA/blob/main/docs/TRUSTED_BUILD.md) · [YAPLIX](https://github.com/Sashido01/YAPLIX) |
+| **AI Engineering и автоматизация**<br>Python · Agent Skills · LLM API | Навыки для AI-агентов, формализация задач и управляемая генерация контента. [TESSERA](https://github.com/TalonSQU/TESSERA/blob/main/docs/AGENT_PILOT.md) · [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) · [YAPLIX](https://github.com/TalonSQU/YAPLIX) |
+| **Backend и хранение данных**<br>TypeScript · Node.js · Hono · REST API · SQL · SQLite | Серверные API, конвейер генерации, хранение и повторное открытие версий. [Архитектура YAPLIX](https://github.com/TalonSQU/YAPLIX/blob/main/docs/architecture.md) |
+| **Финансовые интеграции**<br>Python · T-Invest SDK · Decimal | Типизированные модели, точная арифметика, проверка области счёта и доступ только для чтения. [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) |
+| **Тестирование и UX-приёмка**<br>pytest · Playwright · Node.js | Изолированные браузерные проверки, регрессионные тесты и фиксация критериев приёмки. [Проверки YAPLIX](https://github.com/TalonSQU/YAPLIX/blob/main/docs/submission-verification.md) · [FlowParity](https://github.com/TalonSQU/FlowParity) |
+| **Интерактивные приложения**<br>JavaScript · HTML5 · Canvas/WebGL | Браузерные игры, автономный HTML-экспорт, финансовые калькуляторы и учебные сценарии. [YAPLIX](https://github.com/TalonSQU/YAPLIX) · [21%](https://github.com/TalonSQU/21percent/blob/main/docs/ECOSYSTEM.md) |
+| **Инженерные процессы**<br>Git · GitHub Actions · Linux · Bash · CLI | Автоматизированные проверки, микроверсионирование, воспроизводимая упаковка и сценарии установки. [Сборка TESSERA](https://github.com/TalonSQU/TESSERA/blob/main/docs/TRUSTED_BUILD.md) · [YAPLIX](https://github.com/TalonSQU/YAPLIX) |
 
 ## 04 / Инженерные принципы
 
@@ -136,7 +136,7 @@ graph TD
 
 Сначала определяю результат и критерии приёмки, затем выбираю архитектуру и разбиваю реализацию на небольшие проверяемые шаги. Если проверки выявляют дефект, возвращаюсь к диагностике и исправлению. При внешнем блокере сохраняю доказательства и условия возобновления; публикация возможна только после применимой приёмки.
 
-Практический пример методологии: [TESSERA — Repository Workflow](https://github.com/Sashido01/TESSERA/blob/main/skills/repository-workflow/SKILL.md).
+Практический пример методологии: [TESSERA — Repository Workflow](https://github.com/TalonSQU/TESSERA/blob/main/skills/repository-workflow/SKILL.md).
 
 Развиваю практику DevOps/SRE, CI/CD и эксплуатации Linux.
 
@@ -149,12 +149,12 @@ graph TD
 
 | Проект | Основной язык | Последний push (UTC) |
 | --- | --- | --- |
-| [TESSERA](https://github.com/Sashido01/TESSERA) | Python | 2026-12-08 |
-| [YAPLIX](https://github.com/Sashido01/YAPLIX) | TypeScript | 2026-11-06 |
-| [tinvest-devkit](https://github.com/Sashido01/tinvest-devkit) | Python | 2026-11-30 |
-| [ScopeAnchor](https://github.com/Sashido01/ScopeAnchor) | Python | 2026-11-02 |
-| [FlowParity](https://github.com/Sashido01/FlowParity) | Python | 2026-11-02 |
-| [21%](https://github.com/Sashido01/21percent) | Python | 2026-12-08 |
+| [TESSERA](https://github.com/TalonSQU/TESSERA) | Python | 2026-12-08 |
+| [YAPLIX](https://github.com/TalonSQU/YAPLIX) | TypeScript | 2026-11-06 |
+| [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) | Python | 2026-11-30 |
+| [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) | Python | 2026-11-02 |
+| [FlowParity](https://github.com/TalonSQU/FlowParity) | Python | 2026-11-02 |
+| [21%](https://github.com/TalonSQU/21percent) | Python | 2026-12-08 |
 
 Источник: публичный GitHub REST API, только проекты витрины. Обновление проверяется еженедельно. Дата push относится к репозиторию, а не к личному вкладу; язык не является оценкой навыка или долей кода.
 <!-- public-stats:end -->

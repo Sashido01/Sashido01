@@ -8,7 +8,7 @@ from urllib.error import URLError
 from check_profile import (validate, safe_external, internal, graph, svg_check,
                            heading_slug, validate_navigation, SHOWCASE_IMAGES,
                            SHOWCASE_SOURCES, PORTAL_URL, WEBSITE_URL, verify_showcase_image,
-                           SafeRedirect)
+                           SafeRedirect, main)
 
 
 class ProfileTests(unittest.TestCase):
@@ -64,7 +64,7 @@ class ProfileTests(unittest.TestCase):
                         f.write(f"[Demos](SHOWCASE{suffix})\n")
             en = suffix == ".en.md"
             with (self.root / ("ECOSYSTEM" + suffix)).open("a", encoding="utf-8") as f:
-                labels = ("Sashido01", "Engineering tools" if en else "Инструменты разработки",
+                labels = ("TalonSQU", "Engineering tools" if en else "Инструменты разработки",
                           "Applied projects" if en else "Прикладные проекты",
                           "TESSERA", "ScopeAnchor", "FlowParity", "YAPLIX", "tinvest-devkit", "21%")
                 f.write("\n" + chr(96)*3 + "mermaid\ngraph TD\n")
@@ -78,7 +78,7 @@ class ProfileTests(unittest.TestCase):
                     f.write(f"[{page}]({page}{suffix})\n")
                 for project in ("TESSERA", "ScopeAnchor", "FlowParity", "YAPLIX",
                                 "tinvest-devkit", "21percent"):
-                    f.write(f"[{project}](https://github.com/Sashido01/{project})\n")
+                    f.write(f"[{project}](https://github.com/TalonSQU/{project})\n")
 
             with (self.root / ("SHOWCASE" + suffix)).open("a", encoding="utf-8") as f:
                 for page in ("README", "PORTFOLIO", "ACTIVITY", "CASES", "ECOSYSTEM"):
@@ -118,7 +118,7 @@ class ProfileTests(unittest.TestCase):
             internal(self.root, self.root / "README.md", "../outside")
 
     def test_external_allowlist(self):
-        self.assertTrue(safe_external("https://github.com/Sashido01/TESSERA"))
+        self.assertTrue(safe_external("https://github.com/TalonSQU/TESSERA"))
         for url in ("http://github.com/x", "https://github.com.evil.example/x",
                     "https://user@github.com/x", "https://github.com/x?token=foo"):
             self.assertFalse(safe_external(url))
@@ -239,7 +239,7 @@ class ProfileTests(unittest.TestCase):
 
     def test_ecosystem_missing_project(self):
         p = self.root / "ECOSYSTEM.md"
-        p.write_text(p.read_text(encoding="utf-8").replace("[TESSERA](https://github.com/Sashido01/TESSERA)", ""),
+        p.write_text(p.read_text(encoding="utf-8").replace("[TESSERA](https://github.com/TalonSQU/TESSERA)", ""),
                      encoding="utf-8")
         self.assertTrue(any("missing ecosystem project link" in e for e in self.errors()))
 
@@ -358,8 +358,18 @@ class ProfileTests(unittest.TestCase):
     def test_public_website_exact_url(self):
         self.assertTrue(safe_external(WEBSITE_URL))
         for bad in (WEBSITE_URL + "x", WEBSITE_URL + "?x=1",
-                    "https://sashido01.github.io/", "https://other.github.io/Sashido01/"):
+                    "https://talonsqu.github.io/", "https://other.github.io/TalonSQU/"):
             self.assertFalse(safe_external(bad))
+
+    def test_predeployment_external_check_defers_only_own_website(self):
+        urls = {WEBSITE_URL, PORTAL_URL, "https://github.com/TalonSQU"}
+        for mode, expected in (("--external-before-deploy", urls - {WEBSITE_URL}),
+                               ("--external", urls)):
+            with self.subTest(mode=mode), patch("sys.argv", ["check_profile.py", mode]), \
+                    patch("check_profile.validate", return_value=([], urls, 0, 0)), \
+                    patch("check_profile.check_external", return_value=[]) as check:
+                self.assertEqual(main(), 0)
+                check.assert_called_once_with(expected)
 
     def test_public_website_missing(self):
         p = self.root / "README.md"
