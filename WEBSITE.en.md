@@ -24,7 +24,7 @@ The P03 baseline build (CI 48302094142) contained 21 files totaling 69,386 bytes
 
 ## Accessibility
 
-Targeted WCAG 2.2 checks: normal text contrast of at least 4.5:1, control borders and focus indicator contrast of at least 3:1, sequential keyboard navigation, skip-to-main, descriptive evidence link names, keyboard theme switching, reduced motion and no horizontal overflow at 320 CSS pixels. Primary controls have a minimum height of 44 px. CI checks the computed palettes of both themes, real Tab/Enter events, 320 px reflow, root font enlargement to 200% and text-spacing overrides. These are limited automated checks, not WCAG AA certification: manual screen-reader testing, actual browser zoom and the complete set of criteria remain separate tasks.
+Targeted WCAG 2.2 checks: normal text contrast of at least 4.5:1, control borders and focus indicator contrast of at least 3:1, sequential keyboard navigation, skip-to-main, descriptive evidence link names, keyboard theme switching, reduced motion and no horizontal overflow at 320 CSS pixels. Primary controls have a minimum height of 44 px. CI checks the computed palettes of both themes, native WebDriver keyboard actions (Tab, Enter, Space), including a trusted click event check when toggling the theme, 320 px reflow, root font enlargement to 200% and text-spacing overrides. These are limited automated checks, not WCAG AA certification: manual screen-reader testing, actual browser zoom and the complete set of criteria remain separate tasks.
 
 ## Checks and deployment
 

@@ -115,10 +115,13 @@ def check_accessibility(call, cdp, lang, theme, origin, page):
     def execute(script, args=None):
         return call("/execute/sync", {"script": script, "args": args or []})
 
-    def key(name, code, virtual):
-        for kind in ("keyDown", "keyUp"):
-            cdp("Input.dispatchKeyEvent", {"type": kind, "key": name, "code": code,
-                "windowsVirtualKeyCode": virtual, "nativeVirtualKeyCode": virtual})
+    def key(name):
+        # W3C WebDriver keyboard actions synthesize the native activation sequence,
+        # including the character event that raw CDP keyDown can omit.
+        value = {"Tab": "\ue004", "Enter": "\ue007", "Space": " "}[name]
+        call("/actions", {"actions": [{"type": "key", "id": "portfolio-keyboard",
+             "actions": [{"type": "keyDown", "value": value},
+                         {"type": "keyUp", "value": value}]}]})
 
     def focus():
         return execute("""const a=document.activeElement, s=getComputedStyle(a);
@@ -138,11 +141,11 @@ def check_accessibility(call, cdp, lang, theme, origin, page):
             or palette["main_count"] != 1 or palette["lang"] != lang
             or palette["motion"] != "auto"):
         raise ValueError(f"accessibility palette or semantics failed: {palette}")
-    key("Tab", "Tab", 9)
+    key("Tab")
     active = focus()
     if active["href"] != "#main" or not active["visible"] or active["outline"] < 3 or active["clip"] != "none":
         raise ValueError(f"skip link is not visibly focused: {active}")
-    key("Enter", "Enter", 13)
+    key("Enter")
     if focus()["id"] != "main":
         raise ValueError("skip link did not focus main")
     # Fresh navigation resets browser focus; verify native Tab order.
@@ -150,19 +153,41 @@ def check_accessibility(call, cdp, lang, theme, origin, page):
     expected = ["#main", "#top", "#projects", "#library", "#activity",
                 "en.html" if lang == "ru" else "index.html"]
     for href in expected:
-        key("Tab", "Tab", 9)
+        key("Tab")
         active = focus()
         if active["href"] != href or not active["visible"] or active["outline"] < 3:
             raise ValueError(f"keyboard order expected {href}: {active}")
-    key("Tab", "Tab", 9)
+    key("Tab")
     active = focus()
     if not active["theme"] or not active["label"] or not active["visible"] or active["outline"] < 3:
         raise ValueError(f"theme button cannot be reached: {active}")
-    key("Enter", "Enter", 13)
     opposite = "light" if theme == "dark" else "dark"
-    if execute("return document.documentElement.dataset.theme") != opposite:
-        raise ValueError("keyboard theme toggle failed")
-    other_palette = execute(ACCESSIBILITY)
+    execute("""
+      window.__themeKeys = [];
+      const button = document.querySelector('[data-theme-toggle]');
+      for (const type of ['keydown', 'keypress', 'keyup', 'click']) {
+        button.addEventListener(type, event => {
+          window.__themeKeys.push({type, key:event.key || '', trusted:event.isTrusted});
+        });
+      }
+    """)
+    def theme_state():
+        return execute("""
+          return {theme:document.documentElement.dataset.theme || null,
+                  label:document.querySelector('[data-theme-toggle]').getAttribute('aria-label'),
+                  events:window.__themeKeys};
+        """)
+    for press, expected_theme in (("Enter", opposite), ("Space", theme)):
+        before = theme_state()
+        key(press)
+        after = theme_state()
+        new_events = after["events"][len(before["events"]):]
+        if (after["theme"] != expected_theme or after["label"] == before["label"]
+                or not focus()["theme"]
+                or sum(event["type"] == "click" and event["trusted"] for event in new_events) != 1):
+            raise ValueError(f"keyboard theme toggle {press} failed: {after}")
+        if press == "Enter":
+            other_palette = execute(ACCESSIBILITY)
     if (any(other_palette[key] is None for key in ("text_min", "button_min", "control_min", "focus_min"))
             or min(other_palette["text_min"], other_palette["button_min"]) < 4.5
             or min(other_palette["control_min"], other_palette["focus_min"]) < 3):
@@ -192,7 +217,7 @@ def check_accessibility(call, cdp, lang, theme, origin, page):
         raise ValueError(f"text spacing reflow failed: {spaced}")
     print("Accessibility: " + json.dumps({"lang": lang, "theme": theme,
           "palette": palette, "alternate_theme": other_palette,
-          "keyboard": "PASS", "skip_link": "PASS", "reflow_320": "PASS",
+          "keyboard": "PASS", "theme_enter_space": "PASS", "skip_link": "PASS", "reflow_320": "PASS",
           "text_resize_200": "PASS", "text_spacing": "PASS",
           "scope": "public" if origin == PUBLIC else "loopback"}, sort_keys=True), flush=True)
 
