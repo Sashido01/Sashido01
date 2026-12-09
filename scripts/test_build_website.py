@@ -163,8 +163,8 @@ class WebsiteTests(unittest.TestCase):
         report = site.page_budget(artifact)
         self.assertEqual(len(report), 4)
         for row in report:
-            self.assertEqual(row["critical_resources"], 4)
-            self.assertEqual(row["full_resources"], 10)
+            self.assertEqual(row["critical_resources"], 5)
+            self.assertEqual(row["full_resources"], 11)
             self.assertLessEqual(row["critical_bytes"], site.MAX_CRITICAL_BYTES)
             self.assertLessEqual(row["full_bytes"], site.MAX_PAGE_BYTES)
             self.assertEqual(row["full_bytes"] - row["critical_bytes"], sum(
@@ -185,6 +185,21 @@ class WebsiteTests(unittest.TestCase):
                             page.replace('height="112"', '', 1),
                             page.replace('fetchpriority="high"', 'fetchpriority="low"', 1)):
                 self.assertNotEqual(altered, page)
+                with self.assertRaises(ValueError):
+                    site.validate_page(altered, lang)
+
+    def test_explicit_local_favicon(self):
+        artifact = site.assemble(site.ROOT, SHA)
+        svg = ET.fromstring(artifact["favicon.svg"])
+        self.assertEqual(svg.get("viewBox"), "0 0 64 64")
+        self.assertEqual(svg.find("{http://www.w3.org/2000/svg}title").text, "TalonSQU")
+        link = '<link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">'
+        for lang, name in (("ru", "index.html"), ("en", "en.html")):
+            page = artifact[name].decode("utf-8")
+            self.assertIn(link, page)
+            self.assertEqual(site.validate_page(page, lang).icons, ["favicon.svg"])
+            for altered in (page.replace(link, "", 1), page.replace(link, link + link, 1),
+                            page.replace(link, link.replace("favicon.svg", "/favicon.ico"), 1)):
                 with self.assertRaises(ValueError):
                     site.validate_page(altered, lang)
 

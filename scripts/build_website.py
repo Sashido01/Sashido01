@@ -30,7 +30,7 @@ SLUGS = dict(zip(projects.PROJECTS, ("tessera", "yaplix", "tinvest-devkit",
                                     "scopeanchor", "flowparity", "21percent")))
 ASSETS = ("talonsqu-dark.svg", "talonsqu-light.svg") + tuple(
     f"projects/{slug}-{theme}.svg" for slug in SLUGS.values() for theme in ("dark", "light"))
-OUTPUTS = {"index.html", "en.html", "style.css", "theme.js", "build.json", "sitemap.xml", SOCIAL_PATH} | {
+OUTPUTS = {"index.html", "en.html", "style.css", "theme.js", "build.json", "sitemap.xml", "favicon.svg", SOCIAL_PATH} | {
     "assets/" + name for name in ASSETS}
 MAX_BYTES = 160_000
 MAX_PAGE_BYTES = 45_000
@@ -237,6 +237,7 @@ def render(lang, rows, activity):
 <meta name="twitter:image" content="{SOCIAL_URL}">
 <meta name="twitter:image:alt" content="{e(SOCIAL_ALT[lang])}">
 <script type="application/ld+json">{schema_json(lang)}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js" defer></script>
 </head>
@@ -286,6 +287,7 @@ class SiteParser(HTMLParser):
         self.schema_blocks = []
         self.schema_parts = None
         self.images = {}
+        self.icons = []
 
     def handle_starttag(self, tag, pairs):
         attrs = dict(pairs)
@@ -297,6 +299,11 @@ class SiteParser(HTMLParser):
             raise ValueError("unexpected HTML element")
         if tag == "head":
             self.in_head = True
+        if tag == "link" and attrs.get("rel") == "icon":
+            if not self.in_head or attrs != {"rel": "icon", "type": "image/svg+xml",
+                                             "href": "favicon.svg", "sizes": "any"}:
+                raise ValueError("unexpected favicon")
+            self.icons.append(attrs["href"])
         if tag == "link" and attrs.get("rel") in {"canonical", "alternate"}:
             if not self.in_head:
                 raise ValueError("SEO link outside head")
@@ -382,6 +389,8 @@ def validate_page(page, lang):
                      "twitter:image:alt": SOCIAL_ALT[lang]}
     if len(parser.social_card) != len(expected_card) or dict(parser.social_card) != expected_card:
         raise ValueError("incorrect social card metadata")
+    if parser.icons != ["favicon.svg"]:
+        raise ValueError("missing or duplicate favicon")
     if set(parser.images) != set(IMAGE_SIZES):
         raise ValueError("missing website picture")
     for url in parser.urls:
@@ -423,7 +432,7 @@ def page_budget(outputs):
     rows = []
     for page in ("index.html", "en.html"):
         for theme in ("dark", "light"):
-            core = (page, "style.css", "theme.js", f"assets/talonsqu-{theme}.svg")
+            core = (page, "style.css", "theme.js", "favicon.svg", f"assets/talonsqu-{theme}.svg")
             deferred = tuple(f"assets/{stem}-{theme}.svg" for stem in IMAGE_SIZES if stem != "talonsqu")
             critical = sum(len(outputs[name]) for name in core)
             full = critical + sum(len(outputs[name]) for name in deferred)
@@ -450,6 +459,8 @@ def assemble(root, source):
         outputs[name] = page.encode("utf-8")
     outputs["style.css"] = read_source(root, "site/style.css")
     outputs["theme.js"] = read_source(root, "site/theme.js")
+    outputs["favicon.svg"] = read_source(root, "site/favicon.svg")
+    check_profile.svg_check(root / "site/favicon.svg")
     outputs["sitemap.xml"] = sitemap()
     outputs[SOCIAL_PATH] = validate_social_image(read_source(root, "site/social.png"))
     for name in ASSETS:
@@ -496,6 +507,8 @@ def verify_public(root, source):
                 req = Request(PUBLIC + name, headers={"User-Agent": "TalonSQU-portfolio-verifier",
                                                        "Cache-Control": "no-cache"})
                 with opener.open(req, timeout=10) as response:
+                    if name == "favicon.svg" and response.headers.get_content_type() != "image/svg+xml":
+                        raise ValueError("unexpected published favicon MIME type")
                     if name == SOCIAL_PATH and response.headers.get_content_type() != "image/png":
                         raise ValueError("unexpected published social image MIME type")
                     if response.status != 200 or response.read(len(data) + 1) != data:
