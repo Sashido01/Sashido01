@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -109,6 +110,53 @@ class WebsiteTests(unittest.TestCase):
                             page.replace('property="og:image:alt"', 'property="og:wrong"', 1)):
                 with self.assertRaises(ValueError):
                     site.validate_page(altered, lang)
+
+    def test_structured_profile_data(self):
+        artifact = site.assemble(site.ROOT, SHA)
+        for lang, name in (("ru", "index.html"), ("en", "en.html")):
+            page = artifact[name].decode("utf-8")
+            parser = site.validate_page(page, lang)
+            self.assertEqual(len(parser.schema_blocks), 1)
+            data = json.loads(parser.schema_blocks[0])
+            self.assertEqual(data, {
+                "@context": "https://schema.org", "@type": "ProfilePage",
+                "@id": site.PAGE_URLS[lang] + "#profile",
+                "url": site.PAGE_URLS[lang], "inLanguage": lang,
+                "name": "TalonSQU — " + site.COPY[lang]["title"],
+                "description": site.COPY[lang]["lead"],
+                "isPartOf": {"@type": "WebSite", "@id": site.PUBLIC + "#website",
+                             "name": "TalonSQU", "url": site.PUBLIC},
+                "mainEntity": {"@type": "Person", "@id": site.PUBLIC + "#person",
+                               "name": "TalonSQU", "url": site.PUBLIC,
+                               "sameAs": [site.GITHUB]},
+            })
+            block = '<script type="application/ld+json">' + parser.schema_blocks[0] + '</script>'
+            self.assertIn(block, page)
+            for altered in (
+                    page.replace(block, "", 1),
+                    page.replace(block, block + block, 1),
+                    page.replace(block, '<script type="application/ld+json">{bad}</script>', 1),
+                    page.replace(block, block.replace('"Person"', '"Organization"'), 1),
+                    page.replace(block, block.replace('"sameAs"', '"unverified"'), 1),
+                    page.replace(block, block.replace(site.GITHUB, "https://evil.example/"), 1),
+                    page.replace(block, block.replace('"name":"TalonSQU"', '"email":"private@example.com","name":"TalonSQU"'), 1),
+                    page.replace(block, block.replace('type="application/ld+json"', 'type="text/javascript"'), 1),
+                    page.replace(block, block.replace('type="application/ld+json"', 'type="text/javascript" type="application/ld+json"'), 1),
+                    page.replace(block, block.replace('type="application/ld+json"', 'type="application/ld+json" src="theme.js"'), 1),
+                    page.replace(block, "", 1).replace("</head>", "</head>" + block, 1),
+                    page.replace(block, block + '<script>alert(1)</script>', 1)):
+                self.assertNotEqual(altered, page)
+                with self.subTest(lang=lang), self.assertRaises(ValueError):
+                    site.validate_page(altered, lang)
+
+    def test_schema_serialization_escapes_html(self):
+        payload = '</script><script>alert(1)</script>&'
+        with patch.dict(site.COPY["en"], {"lead": payload}):
+            encoded = site.schema_json("en")
+            self.assertNotIn("<", encoded)
+            self.assertNotIn(">", encoded)
+            self.assertNotIn("&", encoded)
+            self.assertEqual(json.loads(encoded)["description"], payload)
 
     def test_changed_data_and_prerelease(self):
         rows = [dict(row) for row in self.rows]

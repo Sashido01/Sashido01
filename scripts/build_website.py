@@ -146,6 +146,30 @@ def doc_url(name, lang):
     return f"{PROFILE}/blob/main/{name}{'.en' if lang == 'en' else ''}.md"
 
 
+def profile_schema(lang):
+    c = COPY[lang]
+    return {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "@id": PAGE_URLS[lang] + "#profile",
+        "url": PAGE_URLS[lang],
+        "name": "TalonSQU — " + c["title"],
+        "description": c["lead"],
+        "inLanguage": lang,
+        "isPartOf": {"@type": "WebSite", "@id": PUBLIC + "#website",
+                     "name": "TalonSQU", "url": PUBLIC},
+        "mainEntity": {"@type": "Person", "@id": PUBLIC + "#person",
+                       "name": "TalonSQU", "url": PUBLIC,
+                       "sameAs": [GITHUB]},
+    }
+
+
+def schema_json(lang):
+    # JSON-LD is inert data, but HTML script closing sequences must never be embedded.
+    return (json.dumps(profile_schema(lang), ensure_ascii=True, separators=(",", ":"), allow_nan=False)
+            .replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026"))
+
+
 def render(lang, rows, activity):
     projects.validate_rows(rows)
     releases.validate_rows(activity)
@@ -204,6 +228,7 @@ def render(lang, rows, activity):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SOCIAL_URL}">
 <meta name="twitter:image:alt" content="{e(SOCIAL_ALT[lang])}">
+<script type="application/ld+json">{schema_json(lang)}</script>
 <link rel="stylesheet" href="style.css">
 <script src="theme.js" defer></script>
 </head>
@@ -250,9 +275,13 @@ class SiteParser(HTMLParser):
         self.alternates = []
         self.open_graph = []
         self.social_card = []
+        self.schema_blocks = []
+        self.schema_parts = None
 
     def handle_starttag(self, tag, pairs):
         attrs = dict(pairs)
+        if len(attrs) != len(pairs):
+            raise ValueError("duplicate HTML attribute")
         if any(k.startswith("on") or k == "style" for k in attrs):
             raise ValueError("unexpected inline active content")
         if tag in {"iframe", "object", "embed", "form", "base"}:
@@ -288,11 +317,24 @@ class SiteParser(HTMLParser):
                 self.urls.append(attrs[attr])
         if tag == "img" and not attrs.get("alt", "").strip():
             raise ValueError("missing image alt")
-        if tag == "script" and attrs.get("src") != "theme.js":
-            raise ValueError("unexpected script")
+        if tag == "script":
+            if attrs == {"type": "application/ld+json"} and self.in_head:
+                if self.schema_parts is not None or self.schema_blocks:
+                    raise ValueError("duplicate structured data")
+                self.schema_parts = []
+            elif attrs != {"src": "theme.js", "defer": None}:
+                raise ValueError("unexpected script")
+
+
+    def handle_data(self, data):
+        if self.schema_parts is not None:
+            self.schema_parts.append(data)
 
 
     def handle_endtag(self, tag):
+        if tag == "script" and self.schema_parts is not None:
+            self.schema_blocks.append("".join(self.schema_parts))
+            self.schema_parts = None
         if tag == "head":
             self.in_head = False
 
@@ -300,6 +342,9 @@ class SiteParser(HTMLParser):
 def validate_page(page, lang):
     parser = SiteParser()
     parser.feed(page)
+    parser.close()
+    if parser.schema_parts is not None or parser.schema_blocks != [schema_json(lang)]:
+        raise ValueError("incorrect structured profile data")
     if parser.lang != lang or parser.h1 != 1 or not {"main", "top", "projects", "library", "activity"} <= parser.ids:
         raise ValueError("invalid page structure")
     if (parser.canonicals != [PAGE_URLS[lang]] or len(parser.alternates) != len(LANGUAGE_URLS)
