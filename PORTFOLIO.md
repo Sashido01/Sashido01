@@ -149,7 +149,7 @@ graph TD
 
 | Проект | Основной язык | Последний push (UTC) |
 | --- | --- | --- |
-| [TESSERA](https://github.com/TalonSQU/TESSERA) | Python | 2026-12-08 |
+| [TESSERA](https://github.com/TalonSQU/TESSERA) | Python | 2026-12-09 |
 | [YAPLIX](https://github.com/TalonSQU/YAPLIX) | TypeScript | 2026-11-06 |
 | [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) | Python | 2026-11-30 |
 | [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) | Python | 2026-11-02 |
