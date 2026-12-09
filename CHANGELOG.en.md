@@ -1,0 +1,17 @@
+# Changelog
+
+[Русский](CHANGELOG.md) · **English**
+
+[Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
+
+## v0.1.0
+
+The first stable release of the TalonSQU personal engineering portfolio.
+
+- Public profile and bilingual static showcase of six projects, four engineering case studies, documented research, demonstrations and competency map.
+- Branded light and dark themes, responsive layout, technical SEO, social preview, structured data and favicon.
+- Deterministic build with no third-party runtime dependencies, resource budgets, published-byte verification and targeted browser accessibility checks.
+- Automated public snapshot refresh and CI with exact source SHA validation.
+- Reproducible website ZIP, SHA-256 checksum and a separate build provenance procedure. Ordinary pushes do not publish GitHub Releases.
+
+The original scope was accepted by the owner; historical [CI run 44](https://github.com/TalonSQU/TalonSQU/actions/runs/48359572541) confirmed 94 tests and 22 published files. Release requires a separate successful CI for the exact release source and artifact verification. Full WCAG AA conformance, field metrics, indexing and social preview rendering are not claimed.

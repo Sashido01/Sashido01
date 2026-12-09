@@ -215,3 +215,5 @@ jobs:
         run: python3 -B scripts/build_website.py --source "$(git rev-parse HEAD)" --verify-public
       - name: Measure public browser performance
         run: python3 -B scripts/measure_website.py --public
+      - name: Record accepted release source
+        run: echo "RELEASE_ACCEPTED_SOURCE=$(git rev-parse HEAD)"
