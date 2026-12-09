@@ -1,9 +1,9 @@
 **Русский** · [English](README.en.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg">
-  <img src="assets/profile-dark.svg" alt="TalonSQU — фирменный знак профиля" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/talonsqu-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/talonsqu-light.svg">
+  <img src="assets/talonsqu-dark.svg" alt="TalonSQU — фирменный знак профиля" width="100%">
 </picture>
 
 # Инженерное портфолио

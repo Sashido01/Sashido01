@@ -19,7 +19,7 @@ PROFILE = GITHUB + "/TalonSQU"
 PUBLIC = "https://talonsqu.github.io/TalonSQU/"
 SLUGS = dict(zip(projects.PROJECTS, ("tessera", "yaplix", "tinvest-devkit",
                                     "scopeanchor", "flowparity", "21percent")))
-ASSETS = ("profile-dark.svg", "profile-light.svg") + tuple(
+ASSETS = ("talonsqu-dark.svg", "talonsqu-light.svg") + tuple(
     f"projects/{slug}-{theme}.svg" for slug in SLUGS.values() for theme in ("dark", "light"))
 OUTPUTS = {"index.html", "en.html", "style.css", "theme.js", "build.json"} | {
     "assets/" + name for name in ASSETS}
@@ -196,7 +196,7 @@ def render(lang, rows, activity):
 <p class="eyebrow">Software Developer / AI Engineering / Backend</p>
 <h1>{e(c["title"])}</h1><p class="lead">{e(c["lead"])}</p>
 <div class="actions">{anchor("#projects", c["primary"], "button primary")}{anchor(GITHUB, c["secondary"], "button")}</div>
-</div><div class="identity">{picture("profile", "TalonSQU — Engineering portfolio")}<div class="system">{system}</div></div></section>
+</div><div class="identity">{picture("talonsqu", "TalonSQU — Engineering portfolio")}<div class="system">{system}</div></div></section>
 <div class="metrics">{metrics}</div>
 <section class="section" id="projects"><p class="eyebrow">01 / Engineering showcase</p><h2>{e(c["featured"])}</h2>
 <p class="section-intro">{e(c["projects_intro"])}</p><div class="grid">{"".join(cards[:3])}</div>

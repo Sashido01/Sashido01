@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 import build_website as site
 import public_stats as projects
@@ -26,6 +27,22 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual(set(manifest["files"]), site.OUTPUTS - {"build.json"})
         self.assertTrue(all(site.hashlib.sha256(a[k]).hexdigest() == v
                             for k, v in manifest["files"].items()))
+
+    def test_profile_wordmark_and_theme_references(self):
+        ns = {"svg": "http://www.w3.org/2000/svg"}
+        artifact = site.assemble(site.ROOT, SHA)
+        for theme in ("dark", "light"):
+            name = f"assets/talonsqu-{theme}.svg"
+            with self.subTest(theme=theme):
+                for payload in ((site.ROOT / name).read_bytes(), artifact[name]):
+                    svg = ET.fromstring(payload)
+                    self.assertEqual("".join(svg.find("svg:title", ns).itertext()), "TalonSQU")
+                    self.assertEqual(["".join(node.itertext()) for node in
+                                      svg.findall(".//svg:text", ns)], ["TalonSQU"])
+                for doc in ("README.md", "README.en.md", "PORTFOLIO.md", "PORTFOLIO.en.md"):
+                    self.assertIn(name, (site.ROOT / doc).read_text(encoding="utf-8"))
+                for page in ("index.html", "en.html"):
+                    self.assertIn(name.encode(), artifact[page])
 
     def test_languages_projects_and_links(self):
         for lang in ("ru", "en"):

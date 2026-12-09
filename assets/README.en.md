@@ -12,8 +12,8 @@ Technical minimalism. A geometric emblem made of two connected outlines represen
 
 | File | Purpose |
 | --- | --- |
-| [profile-dark.svg](profile-dark.svg) | Dark banner and fallback image |
-| [profile-light.svg](profile-light.svg) | Light banner |
+| [talonsqu-dark.svg](talonsqu-dark.svg) | Dark banner and fallback image |
+| [talonsqu-light.svg](talonsqu-light.svg) | Light banner |
 
 Both files are editable static 1000 × 240 SVGs, without scripts, external fonts, raster images, animation, or network dependencies.
 
