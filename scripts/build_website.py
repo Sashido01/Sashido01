@@ -196,7 +196,7 @@ def render(lang, rows, activity):
             + picture("projects/" + SLUGS[project], name + " — " + category)
             + f'<p class="eyebrow">{e(category)}</p><h3>{anchor(GITHUB + "/" + project, name)}</h3>'
             + f'<p>{e(desc)}</p><p class="outcome">{e(outcome)}</p>'
-            + f'<p class="evidence">{anchor(GITHUB + evidence, c["evidence"])}</p>'
+            + f'<p class="evidence"><a href="{e(GITHUB + evidence)}" aria-label="{e(c["evidence"] + ": " + name)}">{e(c["evidence"])}</a></p>'
             + f'<p class="meta">{e(meta)}</p></article>')
     docs = "".join(f'<a href="{e(doc_url(name, lang))}"><strong>{e(title)}</strong>'
                    f'<span>{e(desc)}</span></a>' for name, title, desc in c["docs"])
@@ -249,7 +249,7 @@ def render(lang, rows, activity):
 <div class="controls"><a href="{other}" hreflang="{other_lang}" lang="{other_lang}">{e(c["language"])}</a>
 <button class="theme" type="button" data-theme-toggle data-label-light="{e(c["light"])}" data-label-dark="{e(c["dark"])}" hidden>{e(c["light"])}</button></div>
 </div></header>
-<main id="main" class="wrap">
+<main id="main" class="wrap" tabindex="-1">
 <section class="hero"><div>
 <p class="eyebrow">Software Developer / AI Engineering / Backend</p>
 <h1>{e(c["title"])}</h1><p class="lead">{e(c["lead"])}</p>
@@ -288,6 +288,8 @@ class SiteParser(HTMLParser):
         self.schema_parts = None
         self.images = {}
         self.icons = []
+        self.main_focus = False
+        self.evidence_labels = []
 
     def handle_starttag(self, tag, pairs):
         attrs = dict(pairs)
@@ -322,6 +324,10 @@ class SiteParser(HTMLParser):
             self.social_card.append((attrs["name"], attrs.get("content")))
         if tag == "html":
             self.lang = attrs.get("lang")
+        if tag == "main" and attrs.get("id") == "main":
+            self.main_focus = attrs.get("tabindex") == "-1"
+        if tag == "a" and "aria-label" in attrs:
+            self.evidence_labels.append(attrs["aria-label"])
         if tag == "h1":
             self.h1 += 1
         if "id" in attrs:
@@ -389,6 +395,9 @@ def validate_page(page, lang):
                      "twitter:image:alt": SOCIAL_ALT[lang]}
     if len(parser.social_card) != len(expected_card) or dict(parser.social_card) != expected_card:
         raise ValueError("incorrect social card metadata")
+    if not parser.main_focus or parser.evidence_labels != [COPY[lang]["evidence"] + ": " + p[0]
+                                                           for p in COPY[lang]["projects"]]:
+        raise ValueError("invalid accessible navigation")
     if parser.icons != ["favicon.svg"]:
         raise ValueError("missing or duplicate favicon")
     if set(parser.images) != set(IMAGE_SIZES):

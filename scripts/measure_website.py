@@ -82,6 +82,121 @@ const done = arguments[arguments.length - 1];
 """
 
 
+ACCESSIBILITY = """
+const root = document.documentElement;
+const css = getComputedStyle(root);
+const value = key => css.getPropertyValue('--' + key).trim();
+const lum = hex => {
+  const full = hex.length === 4 ? '#' + [...hex.slice(1)].map(c => c+c).join('') : hex;
+  return [1,3,5].map(i => parseInt(full.slice(i,i+2),16)/255)
+    .map(x => x <= .04045 ? x/12.92 : ((x+.055)/1.055)**2.4)
+    .reduce((a,x,i) => a+x*[.2126,.7152,.0722][i],0);
+};
+const contrast = (a,b) => {
+  const x = lum(value(a)), y = lum(value(b));
+  return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);
+};
+const backgrounds = ['bg','panel','panel2'];
+const textMin = Math.min(...['text','muted','accent','violet'].flatMap(a => backgrounds.map(b => contrast(a,b))));
+const controlMin = Math.min(...backgrounds.map(b => contrast('control-line',b)));
+const buttonMin = Math.min(contrast('button','accent'),contrast('button','violet'));
+const targets = [...document.querySelectorAll('.brand, nav a, .controls a, .theme, .button')];
+return {text_min: textMin, control_min: controlMin, button_min: buttonMin,
+  focus_min: Math.min(...backgrounds.map(b => contrast('accent',b))),
+  target_min_height: Math.min(...targets.map(a => a.getBoundingClientRect().height)),
+  target_min_width: Math.min(...targets.map(a => a.getBoundingClientRect().width)),
+  scroll_width: root.scrollWidth, client_width: root.clientWidth,
+  main_count: document.querySelectorAll('main').length,
+  lang: root.lang, motion: css.scrollBehavior};
+"""
+
+
+def check_accessibility(call, cdp, lang, theme, origin, page):
+    def execute(script, args=None):
+        return call("/execute/sync", {"script": script, "args": args or []})
+
+    def key(name, code, virtual):
+        for kind in ("keyDown", "keyUp"):
+            cdp("Input.dispatchKeyEvent", {"type": kind, "key": name, "code": code,
+                "windowsVirtualKeyCode": virtual, "nativeVirtualKeyCode": virtual})
+
+    def focus():
+        return execute("""const a=document.activeElement, s=getComputedStyle(a);
+          return {id:a.id, href:a.getAttribute('href'), theme:a.hasAttribute('data-theme-toggle'),
+                  label:a.getAttribute('aria-label'), visible:a.matches(':focus-visible'),
+                  outline:parseFloat(s.outlineWidth), clip:s.clipPath};""")
+
+    cdp("Emulation.setEmulatedMedia", {"features": [
+        {"name": "prefers-color-scheme", "value": theme},
+        {"name": "prefers-reduced-motion", "value": "reduce"}]})
+    execute("window.scrollTo(0,0)")
+    palette = execute(ACCESSIBILITY)
+    if (any(palette[key] is None for key in ("text_min", "button_min", "control_min", "focus_min"))
+            or min(palette["text_min"], palette["button_min"]) < 4.5
+            or min(palette["control_min"], palette["focus_min"]) < 3
+            or palette["target_min_height"] < 44 or palette["target_min_width"] < 24
+            or palette["main_count"] != 1 or palette["lang"] != lang
+            or palette["motion"] != "auto"):
+        raise ValueError(f"accessibility palette or semantics failed: {palette}")
+    key("Tab", "Tab", 9)
+    active = focus()
+    if active["href"] != "#main" or not active["visible"] or active["outline"] < 3 or active["clip"] != "none":
+        raise ValueError(f"skip link is not visibly focused: {active}")
+    key("Enter", "Enter", 13)
+    if focus()["id"] != "main":
+        raise ValueError("skip link did not focus main")
+    # Fresh navigation resets browser focus; verify native Tab order.
+    call("/url", {"url": origin + page + "?a11y=keyboard"})
+    expected = ["#main", "#top", "#projects", "#library", "#activity",
+                "en.html" if lang == "ru" else "index.html"]
+    for href in expected:
+        key("Tab", "Tab", 9)
+        active = focus()
+        if active["href"] != href or not active["visible"] or active["outline"] < 3:
+            raise ValueError(f"keyboard order expected {href}: {active}")
+    key("Tab", "Tab", 9)
+    active = focus()
+    if not active["theme"] or not active["label"] or not active["visible"] or active["outline"] < 3:
+        raise ValueError(f"theme button cannot be reached: {active}")
+    key("Enter", "Enter", 13)
+    opposite = "light" if theme == "dark" else "dark"
+    if execute("return document.documentElement.dataset.theme") != opposite:
+        raise ValueError("keyboard theme toggle failed")
+    other_palette = execute(ACCESSIBILITY)
+    if (any(other_palette[key] is None for key in ("text_min", "button_min", "control_min", "focus_min"))
+            or min(other_palette["text_min"], other_palette["button_min"]) < 4.5
+            or min(other_palette["control_min"], other_palette["focus_min"]) < 3):
+        raise ValueError(f"alternate theme contrast failed: {other_palette}")
+    cdp("Emulation.setDeviceMetricsOverride",
+        {"width": 320, "height": 720, "deviceScaleFactor": 1, "mobile": True})
+    for scale in ("100%", "200%"):
+        # Simulate root text enlargement and WCAG text-spacing overrides separately
+        # from browser zoom; inject only in the disposable test browser.
+        resized = execute("""
+          document.documentElement.style.fontSize=arguments[0];
+          const root=document.documentElement;
+          return {client:root.clientWidth, scroll:root.scrollWidth,
+                  size:parseFloat(getComputedStyle(document.body).fontSize)};
+        """, [scale])
+        if resized["client"] != 320 or resized["scroll"] > 321 or resized["size"] < (32 if scale == "200%" else 16):
+            raise ValueError(f"320px reflow/text enlargement failed: {resized}")
+    execute("document.documentElement.style.fontSize='100%'")
+    spaced = execute("""
+      for (const e of document.querySelectorAll('body *')) {
+        e.style.lineHeight='1.5'; e.style.letterSpacing='.12em'; e.style.wordSpacing='.16em';
+        if (e.tagName === 'P') e.style.marginBottom='2em';
+      }
+      return {client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth};
+    """)
+    if spaced["client"] != 320 or spaced["scroll"] > 321:
+        raise ValueError(f"text spacing reflow failed: {spaced}")
+    print("Accessibility: " + json.dumps({"lang": lang, "theme": theme,
+          "palette": palette, "alternate_theme": other_palette,
+          "keyboard": "PASS", "skip_link": "PASS", "reflow_320": "PASS",
+          "text_resize_200": "PASS", "text_spacing": "PASS",
+          "scope": "public" if origin == PUBLIC else "loopback"}, sort_keys=True), flush=True)
+
+
 def driver_request(base, path, payload=None, method=None):
     data = None if payload is None else json.dumps(payload).encode()
     request = Request(base + path, data=data, method=method,
@@ -192,6 +307,8 @@ def measure(base, origin, page, viewport, theme):
                       "mobile_viewport": mobile, "browser": session["capabilities"]["browserVersion"],
                       "scope": "public" if origin == PUBLIC else "loopback"})
         print("Browser performance: " + json.dumps(stats, sort_keys=True), flush=True)
+        call("/url", {"url": target + "?a11y=skip"})
+        check_accessibility(call, cdp, "ru" if page == "index.html" else "en", theme, origin, page)
     finally:
         driver_request(base, prefix, method="DELETE")
 
@@ -202,6 +319,7 @@ def run(origin):
             for viewport, theme in (((1440, 900, False), "dark"), ((390, 844, True), "light")):
                 measure(base, origin, page, viewport, theme)
     print("Browser performance: 4/4 navigation and image checks; PASS")
+    print("Accessibility: 4/4 targeted browser checks; PASS")
 
 
 def main():

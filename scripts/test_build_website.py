@@ -203,6 +203,18 @@ class WebsiteTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     site.validate_page(altered, lang)
 
+    def test_accessible_navigation(self):
+        for lang in ("ru", "en"):
+            page = site.render(lang, self.rows, self.activity)
+            parser = site.validate_page(page, lang)
+            self.assertTrue(parser.main_focus)
+            self.assertEqual(len(set(parser.evidence_labels)), 6)
+            for altered in (page.replace('tabindex="-1"', '', 1),
+                            page.replace('aria-label="' + parser.evidence_labels[0] + '"', '', 1)):
+                self.assertNotEqual(altered, page)
+                with self.assertRaises(ValueError):
+                    site.validate_page(altered, lang)
+
     def test_changed_data_and_prerelease(self):
         rows = [dict(row) for row in self.rows]
         rows[0]["last_push_utc"] = "2026-01-02"
