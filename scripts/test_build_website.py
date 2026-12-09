@@ -86,6 +86,30 @@ class WebsiteTests(unittest.TestCase):
                 with self.subTest(lang=lang, altered=altered[:80]), self.assertRaises(ValueError):
                     site.validate_page(altered, lang)
 
+    def test_social_preview(self):
+        artifact = site.assemble(site.ROOT, SHA)
+        data = artifact[site.SOCIAL_PATH]
+        self.assertEqual(len(data), 6610)
+        self.assertEqual(site.hashlib.sha256(data).hexdigest(),
+                         "5aacdac9885f12e856c06a586b4bb7563eff8990ebaa14e023da3531c52bebd5")
+        self.assertEqual((int.from_bytes(data[16:20], "big"),
+                          int.from_bytes(data[20:24], "big")), (1200, 630))
+        for bad in (b"", data[:-1], data[:16] + b"\x00" * 8 + data[24:],
+                    data[:50] + bytes([data[50] ^ 1]) + data[51:]):
+            with self.assertRaises(ValueError):
+                site.validate_social_image(bad)
+        for lang, name in (("ru", "index.html"), ("en", "en.html")):
+            page = artifact[name].decode("utf-8")
+            parser = site.validate_page(page, lang)
+            self.assertEqual(dict(parser.open_graph)["og:image"], site.SOCIAL_URL)
+            self.assertEqual(dict(parser.open_graph)["og:image:alt"], site.SOCIAL_ALT[lang])
+            self.assertEqual(dict(parser.social_card)["twitter:card"], "summary_large_image")
+            for altered in (page.replace(site.SOCIAL_URL, "https://evil.example/preview.png", 1),
+                            page.replace('content="summary_large_image"', 'content="summary"', 1),
+                            page.replace('property="og:image:alt"', 'property="og:wrong"', 1)):
+                with self.assertRaises(ValueError):
+                    site.validate_page(altered, lang)
+
     def test_changed_data_and_prerelease(self):
         rows = [dict(row) for row in self.rows]
         rows[0]["last_push_utc"] = "2026-01-02"

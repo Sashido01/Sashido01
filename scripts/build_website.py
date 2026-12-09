@@ -19,11 +19,17 @@ PROFILE = GITHUB + "/TalonSQU"
 PUBLIC = "https://talonsqu.github.io/TalonSQU/"
 PAGE_URLS = {"ru": PUBLIC, "en": PUBLIC + "en.html"}
 LANGUAGE_URLS = {**PAGE_URLS, "x-default": PUBLIC}
+SOCIAL_PATH = "assets/social.png"
+SOCIAL_URL = PUBLIC + SOCIAL_PATH
+SOCIAL_SIZE = (1200, 630)
+SOCIAL_SHA256 = "5aacdac9885f12e856c06a586b4bb7563eff8990ebaa14e023da3531c52bebd5"
+SOCIAL_ALT = {"ru": "TalonSQU — инженерное портфолио, фирменная эмблема на тёмном фоне",
+              "en": "TalonSQU — engineering portfolio, brand emblem on a dark background"}
 SLUGS = dict(zip(projects.PROJECTS, ("tessera", "yaplix", "tinvest-devkit",
                                     "scopeanchor", "flowparity", "21percent")))
 ASSETS = ("talonsqu-dark.svg", "talonsqu-light.svg") + tuple(
     f"projects/{slug}-{theme}.svg" for slug in SLUGS.values() for theme in ("dark", "light"))
-OUTPUTS = {"index.html", "en.html", "style.css", "theme.js", "build.json", "sitemap.xml"} | {
+OUTPUTS = {"index.html", "en.html", "style.css", "theme.js", "build.json", "sitemap.xml", SOCIAL_PATH} | {
     "assets/" + name for name in ASSETS}
 MAX_BYTES = 160_000
 
@@ -190,6 +196,14 @@ def render(lang, rows, activity):
 <meta property="og:title" content="TalonSQU — {e(c["title"])}">
 <meta property="og:description" content="{e(c["lead"])}">
 <meta property="og:url" content="{PAGE_URLS[lang]}">
+<meta property="og:image" content="{SOCIAL_URL}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="{SOCIAL_SIZE[0]}">
+<meta property="og:image:height" content="{SOCIAL_SIZE[1]}">
+<meta property="og:image:alt" content="{e(SOCIAL_ALT[lang])}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SOCIAL_URL}">
+<meta name="twitter:image:alt" content="{e(SOCIAL_ALT[lang])}">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js" defer></script>
 </head>
@@ -235,6 +249,7 @@ class SiteParser(HTMLParser):
         self.canonicals = []
         self.alternates = []
         self.open_graph = []
+        self.social_card = []
 
     def handle_starttag(self, tag, pairs):
         attrs = dict(pairs)
@@ -256,6 +271,10 @@ class SiteParser(HTMLParser):
             if not self.in_head:
                 raise ValueError("Open Graph metadata outside head")
             self.open_graph.append((attrs["property"], attrs.get("content")))
+        if tag == "meta" and attrs.get("name", "").startswith("twitter:"):
+            if not self.in_head:
+                raise ValueError("social card metadata outside head")
+            self.social_card.append((attrs["name"], attrs.get("content")))
         if tag == "html":
             self.lang = attrs.get("lang")
         if tag == "h1":
@@ -288,9 +307,16 @@ def validate_page(page, lang):
         raise ValueError("incorrect canonical or language alternatives")
     expected_og = {"og:type": "website", "og:site_name": "TalonSQU",
                    "og:title": "TalonSQU — " + COPY[lang]["title"],
-                   "og:description": COPY[lang]["lead"], "og:url": PAGE_URLS[lang]}
+                   "og:description": COPY[lang]["lead"], "og:url": PAGE_URLS[lang],
+                   "og:image": SOCIAL_URL, "og:image:type": "image/png",
+                   "og:image:width": str(SOCIAL_SIZE[0]), "og:image:height": str(SOCIAL_SIZE[1]),
+                   "og:image:alt": SOCIAL_ALT[lang]}
     if len(parser.open_graph) != len(expected_og) or dict(parser.open_graph) != expected_og:
         raise ValueError("incorrect Open Graph metadata")
+    expected_card = {"twitter:card": "summary_large_image", "twitter:image": SOCIAL_URL,
+                     "twitter:image:alt": SOCIAL_ALT[lang]}
+    if len(parser.social_card) != len(expected_card) or dict(parser.social_card) != expected_card:
+        raise ValueError("incorrect social card metadata")
     for url in parser.urls:
         if url.startswith("#"):
             if url[1:] not in parser.ids:
@@ -308,6 +334,14 @@ def read_source(root, relative):
     if not path.is_file() or path.is_symlink() or not path.resolve().is_relative_to(root):
         raise ValueError("unsafe website input")
     return path.read_bytes()
+
+
+def validate_social_image(data):
+    if (len(data) > 32_000 or data[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
+            or (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")) != SOCIAL_SIZE
+            or hashlib.sha256(data).hexdigest() != SOCIAL_SHA256):
+        raise ValueError("invalid social preview image")
+    return data
 
 
 def sitemap():
@@ -333,6 +367,7 @@ def assemble(root, source):
     outputs["style.css"] = read_source(root, "site/style.css")
     outputs["theme.js"] = read_source(root, "site/theme.js")
     outputs["sitemap.xml"] = sitemap()
+    outputs[SOCIAL_PATH] = validate_social_image(read_source(root, "site/social.png"))
     for name in ASSETS:
         relative = "assets/" + name
         content = read_source(root, relative)
@@ -370,6 +405,8 @@ def verify_public(root, source):
                 req = Request(PUBLIC + name, headers={"User-Agent": "TalonSQU-portfolio-verifier",
                                                        "Cache-Control": "no-cache"})
                 with opener.open(req, timeout=10) as response:
+                    if name == SOCIAL_PATH and response.headers.get_content_type() != "image/png":
+                        raise ValueError("unexpected published social image MIME type")
                     if response.status != 200 or response.read(len(data) + 1) != data:
                         raise ValueError(f"{name}: published bytes differ")
             print(f"Public website: {len(outputs)} exact files; PASS")

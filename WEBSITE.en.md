@@ -8,11 +8,11 @@
 
 Static bilingual showcase without an application server, external fonts, analytics, JavaScript libraries or new runtime dependencies. It uses existing SVGs, system fonts, responsive CSS and a small local theme switch. Without JavaScript, both language pages, system theme and all resources remain available. Projects, releases and dates come from two validated public snapshots; textual outcomes are based on the portfolio.
 
-`scripts/build_website.py` creates only two HTML pages, CSS, JS, 14 SVGs, a sitemap.xml and a hash manifest in a new directory outside the repository. The build checks snapshot consistency, HTML links, structure, SVGs and a 160,000-byte budget. Generated files are not committed.
+`scripts/build_website.py` creates only two HTML pages, CSS, JS, 14 SVGs, one PNG social preview, a sitemap.xml and a hash manifest in a new directory outside the repository. The build checks snapshot consistency, HTML links, structure, SVGs and a 160,000-byte budget. Generated files are not committed.
 
 ## Search discoverability
 
-Both language pages contain self-referential absolute canonical URLs, reciprocal absolute hreflang links for ru and en, and x-default pointing to the Russian landing page. sitemap.xml lists the two canonical URLs. Textual Open Graph metadata matches the page language; no separate social image is added. The generator and tests validate metadata, and the public check verifies exact sitemap bytes. This establishes technical readiness for indexing, not a guarantee of inclusion or ranking. The shared host's root robots.txt is outside this repository's control.
+Both language pages contain self-referential absolute canonical URLs, reciprocal absolute hreflang links for ru and en, and x-default pointing to the Russian landing page. sitemap.xml lists the two canonical URLs. Open Graph and X card metadata reference a shared 1200×630 branded PNG (6,610 bytes), localized alternative text and page metadata. The preview uses the accepted dark palette and TalonSQU emblem. The build verifies dimensions, PNG header and exact SHA-256; public verification also checks MIME type and bytes. Actual preview rendering depends on the platform and its cache. The generator and tests validate metadata, and the public check verifies exact sitemap bytes. This establishes technical readiness for indexing, not a guarantee of inclusion or ranking. The shared host's root robots.txt is outside this repository's control.
 
 ## Checks and deployment
 
