@@ -4,7 +4,7 @@
 
 [Portfolio overview](README.en.md) · [Full portfolio](PORTFOLIO.en.md) · [Engineering activity](ACTIVITY.en.md) · [Ecosystem](ECOSYSTEM.en.md) · [Demos](SHOWCASE.en.md)
 
-Three examples of engineering decisions: problem, approach, observed outcome, and evidence boundaries. Documentation links are pinned to specific commits; results apply to the stated checks, not automatically to current versions.
+Four examples of engineering decisions: problem, approach, observed outcome, and evidence boundaries. Documentation links are pinned to specific commits; results apply to the stated checks, not automatically to current versions.
 
 ## TESSERA — reproducible delivery of AI-agent skills
 
@@ -41,5 +41,30 @@ Three examples of engineering decisions: problem, approach, observed outcome, an
 **Limits.** These checks are not live brokerage account, trading, or investment return tests. The tooling is intended for data reads.
 
 [Tooling overview](https://github.com/TalonSQU/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/README.md) · [Security boundaries](https://github.com/TalonSQU/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/docs/SECURITY.md) · [Client tests](https://github.com/TalonSQU/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/tests/test_client.py) · [Actual CI](https://github.com/TalonSQU/tinvest-devkit/actions/runs/41541475722)
+
+
+## TalonSQU — reproducible engineering portfolio publication
+
+**Problem.** A bilingual public profile must preserve documentation consistency, verifiable claims, predictable page size, and accessibility after data or code changes. A successful build alone does not establish correct public deployment.
+
+**Approach.** A Python standard-library generator assembles static HTML pages from validated snapshots, uses local CSS, JS, and SVG, and creates a SHA-256 manifest. GitHub Actions separates validation, snapshot refresh, build, Pages deployment, and independent comparison of published bytes. Chrome measurements check actual loading, theme selection, keyboard use, and narrow-screen layout. Resource budgets are tracked separately from network measurements.
+
+**Outcome.** On 9 December 2026, run 42 for commit `1d3061f` succeeded. The data below apply to this specific run.
+
+| Check | Result |
+| --- | --- |
+| Unit tests | 92/92 |
+| Published files, exact match | 22/22 |
+| Entire artifact (both languages and themes) | 72,311 bytes |
+| Critical resources RU / EN | 30,258 / 26,477 bytes |
+| Full page RU / EN | 38,473 / 34,692 bytes |
+| Browser loading and image checks | 4/4 local, 4/4 public |
+| Targeted accessibility checks | 4/4 local, 4/4 public |
+
+**Negative results.** Run 38 detected Chrome requesting the shared host's favicon; a local SVG favicon and MIME-type verification resolved the defect in run 39. Run 40 did not establish theme-switch activation through low-level keyboard events; run 41 confirmed the corrected test using native WebDriver actions and a trusted click event. Checks were not disabled.
+
+**Limits.** Sizes are raw bytes of selected resources, not network transfer. Four public measurements in a single CI environment do not establish a speedup, field Core Web Vitals, or physical phone operation. Targeted automated checks do not establish full WCAG AA conformance. Indexing and social preview rendering have not been accepted. The test count applies to the recorded SHA, not future versions.
+
+[Architecture and limitations](https://github.com/TalonSQU/TalonSQU/blob/1d3061f31d40fda6a3a7d10325d2fd167b5c412f/WEBSITE.en.md) · [CI run 42](https://github.com/TalonSQU/TalonSQU/actions/runs/48340388580) · [Failure 38](https://github.com/TalonSQU/TalonSQU/actions/runs/48309347040) · [Fix 39](https://github.com/TalonSQU/TalonSQU/actions/runs/48315057080) · [Failure 40](https://github.com/TalonSQU/TalonSQU/actions/runs/48317589751) · [Fix 41](https://github.com/TalonSQU/TalonSQU/actions/runs/48338970046)
 
 [Portfolio overview](README.en.md)
