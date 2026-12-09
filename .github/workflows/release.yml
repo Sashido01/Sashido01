@@ -1,0 +1,117 @@
+name: Prepare attested website release
+
+on:
+  workflow_dispatch:
+    inputs:
+      acceptance_run:
+        description: Successful Profile checks run ID with exact final source
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'TalonSQU/TalonSQU' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      digest: ${{ steps.package.outputs.digest }}
+      name: ${{ steps.package.outputs.name }}
+      tag: ${{ steps.package.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require accepted source and annotated tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACCEPTANCE_RUN: ${{ inputs.acceptance_run }}
+        run: |
+          set -euo pipefail
+          [[ "$ACCEPTANCE_RUN" =~ ^[0-9]+$ ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          tag="v$(cat VERSION)"
+          [[ "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          test "$(git cat-file -t "refs/tags/$tag")" = tag
+          test "$(git rev-parse "refs/tags/$tag^{commit}")" = "$GITHUB_SHA"
+          test "$(git ls-remote --exit-code origin "refs/tags/$tag" | cut -f1)" = "$(git rev-parse "refs/tags/$tag")"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ACCEPTANCE_RUN" | jq -e '.path == ".github/workflows/profile.yml" and .head_branch == "main" and .conclusion == "success" and (.event == "push" or .event == "workflow_dispatch" or .event == "schedule")'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ACCEPTANCE_RUN/jobs?per_page=100&filter=latest" > "$RUNNER_TEMP/accepted-jobs.json"
+          jq -e '(.jobs | map(.name) | sort) == ["deploy-website","profile","refresh-statistics","verify-website","website"] and (.jobs | all(.conclusion == "success"))' "$RUNNER_TEMP/accepted-jobs.json"
+          job="$(jq -er '.jobs[] | select(.name == "verify-website") | .id' "$RUNNER_TEMP/accepted-jobs.json")"
+          gh run view "$ACCEPTANCE_RUN" --repo "$GITHUB_REPOSITORY" --job "$job" --log > "$RUNNER_TEMP/accepted.log"
+          grep -F "RELEASE_ACCEPTED_SOURCE=$GITHUB_SHA" "$RUNNER_TEMP/accepted.log"
+          python3 -B scripts/build_website.py --source "$GITHUB_SHA" --verify-public
+      - name: Test release source
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
+          python3 -B scripts/check_profile.py
+          python3 -B scripts/public_stats.py
+          python3 -B scripts/release_activity.py
+      - name: Build deterministic archive
+        id: package
+        run: |
+          set -euo pipefail
+          python3 -B scripts/package_website.py --source "$GITHUB_SHA" --output "$RUNNER_TEMP/release-build"
+          tag="v$(cat VERSION)"
+          name="TalonSQU-site-$tag.zip"
+          cd "$RUNNER_TEMP/release-build"
+          sha256sum --check "$name.sha256"
+          echo "digest=$(sha256sum "$name" | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  attest:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Independently rebuild and compare
+        env:
+          EXPECTED_DIGEST: ${{ needs.build.outputs.digest }}
+          ARCHIVE: ${{ needs.build.outputs.name }}
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          test "$(git cat-file -t "refs/tags/$TAG")" = tag
+          test "$(git rev-parse "refs/tags/$TAG^{commit}")" = "$GITHUB_SHA"
+          test "$(git ls-remote --exit-code origin "refs/tags/$TAG" | cut -f1)" = "$(git rev-parse "refs/tags/$TAG")"
+          python3 -B scripts/package_website.py --source "$GITHUB_SHA" --output "$RUNNER_TEMP/release-verified"
+          cd "$RUNNER_TEMP/release-verified"
+          sha256sum --check "$ARCHIVE.sha256"
+          test "$(sha256sum "$ARCHIVE" | cut -d ' ' -f1)" = "$EXPECTED_DIGEST"
+      - name: Attest verified archive
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: ${{ runner.temp }}/release-verified/*.zip
+      - name: Upload verified release assets
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: website-release-${{ needs.build.outputs.tag }}
+          path: ${{ runner.temp }}/release-verified/*
+          if-no-files-found: error
+          retention-days: 7
