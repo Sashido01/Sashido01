@@ -22,6 +22,7 @@ jobs:
       contents: read
     outputs:
       snapshots: ${{ steps.collect.outputs.snapshots }}
+      validated_sha: ${{ steps.validated.outputs.sha }}
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -53,6 +54,9 @@ jobs:
         env:
           PUBLIC_API_TOKEN: ${{ github.token }}
         run: python3 -B scripts/refresh_public.py --collect
+      - name: Record validated source
+        id: validated
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   refresh-statistics:
     needs: profile
@@ -67,10 +71,22 @@ jobs:
       group: public-portfolio-statistics
       cancel-in-progress: false
     steps:
-      - name: Checkout trusted main
+      - name: Checkout exact validated source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.profile.outputs.validated_sha }}
           persist-credentials: true
+      - name: Require current validated main
+        env:
+          VALIDATED_SHA: ${{ needs.profile.outputs.validated_sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VALIDATED_SHA"
+          remote_sha="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          if [[ "$remote_sha" != "$VALIDATED_SHA" ]]; then
+            echo "STALE_SOURCE: main changed after validation"
+            exit 1
+          fi
       - name: Apply validated public snapshots
         env:
           PUBLIC_SNAPSHOTS: ${{ needs.profile.outputs.snapshots }}
@@ -102,10 +118,15 @@ jobs:
           git push origin HEAD:refs/heads/main
       - name: Record published source
         id: source
-        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        run: |
+          set -euo pipefail
+          sha="$(git rev-parse HEAD)"
+          remote_sha="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          test "$sha" = "$remote_sha" || { echo "STALE_SOURCE: main changed after snapshot refresh"; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
   website:
-    needs: refresh-statistics
+    needs: [profile, refresh-statistics]
     permissions:
       contents: read
       pages: read
@@ -119,8 +140,19 @@ jobs:
         with:
           ref: ${{ needs.refresh-statistics.outputs.source_sha }}
           persist-credentials: false
+      - name: Recheck changed published source
+        if: needs.refresh-statistics.outputs.source_sha != needs.profile.outputs.validated_sha
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
+          python3 -B scripts/check_profile.py
+          python3 -B scripts/public_stats.py
+          python3 -B scripts/release_activity.py
       - name: Build website
         run: python3 -B scripts/build_website.py --source "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/portfolio-site"
+      - name: Measure final browser build if refreshed
+        if: needs.refresh-statistics.outputs.source_sha != needs.profile.outputs.validated_sha
+        run: python3 -B scripts/measure_website.py --directory "$RUNNER_TEMP/portfolio-site"
       - name: Read Pages configuration
         id: pages
         env:
@@ -156,6 +188,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - name: Require current source before deployment
+        env:
+          SOURCE_SHA: ${{ needs.refresh-statistics.outputs.source_sha }}
+        run: |
+          set -euo pipefail
+          remote_sha="$(git ls-remote --exit-code https://github.com/TalonSQU/TalonSQU.git refs/heads/main | cut -f1)"
+          test "$remote_sha" = "$SOURCE_SHA" || { echo "STALE_SOURCE: main changed before deployment"; exit 1; }
       - name: Deploy exact website artifact
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

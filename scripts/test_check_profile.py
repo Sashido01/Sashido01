@@ -99,6 +99,28 @@ class ProfileTests(unittest.TestCase):
     def test_valid(self):
         self.assertEqual(self.errors(), [])
 
+    def test_pinned_bilingual_evidence_link_parity(self):
+        base = "https://github.com/TalonSQU/TalonSQU/blob/" + "a" * 40 + "/"
+        urls = (base + "WEBSITE.md", base + "WEBSITE.en.md")
+        for suffix in (".md", ".en.md"):
+            with (self.root / ("CASES" + suffix)).open("a", encoding="utf-8") as f:
+                f.write("\n" + " · ".join(f"[Evidence]({url})" for url in urls) + "\n")
+        self.assertEqual(self.errors(), [])
+        p = self.root / "CASES.en.md"
+        text = p.read_text(encoding="utf-8")
+        for changed in (
+                text.replace(urls[0], base.replace("a" * 40, "b" * 40) + "WEBSITE.md"),
+                text.replace(f"[Evidence]({urls[0]}) · ", ""),
+                text.replace(urls[0], urls[1])):
+            p.write_text(changed, encoding="utf-8")
+            self.assertTrue(any("link targets differ" in e for e in self.errors()))
+
+    def test_checked_in_profile(self):
+        # Validate real documents in addition to the synthetic negative fixtures.
+        root = Path(__file__).resolve().parents[1]
+        errors, _, _, _ = validate(root)
+        self.assertEqual(errors, [])
+
     def test_missing_pair(self):
         (self.root / "AGENTS.en.md").unlink()
         self.assertTrue(any("missing language pair" in e for e in self.errors()))
