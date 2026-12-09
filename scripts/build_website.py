@@ -17,11 +17,13 @@ ROOT = Path(__file__).resolve().parents[1]
 GITHUB = "https://github.com/TalonSQU"
 PROFILE = GITHUB + "/TalonSQU"
 PUBLIC = "https://talonsqu.github.io/TalonSQU/"
+PAGE_URLS = {"ru": PUBLIC, "en": PUBLIC + "en.html"}
+LANGUAGE_URLS = {**PAGE_URLS, "x-default": PUBLIC}
 SLUGS = dict(zip(projects.PROJECTS, ("tessera", "yaplix", "tinvest-devkit",
                                     "scopeanchor", "flowparity", "21percent")))
 ASSETS = ("talonsqu-dark.svg", "talonsqu-light.svg") + tuple(
     f"projects/{slug}-{theme}.svg" for slug in SLUGS.values() for theme in ("dark", "light"))
-OUTPUTS = {"index.html", "en.html", "style.css", "theme.js", "build.json"} | {
+OUTPUTS = {"index.html", "en.html", "style.css", "theme.js", "build.json", "sitemap.xml"} | {
     "assets/" + name for name in ASSETS}
 MAX_BYTES = 160_000
 
@@ -171,6 +173,8 @@ def render(lang, rows, activity):
     system = "".join(f'<div class="system-row"><b>0{i}</b><span>{e(s)}</span></div>'
                      for i, s in enumerate(c["system"], 1))
     principles = "".join(f'<div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in c["principles"])
+    alternates = "\n".join(f'<link rel="alternate" hreflang="{code}" href="{url}">'
+                           for code, url in LANGUAGE_URLS.items())
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -179,7 +183,13 @@ def render(lang, rows, activity):
 <meta name="description" content="{e(c["lead"])}">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>TalonSQU — {e(c["title"])}</title>
-<link rel="alternate" hreflang="{other_lang}" href="{other}">
+<link rel="canonical" href="{PAGE_URLS[lang]}">
+{alternates}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TalonSQU">
+<meta property="og:title" content="TalonSQU — {e(c["title"])}">
+<meta property="og:description" content="{e(c["lead"])}">
+<meta property="og:url" content="{PAGE_URLS[lang]}">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js" defer></script>
 </head>
@@ -221,6 +231,10 @@ class SiteParser(HTMLParser):
         self.urls = []
         self.lang = None
         self.h1 = 0
+        self.in_head = False
+        self.canonicals = []
+        self.alternates = []
+        self.open_graph = []
 
     def handle_starttag(self, tag, pairs):
         attrs = dict(pairs)
@@ -228,6 +242,20 @@ class SiteParser(HTMLParser):
             raise ValueError("unexpected inline active content")
         if tag in {"iframe", "object", "embed", "form", "base"}:
             raise ValueError("unexpected HTML element")
+        if tag == "head":
+            self.in_head = True
+        if tag == "link" and attrs.get("rel") in {"canonical", "alternate"}:
+            if not self.in_head:
+                raise ValueError("SEO link outside head")
+            if attrs["rel"] == "canonical":
+                self.canonicals.append(attrs.get("href"))
+            else:
+                self.alternates.append((attrs.get("hreflang"), attrs.get("href")))
+            return
+        if tag == "meta" and attrs.get("property", "").startswith("og:"):
+            if not self.in_head:
+                raise ValueError("Open Graph metadata outside head")
+            self.open_graph.append((attrs["property"], attrs.get("content")))
         if tag == "html":
             self.lang = attrs.get("lang")
         if tag == "h1":
@@ -245,11 +273,24 @@ class SiteParser(HTMLParser):
             raise ValueError("unexpected script")
 
 
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
+
+
 def validate_page(page, lang):
     parser = SiteParser()
     parser.feed(page)
     if parser.lang != lang or parser.h1 != 1 or not {"main", "top", "projects", "library", "activity"} <= parser.ids:
         raise ValueError("invalid page structure")
+    if (parser.canonicals != [PAGE_URLS[lang]] or len(parser.alternates) != len(LANGUAGE_URLS)
+            or dict(parser.alternates) != LANGUAGE_URLS):
+        raise ValueError("incorrect canonical or language alternatives")
+    expected_og = {"og:type": "website", "og:site_name": "TalonSQU",
+                   "og:title": "TalonSQU — " + COPY[lang]["title"],
+                   "og:description": COPY[lang]["lead"], "og:url": PAGE_URLS[lang]}
+    if len(parser.open_graph) != len(expected_og) or dict(parser.open_graph) != expected_og:
+        raise ValueError("incorrect Open Graph metadata")
     for url in parser.urls:
         if url.startswith("#"):
             if url[1:] not in parser.ids:
@@ -269,6 +310,13 @@ def read_source(root, relative):
     return path.read_bytes()
 
 
+def sitemap():
+    entries = "".join(f"  <url><loc>{url}</loc></url>\n" for url in PAGE_URLS.values())
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + entries + "</urlset>\n").encode("utf-8")
+
+
 def assemble(root, source):
     root = root.resolve()
     if not re.fullmatch(r"[a-f0-9]{40}", source):
@@ -284,6 +332,7 @@ def assemble(root, source):
         outputs[name] = page.encode("utf-8")
     outputs["style.css"] = read_source(root, "site/style.css")
     outputs["theme.js"] = read_source(root, "site/theme.js")
+    outputs["sitemap.xml"] = sitemap()
     for name in ASSETS:
         relative = "assets/" + name
         content = read_source(root, relative)

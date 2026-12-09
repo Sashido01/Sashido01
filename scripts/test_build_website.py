@@ -56,6 +56,36 @@ class WebsiteTests(unittest.TestCase):
                 self.assertIn(site.doc_url(name, lang), parser.urls)
             self.assertIn("en.html" if lang == "ru" else "index.html", parser.urls)
 
+    def test_seo_metadata_and_sitemap(self):
+        artifact = site.assemble(site.ROOT, SHA)
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        sitemap = ET.fromstring(artifact["sitemap.xml"])
+        self.assertEqual([node.text for node in sitemap.findall("s:url/s:loc", ns)],
+                         [site.PUBLIC, site.PUBLIC + "en.html"])
+        for lang, name in (("ru", "index.html"), ("en", "en.html")):
+            page = artifact[name].decode("utf-8")
+            parser = site.validate_page(page, lang)
+            self.assertEqual(parser.canonicals, [site.PAGE_URLS[lang]])
+            self.assertEqual(dict(parser.alternates),
+                             {"ru": site.PUBLIC, "en": site.PUBLIC + "en.html",
+                              "x-default": site.PUBLIC})
+            self.assertEqual(dict(parser.open_graph)["og:url"], site.PAGE_URLS[lang])
+            self.assertEqual(dict(parser.open_graph)["og:description"], site.COPY[lang]["lead"])
+            canonical = f'<link rel="canonical" href="{site.PAGE_URLS[lang]}">'
+            alternate = f'<link rel="alternate" hreflang="ru" href="{site.PUBLIC}">'
+            og = f'<meta property="og:url" content="{site.PAGE_URLS[lang]}">'
+            for altered in (page.replace(canonical, "", 1),
+                            page.replace(canonical, canonical + canonical, 1),
+                            page.replace(alternate, alternate.replace(site.PUBLIC, "https://evil.example/"), 1),
+                            page.replace(alternate, alternate.replace(site.PUBLIC, "index.html"), 1),
+                            page.replace(alternate, "", 1),
+                            page.replace(alternate, alternate.replace(' hreflang="ru"', ""), 1),
+                            page.replace(alternate, alternate + alternate, 1),
+                            page.replace(og, og.replace(site.PAGE_URLS[lang], "https://evil.example/"), 1),
+                            page.replace(canonical, "", 1).replace("</head>", "</head>" + canonical, 1)):
+                with self.subTest(lang=lang, altered=altered[:80]), self.assertRaises(ValueError):
+                    site.validate_page(altered, lang)
+
     def test_changed_data_and_prerelease(self):
         rows = [dict(row) for row in self.rows]
         rows[0]["last_push_utc"] = "2026-01-02"
