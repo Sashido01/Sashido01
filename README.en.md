@@ -10,7 +10,7 @@
 
 **Software Developer · AI Engineering · Backend · Automation**
 
-I build engineering tools for AI agents, reliable backend applications, and API integrations. My focus is reproducible development: from architecture and automation to testing and verifiable delivery.
+I build tools for controlled AI-agent workflows, backend applications, and API integrations. My focus is automation with explicit acceptance criteria, tests, and reproducible delivery.
 
 [Developer website](https://talonsqu.github.io/TalonSQU/) · [Full engineering portfolio →](PORTFOLIO.en.md) · [Activity](ACTIVITY.en.md) · [Case studies](CASES.en.md) · [Ecosystem](ECOSYSTEM.en.md) · [Demos](SHOWCASE.en.md)
 

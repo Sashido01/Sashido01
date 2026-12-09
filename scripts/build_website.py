@@ -41,13 +41,13 @@ IMAGE_SIZES = {"talonsqu": (1000, 240),
 # Public, already documented project descriptions; no dynamic claims from dates or languages.
 COPY = {
     "ru": {
-        "title": "Инженерные решения. Проверяемые результаты.",
-        "lead": "Разрабатываю инструменты для AI-агентов, надёжные серверные приложения и API-интеграции. От архитектуры и автоматизации до воспроизводимой поставки.",
+        "title": "AI-агенты и серверная разработка",
+        "lead": "Разрабатываю инструменты для управляемой работы AI-агентов, серверные приложения и API-интеграции. Мой фокус — автоматизация с явными критериями приёмки, тестами и воспроизводимой поставкой.",
         "nav": ("Проекты", "Материалы", "Релизы"), "skip": "К содержанию",
         "language": "English", "light": "Светлая тема", "dark": "Тёмная тема",
         "primary": "Смотреть проекты", "secondary": "Профиль GitHub",
         "system": ("Algorithm First", "Проверяемая архитектура", "Доказательная приёмка"),
-        "metrics": ("Публичных проектов", "Релизов в выборке", "Инженерных направлений"),
+        "metrics": ("Публичных проектов", "Релизов в выборке", "Языковые версии"),
         "featured": "Флагманские проекты",
         "projects_intro": "Три направления работы: инструменты AI Engineering, прикладная разработка и безопасные интеграции. Каждый результат имеет источник и границы проверки.",
         "others": "Другие проекты", "evidence": "Доказательства", "repo": "Репозиторий",
@@ -86,13 +86,13 @@ COPY = {
              "Семь инструментов практикума; часть модулей развивается.", "/21percent/blob/main/docs/ECOSYSTEM.md"))
     },
     "en": {
-        "title": "Engineering solutions. Verifiable results.",
-        "lead": "I build AI-agent tools, reliable backend applications, and API integrations. From architecture and automation to reproducible delivery.",
+        "title": "AI agents & backend engineering",
+        "lead": "I build tools for controlled AI-agent workflows, backend applications, and API integrations. My focus is automation with explicit acceptance criteria, tests, and reproducible delivery.",
         "nav": ("Projects", "Resources", "Releases"), "skip": "Skip to content",
         "language": "Русский", "light": "Light theme", "dark": "Dark theme",
         "primary": "Explore projects", "secondary": "GitHub profile",
         "system": ("Algorithm First", "Verifiable architecture", "Evidence-based acceptance"),
-        "metrics": ("Public projects", "Releases in sample", "Engineering directions"),
+        "metrics": ("Public projects", "Releases in sample", "Language versions"),
         "featured": "Featured projects",
         "projects_intro": "Three areas of work: AI engineering tools, applied development, and safe integrations. Each outcome has a source and verification boundaries.",
         "others": "Other projects", "evidence": "Evidence", "repo": "Repository",
@@ -207,7 +207,7 @@ def render(lang, rows, activity):
     if not feed:
         feed = f'<li>{e(c["empty"])}</li>'
     metrics = "".join(f'<div class="metric"><strong>{value}</strong><span>{e(label)}</span></div>'
-                      for value, label in zip((len(rows), len(activity), 2), c["metrics"]))
+                      for value, label in zip((len(rows), len(activity), len(PAGE_URLS)), c["metrics"]))
     system = "".join(f'<div class="system-row"><b>0{i}</b><span>{e(s)}</span></div>'
                      for i, s in enumerate(c["system"], 1))
     principles = "".join(f'<div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in c["principles"])
@@ -251,7 +251,7 @@ def render(lang, rows, activity):
 </div></header>
 <main id="main" class="wrap" tabindex="-1">
 <section class="hero"><div>
-<p class="eyebrow">Software Developer / AI Engineering / Backend</p>
+<p class="eyebrow">Software Developer / AI Engineering / Backend / Automation</p>
 <h1>{e(c["title"])}</h1><p class="lead">{e(c["lead"])}</p>
 <div class="actions">{anchor("#projects", c["primary"], "button primary")}{anchor(GITHUB, c["secondary"], "button")}</div>
 </div><div class="identity">{picture("talonsqu", "TalonSQU — Engineering portfolio")}<div class="system">{system}</div></div></section>

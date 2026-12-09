@@ -215,6 +215,20 @@ class WebsiteTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     site.validate_page(altered, lang)
 
+    def test_positioning_consistency(self):
+        for lang, suffix in (("ru", ""), ("en", ".en")):
+            lead = site.COPY[lang]["lead"]
+            for name in ("README", "PORTFOLIO"):
+                doc = (site.ROOT / (name + suffix + ".md")).read_text(encoding="utf-8")
+                self.assertIn(lead, doc.splitlines())
+            page = site.render(lang, self.rows, self.activity)
+            self.assertIn('<p class="lead">' + site.e(lead) + '</p>', page)
+            self.assertEqual(site.profile_schema(lang)["description"], lead)
+            self.assertIn(f'<strong>{len(site.PAGE_URLS)}</strong><span>'
+                          + site.COPY[lang]["metrics"][2] + '</span>', page)
+            self.assertNotIn("Engineering directions", page)
+            self.assertNotIn("Инженерных направлений", page)
+
     def test_changed_data_and_prerelease(self):
         rows = [dict(row) for row in self.rows]
         rows[0]["last_push_utc"] = "2026-01-02"

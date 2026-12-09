@@ -12,9 +12,9 @@
 
 **Software Developer · AI Engineering · Backend · Automation**
 
-I build engineering tools for AI agents, backend applications, and API integrations. My focus is automating complex engineering workflows through controlled architecture, security, and reproducible results.
+I build tools for controlled AI-agent workflows, backend applications, and API integrations. My focus is automation with explicit acceptance criteria, tests, and reproducible delivery.
 
-**My approach — from the problem and architecture to a working solution and verifiable results.**
+**Algorithm First:** deterministic procedures for repeatable operations, AI for research and complex tasks. Acceptance relies on specific evidence and explicitly stated limitations.
 
 **Navigation:** [Featured projects](#01--featured-projects) · [Other projects](#02--other-public-projects) · [Competencies](#03--engineering-competencies) · [Engineering approach](#04--engineering-principles) · [Statistics](#05--public-portfolio-in-numbers)
 
