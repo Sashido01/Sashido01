@@ -158,6 +158,36 @@ class WebsiteTests(unittest.TestCase):
             self.assertNotIn("&", encoded)
             self.assertEqual(json.loads(encoded)["description"], payload)
 
+    def test_page_payload_budget_and_image_loading(self):
+        artifact = site.assemble(site.ROOT, SHA)
+        report = site.page_budget(artifact)
+        self.assertEqual(len(report), 4)
+        for row in report:
+            self.assertEqual(row["critical_resources"], 4)
+            self.assertEqual(row["full_resources"], 10)
+            self.assertLessEqual(row["critical_bytes"], site.MAX_CRITICAL_BYTES)
+            self.assertLessEqual(row["full_bytes"], site.MAX_PAGE_BYTES)
+            self.assertEqual(row["full_bytes"] - row["critical_bytes"], sum(
+                len(artifact[f"assets/{stem}-{row['theme']}.svg"])
+                for stem in site.IMAGE_SIZES if stem != "talonsqu"))
+        oversized = dict(artifact)
+        oversized["style.css"] = b"x" * site.MAX_PAGE_BYTES
+        with self.assertRaises(ValueError):
+            site.page_budget(oversized)
+        for lang, page_name in (("ru", "index.html"), ("en", "en.html")):
+            page = artifact[page_name].decode("utf-8")
+            parser = site.validate_page(page, lang)
+            self.assertEqual(len(parser.images), 7)
+            self.assertEqual(parser.images["talonsqu"]["fetchpriority"], "high")
+            self.assertEqual(sum(img["loading"] == "lazy" for img in parser.images.values()), 6)
+            for altered in (page.replace('width="1000"', 'width="1"', 1),
+                            page.replace('loading="lazy"', 'loading="eager"', 1),
+                            page.replace('height="112"', '', 1),
+                            page.replace('fetchpriority="high"', 'fetchpriority="low"', 1)):
+                self.assertNotEqual(altered, page)
+                with self.assertRaises(ValueError):
+                    site.validate_page(altered, lang)
+
     def test_changed_data_and_prerelease(self):
         rows = [dict(row) for row in self.rows]
         rows[0]["last_push_utc"] = "2026-01-02"

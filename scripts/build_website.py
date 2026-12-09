@@ -5,6 +5,7 @@ import html
 import json
 import re
 import time
+from xml.etree import ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import ProxyHandler, Request, build_opener
@@ -32,6 +33,10 @@ ASSETS = ("talonsqu-dark.svg", "talonsqu-light.svg") + tuple(
 OUTPUTS = {"index.html", "en.html", "style.css", "theme.js", "build.json", "sitemap.xml", SOCIAL_PATH} | {
     "assets/" + name for name in ASSETS}
 MAX_BYTES = 160_000
+MAX_PAGE_BYTES = 45_000
+MAX_CRITICAL_BYTES = 32_000
+IMAGE_SIZES = {"talonsqu": (1000, 240),
+               **{"projects/" + slug: (440, 112) for slug in SLUGS.values()}}
 
 # Public, already documented project descriptions; no dynamic claims from dates or languages.
 COPY = {
@@ -138,8 +143,11 @@ def anchor(url, label, cls=""):
 
 def picture(stem, alt):
     # Explicit theme override is implemented by the local theme script below; default is system preference.
+    width, height = IMAGE_SIZES[stem]
+    priority = 'loading="eager" fetchpriority="high"' if stem == "talonsqu" else 'loading="lazy" decoding="async"'
     return (f'<picture><source media="(prefers-color-scheme: light)" srcset="assets/{stem}-light.svg">'
-            f'<img src="assets/{stem}-dark.svg" alt="{e(alt)}" data-picture="{stem}"></picture>')
+            f'<img src="assets/{stem}-dark.svg" alt="{e(alt)}" data-picture="{stem}" '
+            f'width="{width}" height="{height}" {priority}></picture>')
 
 
 def doc_url(name, lang):
@@ -277,6 +285,7 @@ class SiteParser(HTMLParser):
         self.social_card = []
         self.schema_blocks = []
         self.schema_parts = None
+        self.images = {}
 
     def handle_starttag(self, tag, pairs):
         attrs = dict(pairs)
@@ -315,8 +324,19 @@ class SiteParser(HTMLParser):
         for attr in ("href", "src", "srcset"):
             if attr in attrs:
                 self.urls.append(attrs[attr])
-        if tag == "img" and not attrs.get("alt", "").strip():
-            raise ValueError("missing image alt")
+        if tag == "img":
+            if not attrs.get("alt", "").strip():
+                raise ValueError("missing image alt")
+            stem = attrs.get("data-picture")
+            if stem not in IMAGE_SIZES or stem in self.images:
+                raise ValueError("unexpected or duplicate picture")
+            width, height = IMAGE_SIZES[stem]
+            expected = {"src": f"assets/{stem}-dark.svg", "width": str(width),
+                        "height": str(height), "loading": "eager" if stem == "talonsqu" else "lazy"}
+            expected.update({"fetchpriority": "high"} if stem == "talonsqu" else {"decoding": "async"})
+            if any(attrs.get(key) != value for key, value in expected.items()):
+                raise ValueError("incorrect picture loading attributes")
+            self.images[stem] = attrs
         if tag == "script":
             if attrs == {"type": "application/ld+json"} and self.in_head:
                 if self.schema_parts is not None or self.schema_blocks:
@@ -362,6 +382,8 @@ def validate_page(page, lang):
                      "twitter:image:alt": SOCIAL_ALT[lang]}
     if len(parser.social_card) != len(expected_card) or dict(parser.social_card) != expected_card:
         raise ValueError("incorrect social card metadata")
+    if set(parser.images) != set(IMAGE_SIZES):
+        raise ValueError("missing website picture")
     for url in parser.urls:
         if url.startswith("#"):
             if url[1:] not in parser.ids:
@@ -396,6 +418,23 @@ def sitemap():
             + entries + "</urlset>\n").encode("utf-8")
 
 
+def page_budget(outputs):
+    # Raw bytes, one language and one theme; excludes social preview, sitemap and manifest.
+    rows = []
+    for page in ("index.html", "en.html"):
+        for theme in ("dark", "light"):
+            core = (page, "style.css", "theme.js", f"assets/talonsqu-{theme}.svg")
+            deferred = tuple(f"assets/{stem}-{theme}.svg" for stem in IMAGE_SIZES if stem != "talonsqu")
+            critical = sum(len(outputs[name]) for name in core)
+            full = critical + sum(len(outputs[name]) for name in deferred)
+            if critical > MAX_CRITICAL_BYTES or full > MAX_PAGE_BYTES:
+                raise ValueError("page payload budget exceeded")
+            rows.append({"page": page, "theme": theme, "critical_bytes": critical,
+                         "full_bytes": full, "critical_resources": len(core),
+                         "full_resources": len(core + deferred)})
+    return rows
+
+
 def assemble(root, source):
     root = root.resolve()
     if not re.fullmatch(r"[a-f0-9]{40}", source):
@@ -417,12 +456,17 @@ def assemble(root, source):
         relative = "assets/" + name
         content = read_source(root, relative)
         check_profile.svg_check(root / relative)
+        stem = name.rsplit("-", 1)[0]
+        svg = ET.fromstring(content)
+        if (svg.get("width"), svg.get("height")) != tuple(map(str, IMAGE_SIZES[stem])):
+            raise ValueError("SVG dimensions do not match HTML")
         outputs[relative] = content
     manifest = {"source": source, "files": {name: hashlib.sha256(data).hexdigest()
                                            for name, data in sorted(outputs.items())}}
     outputs["build.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
     if set(outputs) != OUTPUTS or sum(map(len, outputs.values())) > MAX_BYTES:
         raise ValueError("website output scope or size exceeded")
+    page_budget(outputs)
     return outputs
 
 
@@ -437,6 +481,8 @@ def build(root, output, source):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
     print(f"Website: {len(outputs)} files, {sum(map(len, outputs.values()))} bytes; PASS")
+    for row in page_budget(outputs):
+        print("Page budget: " + json.dumps(row, sort_keys=True))
     return outputs
 
 

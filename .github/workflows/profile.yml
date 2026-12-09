@@ -39,6 +39,8 @@ jobs:
         run: python3 -B scripts/release_activity.py
       - name: Build website preview
         run: python3 -B scripts/build_website.py --source "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/portfolio-preview"
+      - name: Measure local browser performance
+        run: python3 -B scripts/measure_website.py --directory "$RUNNER_TEMP/portfolio-preview"
       - name: Check showcase images and public portal
         if: github.event_name == 'pull_request'
         run: python3 -B scripts/check_profile.py --showcase-external
@@ -172,3 +174,5 @@ jobs:
           persist-credentials: false
       - name: Verify published bytes
         run: python3 -B scripts/build_website.py --source "$(git rev-parse HEAD)" --verify-public
+      - name: Measure public browser performance
+        run: python3 -B scripts/measure_website.py --public
