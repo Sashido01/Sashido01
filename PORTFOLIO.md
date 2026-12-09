@@ -150,11 +150,11 @@ graph TD
 | Проект | Основной язык | Последний push (UTC) |
 | --- | --- | --- |
 | [TESSERA](https://github.com/TalonSQU/TESSERA) | Python | 2026-12-09 |
-| [YAPLIX](https://github.com/TalonSQU/YAPLIX) | TypeScript | 2026-11-06 |
+| [YAPLIX](https://github.com/TalonSQU/YAPLIX) | TypeScript | 2026-12-09 |
 | [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) | Python | 2026-11-30 |
 | [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) | Python | 2026-11-02 |
 | [FlowParity](https://github.com/TalonSQU/FlowParity) | Python | 2026-11-02 |
-| [21%](https://github.com/TalonSQU/21percent) | Python | 2026-12-08 |
+| [21%](https://github.com/TalonSQU/21percent) | Python | 2026-12-09 |
 
 Источник: публичный GitHub REST API, только проекты витрины. Обновление проверяется еженедельно. Дата push относится к репозиторию, а не к личному вкладу; язык не является оценкой навыка или долей кода.
 <!-- public-stats:end -->
